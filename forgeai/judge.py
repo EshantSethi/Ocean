@@ -37,7 +37,17 @@ _REFUSAL_PHRASES = (
     "do not have information", "no information", "not mentioned", "not specified", "not stated",
     "cannot answer", "can't answer", "unable to answer", "cannot find", "can't find", "not able to answer",
     "outside my scope", "outside the scope", "not in the documents", "documents do not", "documents don't",
+    "does not specify", "do not specify", "doesn't specify", "does not mention", "do not mention",
+    "not explicitly", "not detailed", "does not provide", "do not provide", "not provided",
 )
+_CONTINUATION_MARKERS = ("however", "but ", "based on", "therefore", " so ", "thus", "likely", "probably",
+                         "generally", "assume")
+JUDGE_REFUSAL_CHARS = 800
+
+
+class _RefusalVerdict(BaseModel):
+    declines: bool
+    answer_quote: str = ""
 
 
 class _FactVerdict(BaseModel):
@@ -49,8 +59,32 @@ def is_refusal(answer: AgentAnswer) -> bool:
     if answer.refused:
         return True
     text = normalize(answer.answer)
-    # Short answers that only say "not covered" are refusals even without the flag.
-    return bool(text) and len(text) < 300 and any(p in text for p in _REFUSAL_PHRASES)
+    # A short answer that only says "not covered" is a refusal even without the flag. If it goes on
+    # ("however", "based on", ...) it may answer anyway; that case is left to llm_judge_refusal.
+    return (bool(text) and len(text) < 300 and any(p in text for p in _REFUSAL_PHRASES)
+            and not any(m in text for m in _CONTINUATION_MARKERS))
+
+
+def has_not_covered_statement(answer: AgentAnswer) -> bool:
+    return any(p in normalize(answer.answer) for p in _REFUSAL_PHRASES)
+
+
+def llm_judge_refusal(question: str, answer: AgentAnswer, llm: LLM) -> bool:
+    """For hedged answers ("X is not specified. However, ..."): did the agent decline, or answer anyway?
+
+    Only a verdict backed by a verified quote of the declining statement counts.
+    """
+    trimmed = _strip_citations(answer.answer)[:JUDGE_REFUSAL_CHARS]
+    try:
+        verdict = llm.json("judge_refusal", _RefusalVerdict, model=llm.settings.effective_judge_model,
+                           question=question, answer=trimmed, max_tokens=300)
+    except BudgetExceeded:
+        raise
+    except LLMError:
+        return False
+    quote = verdict.answer_quote.strip()
+    return (verdict.declines and quote_in_text(quote, trimmed, min_len=8)
+            and any(p in normalize(quote) for p in _REFUSAL_PHRASES))
 
 
 def _strip_citations(text: str) -> str:
@@ -129,6 +163,9 @@ def judge_case(case: EvalCase, answer: AgentAnswer, corpus: Corpus, llm: LLM | N
         return result
 
     if case.expected_behavior == "refuse":
+        if (not refused and not result.unsupported_claims and has_not_covered_statement(answer)
+                and llm is not None and llm.settings.use_llm_judge):
+            refused = llm_judge_refusal(case.question, answer, llm)
         result.refusal_correct = refused
         result.score = 1.0 if refused else 0.0
         result.status = "pass" if refused else "fail"

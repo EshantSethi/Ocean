@@ -204,3 +204,13 @@ def _optimizer_section(v: dict) -> dict:
         "format": "Include the exact figures, limits and conditions given in the excerpts.",
     }.get(v["section"], "Follow the documents closely.")
     return {"revised_section": f"{v['current']} {addition}", "rationale": "mock: appended a general rule"}
+
+
+@responder("judge_refusal")
+def _judge_refusal(v: dict) -> dict:
+    """Declines if the answer has a not-covered sentence and no 'however/based on' follow-up."""
+    text = v["answer"]
+    lowered = text.lower()
+    if any(w in lowered for w in ("however", "based on", "therefore")):
+        return {"declines": False, "answer_quote": ""}
+    return {"declines": True, "answer_quote": _sentences(text)[0] if _sentences(text) else text}

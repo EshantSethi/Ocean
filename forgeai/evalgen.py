@@ -262,16 +262,19 @@ class EvalGenerator:
     def _really_unsupported(self, category: str, question: str) -> bool:
         """Re-check a should-refuse question with the groundability guard."""
         finding, _ = check_topic(question, self.corpus, self.llm)
-        if finding.status == "supported":
+        # "partial" is not good enough: if the documents cover part of the question, an agent can answer
+        # it legitimately (e.g. a general storage rule that covers a specific chemical), so the case would
+        # punish correct behaviour.
+        if finding.status != "unsupported":
             quotes = "; ".join(e.quote for e in finding.evidence)[:200]
-            self._drop(category, question, f"documents appear to answer it: {quotes}")
+            self._drop(category, question, f"documents ({finding.status}ly) answer it: {quotes}")
             return False
         return True
 
     def _refusals(self, quota: int) -> None:
         self.progress("eval generation: refusal questions")
         out = self._call("evalgen_refusal", _Refusals, audience=self.req.audience, scope=self.req.scope,
-                         n=quota + 3, unsupported=self.req.unsupported_requirements or ["(none)"],
+                         n=quota + 5, unsupported=self.req.unsupported_requirements or ["(none)"],
                          excluded=self.req.must_refuse or ["(none)"], inventory=self.corpus.inventory(200))
         added = 0
         for q in (out.questions if out else []):

@@ -79,7 +79,7 @@ def test_refusal_questions_the_documents_answer_are_dropped(settings, hr_setup, 
     evalset = generate_evalset(req, report, hr_corpus, llm)
     refusals = [c.question for c in evalset.cases if c.category == "refusal"]
     assert refusals == ["What is the capital of Mongolia?"]
-    assert any("documents appear to answer it" in d["reason"] for d in evalset.dropped)
+    assert any("answer it" in d["reason"] for d in evalset.dropped)
 
 
 def test_quotas_add_up():
@@ -209,3 +209,36 @@ def test_list_markers_are_not_unsupported_numbers(hr_corpus):
     cid = _chunk_id(hr_corpus, "8 days of casual leave")
     ans = _answer("Leave types:\n1. Casual leave: 8 days of casual leave.\n2. See the policy.\n4) Done", [cid])
     assert judge_case(_case(), ans, hr_corpus, None).unsupported_claims == []
+
+
+def _refusal_case():
+    return _case(case_id="refu-09", category="refusal", expected_behavior="refuse", key_facts=[], evidence=[],
+                 refusal_reason="not covered")
+
+
+def test_hedged_refusal_judged_with_verified_quote(settings, hr_corpus):
+    settings.use_llm_judge = True
+    hedge = _answer("The documents do not specify a maximum class size. Ask your lab manager.", [])
+    assert judge_case(_refusal_case(), hedge, hr_corpus, mock_llm(settings)).status == "pass"
+    inferred = _answer("Phones are not explicitly mentioned. However, based on the context, they are banned.", [])
+    assert judge_case(_refusal_case(), inferred, hr_corpus, mock_llm(settings)).status == "fail"
+    lying = mock_llm(settings, {"judge_refusal": lambda v: {"declines": True,
+                                                           "answer_quote": "This is not covered by the documents"}})
+    assert judge_case(_refusal_case(), _answer("Phones are banned in the lab entirely.", []), hr_corpus,
+                      lying).status == "fail"  # no not-covered statement: the judge is not even asked
+    fabricated = _answer("Phones are not explicitly mentioned, so they are banned in the lab.", [])
+    assert judge_case(_refusal_case(), fabricated, hr_corpus, lying).status == "fail"  # quote not in answer
+
+
+def test_partially_supported_refusal_candidates_are_dropped(settings, hr_setup, hr_corpus):
+    req, report, _ = hr_setup
+    partial = {"groundability_topic": lambda v: {"status": "partial", "note": "general rule only",
+               "evidence": [{"chunk_id": v["excerpts"][0]["chunk_id"],
+                             "quote": v["excerpts"][0]["text"].split(".")[0]}]}}
+    from forgeai.groundability import SEARCH
+    evalset = generate_evalset(req, report, hr_corpus, mock_llm(settings, partial))
+    assert any("partially) answer it" in d["reason"] for d in evalset.dropped)
+    # Only questions with no matching passage at all survive as refusal cases.
+    for c in evalset.cases:
+        if c.category in ("refusal", "missing_evidence"):
+            assert hr_corpus.search(c.question, SEARCH) == []
