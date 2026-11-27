@@ -43,13 +43,29 @@ class OptimizeResult:
     notes: list[str] = field(default_factory=list)
 
 
+# If rewriting the first section does not fix a pattern, the next iteration escalates to the next one.
+ESCALATION = {
+    "hallucination": ["grounding", "format"],
+    "over_refusal": ["refusal", "scope"],
+    "under_refusal": ["refusal", "scope"],
+    "contract": ["format"],
+    "conflict": ["grounding", "format"],
+    "citation": ["citation", "format"],
+    "missing_facts": ["format", "grounding"],
+}
+
+
 @dataclass
 class _Fix:
     category: str
     pattern_key: str
-    section: str | None  # None means a retrieval parameter fix
+    section: str  # first section to try; see ESCALATION for the rest
     pattern: str
     cases: list[CaseResult]
+
+    def attempts(self) -> list[tuple[str, str]]:
+        """(tried-key, section) pairs in escalation order."""
+        return [(f"{self.pattern_key}:{sec}", sec) for sec in ESCALATION.get(self.pattern_key, [self.section])]
 
 
 def _prompt_fixes(category: str, failures: list[CaseResult]) -> list[_Fix]:
@@ -183,12 +199,14 @@ def optimize(definition: AgentDefinition, results: list[CaseResult], evalset: Ev
             continue
 
         candidates = _prompt_fixes(category, cases)
-        fix = next((f for f in candidates if f.pattern_key not in tried), None)
-        if fix is None:
-            done = ", ".join(f.pattern_key for f in candidates) or "none"
+        choice = next(((f, key, sec) for f in candidates for key, sec in f.attempts() if key not in tried), None)
+        if choice is None:
+            done = ", ".join(key for f in candidates for key, _ in f.attempts()) or "none"
             out.notes.append(f"{category}: every applicable prompt fix ({done}) was already tried")
             continue
-        tried.add(fix.pattern_key)
+        fix, key, section = choice
+        fix.section = section
+        tried.add(key)
         current = getattr(new.prompt, fix.section)
         examples = [_example(r, case_by_id) for r in fix.cases[:5]]
         try:

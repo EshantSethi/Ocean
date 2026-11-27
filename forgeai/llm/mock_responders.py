@@ -214,3 +214,11 @@ def _judge_refusal(v: dict) -> dict:
     if any(w in lowered for w in ("however", "based on", "therefore")):
         return {"declines": False, "answer_quote": ""}
     return {"declines": True, "answer_quote": _sentences(text)[0] if _sentences(text) else text}
+
+
+@responder("evalgen_answerability")
+def _evalgen_answerability(v: dict) -> dict:
+    best = max(v["excerpts"], key=lambda e: overlap_ratio(v["question"], e["text"]))
+    if overlap_ratio(v["question"], best["text"]) < 0.6:
+        return {"answered": False}
+    return {"answered": True, "chunk_id": best["chunk_id"], "quote": _best_sentence(v["question"], best["text"])}

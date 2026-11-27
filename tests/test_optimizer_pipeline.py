@@ -184,3 +184,19 @@ def test_factory_code_has_no_demo_specific_strings():
     for path in (PROJECT_ROOT / "prompts").glob("*.md"):
         text = path.read_text().lower()
         assert not any(w in text for w in banned if w != "casual leave"), path.name
+
+
+def test_optimizer_escalates_to_next_section_then_stops(settings):
+    llm = mock_llm(settings)
+    run = FactoryRun("brief", FIXTURES / "mini_corpus", settings.cache_dir / "run", llm)
+    run.load_documents()
+    run.intake(no_answers)
+    run.check_groundability()
+    definition = run.generate()
+    evalset = EvalSet(cases=[EvalCase(case_id="c2", category="refusal", question="q2", expected_behavior="refuse",
+                                      refusal_reason="r")], generator_prompts={}, provider="mock", model="m")
+    from forgeai.diagnose import diagnose
+    results = diagnose([_r(case_id="c2", expected="refuse", refusal_correct=False, category="refusal")])
+    tried: set[str] = set()
+    targets = [c.target for _ in range(3) for c in optimize(definition, results, evalset, llm, tried).changes]
+    assert targets == ["prompt.refusal", "prompt.scope"]  # third attempt: nothing new left to try

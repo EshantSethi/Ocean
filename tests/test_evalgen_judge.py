@@ -263,3 +263,24 @@ def test_merged_conflict_facts_fall_back_to_derived_values(settings, hr_setup, h
     evalset = generate_evalset(req, report, hr_corpus, merged)
     conflict = [c for c in evalset.cases if c.category == "conflict"]
     assert conflict and all(len(c.key_facts) == 2 for c in conflict)
+
+
+def test_answerability_check_drops_answered_refusal_candidates(settings, hr_setup, hr_corpus):
+    req, report, _ = hr_setup
+    question = "When is the Holi holiday this year?"
+    responders = {
+        "evalgen_refusal": lambda v: {"questions": [{"question": question, "reason": "x"}]},
+        "evalgen_answerability": lambda v: {"answered": False} if v["question"] != question else {
+            "answered": True, "chunk_id": next(e["chunk_id"] for e in v["excerpts"] if "Holi" in e["text"]),
+            "quote": "4 March 2026 (Wednesday): Holi"},
+    }
+    evalset = generate_evalset(req, report, hr_corpus, mock_llm(settings, responders))
+    assert question not in [c.question for c in evalset.cases]
+    assert any(d["question"] == question and d["reason"].startswith("documents answer it") for d in evalset.dropped)
+
+    # A fabricated quote cannot get a question dropped.
+    responders["evalgen_answerability"] = lambda v: {"answered": True, "chunk_id": v["excerpts"][0]["chunk_id"],
+                                                     "quote": "Holi is celebrated on 1 April every year."}
+    responders["groundability_topic"] = lambda v: {"status": "unsupported", "evidence": [], "note": ""}
+    evalset = generate_evalset(req, report, hr_corpus, mock_llm(settings, responders))
+    assert question in [c.question for c in evalset.cases]

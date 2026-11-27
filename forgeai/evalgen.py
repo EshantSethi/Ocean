@@ -23,7 +23,7 @@ from dataclasses import dataclass
 from pydantic import BaseModel, Field
 
 from .corpus import Corpus
-from .groundability import check_topic
+from .groundability import SEARCH, check_topic, excerpts
 from .llm.base import BudgetExceeded, LLMError
 from .llm.client import LLM
 from .models import Chunk, EvalCase, EvalSet, Evidence, GroundabilityReport, Requirements
@@ -62,6 +62,12 @@ class _RefusalQ(BaseModel):
 
 class _Refusals(BaseModel):
     questions: list[_RefusalQ] = Field(default_factory=list)
+
+
+class _Answerability(BaseModel):
+    answered: bool
+    chunk_id: str = ""
+    quote: str = ""
 
 
 class _Missing(BaseModel):
@@ -288,8 +294,26 @@ class EvalGenerator:
                                expected_sources=[c.a.doc_id, c.b.doc_id], key_facts=[facts_a[0], facts_b[0]],
                                evidence=[c.a, c.b], notes=f"Documents conflict: {c.explanation}"))
 
+    def _answered_by_documents(self, question: str) -> str | None:
+        """Ask directly whether any retrieved excerpt answers the question; return the verified quote if so."""
+        hits = self.corpus.search(question, SEARCH)
+        if not hits:
+            return None
+        out = self._call("evalgen_answerability", _Answerability, question=question, excerpts=excerpts(hits))
+        if out is None or not out.answered:
+            return None
+        chunk = self.corpus.chunk(out.chunk_id.strip())
+        if chunk is None or chunk.chunk_id not in {h.chunk.chunk_id for h in hits}:
+            return None
+        # Only a quote that really occurs counts; a model cannot talk a case out of the set without evidence.
+        return out.quote.strip() if quote_in_text(out.quote, chunk.text) else None
+
     def _really_unsupported(self, category: str, question: str) -> bool:
-        """Re-check a should-refuse question with the groundability guard."""
+        """Re-check a should-refuse question: a direct answerability check, then the groundability guard."""
+        quote = self._answered_by_documents(question)
+        if quote:
+            self._drop(category, question, f"documents answer it: {quote[:200]}")
+            return False
         finding, _ = check_topic(question, self.corpus, self.llm)
         # "partial" is not good enough: if the documents cover part of the question, an agent can answer
         # it legitimately (e.g. a general storage rule that covers a specific chemical), so the case would
