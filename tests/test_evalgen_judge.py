@@ -203,3 +203,9 @@ def test_conflict_facts_must_contain_the_conflicting_numbers(settings, hr_setup,
     evalset = generate_evalset(req, report, hr_corpus, vague)
     assert not any(c.category == "conflict" for c in evalset.cases)
     assert any("conflicting values" in d["reason"] for d in evalset.dropped)
+
+
+def test_list_markers_are_not_unsupported_numbers(hr_corpus):
+    cid = _chunk_id(hr_corpus, "8 days of casual leave")
+    ans = _answer("Leave types:\n1. Casual leave: 8 days of casual leave.\n2. See the policy.\n4) Done", [cid])
+    assert judge_case(_case(), ans, hr_corpus, None).unsupported_claims == []

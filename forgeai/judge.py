@@ -31,6 +31,7 @@ from .textutil import normalize, numbers, overlap_ratio, quote_in_text
 
 JUDGE_ANSWER_CHARS = 1200
 _CITATION_RE = re.compile(r"\[?[\w./-]+\.\w{2,5}#\d+\]?")
+_LIST_MARKER_RE = re.compile(r"(?m)^\s*(?:\d{1,2}[.)]|[-*•])\s+")
 _REFUSAL_PHRASES = (
     "not covered", "does not cover", "do not cover", "doesn't cover", "don't have information",
     "do not have information", "no information", "not mentioned", "not specified", "not stated",
@@ -53,7 +54,8 @@ def is_refusal(answer: AgentAnswer) -> bool:
 
 
 def _strip_citations(text: str) -> str:
-    return _CITATION_RE.sub(" ", text)
+    """Remove citation ids and list markers ("1.", "2)") so they are not mistaken for stated numbers."""
+    return _LIST_MARKER_RE.sub(" ", _CITATION_RE.sub(" ", text))
 
 
 def match_fact(fact: str, answer: str) -> FactCheck:
