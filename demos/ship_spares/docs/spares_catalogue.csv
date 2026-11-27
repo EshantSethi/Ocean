@@ -1,0 +1,46 @@
+part_no,description,category,compatible_engine,supplier,unit_price_usd,stock_qty,warehouse,lead_time_days,min_order_qty
+OMS-FI-1001,Fuel injection valve nozzle,fuel injection,MAN B&W 6S50MC-C,Oceanic Marine Spares,1450,12,Singapore,0,2
+OMS-FI-1002,Fuel injection valve complete assembly,fuel injection,MAN B&W 6S50MC-C,Oceanic Marine Spares,6200,3,Singapore,0,1
+OMS-FI-1003,Fuel pump plunger and barrel,fuel injection,MAN B&W 6S50MC-C,Oceanic Marine Spares,8900,0,Singapore,28,1
+OMS-CU-1101,Piston ring set (one cylinder),cylinder unit,MAN B&W 6S50MC-C,Oceanic Marine Spares,2350,8,Singapore,0,1
+OMS-CU-1102,Cylinder liner,cylinder unit,MAN B&W 6S50MC-C,Oceanic Marine Spares,24500,1,Singapore,0,1
+OMS-CU-1103,Piston crown,cylinder unit,MAN B&W 6S50MC-C,Oceanic Marine Spares,18700,0,Singapore,35,1
+OMS-CU-1104,Exhaust valve spindle,valves,MAN B&W 6S50MC-C,Oceanic Marine Spares,7400,2,Singapore,0,1
+OMS-CU-1105,Exhaust valve seat,valves,MAN B&W 6S50MC-C,Oceanic Marine Spares,3100,4,Singapore,0,1
+OMS-TC-1201,Turbocharger nozzle ring,turbocharger,MAN B&W 6S50MC-C,Oceanic Marine Spares,11800,0,Singapore,42,1
+OMS-TC-1202,Turbocharger bearing kit,turbocharger,MAN B&W 6S50MC-C,Oceanic Marine Spares,4600,2,Singapore,0,1
+OMS-GS-1301,Cylinder cover O-ring kit,gaskets & seals,MAN B&W 6S50MC-C,Oceanic Marine Spares,320,40,Singapore,0,5
+OMS-GS-1302,Stuffing box sealing ring set,gaskets & seals,MAN B&W 6S50MC-C,Oceanic Marine Spares,980,10,Singapore,0,2
+OMS-FL-1401,Lube oil fine filter element,filters,MAN B&W 6S50MC-C,Oceanic Marine Spares,145,60,Singapore,0,10
+OMS-FL-1402,Fuel oil automatic filter candle,filters,MAN B&W 6S50MC-C,Oceanic Marine Spares,210,35,Singapore,0,10
+OMS-PU-1501,Main lube oil pump mechanical seal,pumps,MAN B&W 6S50MC-C,Oceanic Marine Spares,1250,5,Singapore,0,1
+NEP-FI-2001,Fuel injector complete,fuel injection,Wartsila 6L32,Nordic Engine Parts,3850,6,Rotterdam,0,1
+NEP-FI-2002,Injection pump element,fuel injection,Wartsila 6L32,Nordic Engine Parts,5200,0,Rotterdam,21,1
+NEP-CU-2101,Piston ring set (one cylinder),cylinder unit,Wartsila 6L32,Nordic Engine Parts,1180,10,Rotterdam,0,1
+NEP-CU-2102,Cylinder liner,cylinder unit,Wartsila 6L32,Nordic Engine Parts,9600,0,Rotterdam,21,1
+NEP-CU-2103,Connecting rod big-end bearing shell pair,bearings,Wartsila 6L32,Nordic Engine Parts,860,14,Rotterdam,0,2
+NEP-CU-2104,Main bearing shell pair,bearings,Wartsila 6L32,Nordic Engine Parts,1340,6,Rotterdam,0,1
+NEP-VA-2201,Inlet valve,valves,Wartsila 6L32,Nordic Engine Parts,690,16,Rotterdam,0,2
+NEP-VA-2202,Exhaust valve,valves,Wartsila 6L32,Nordic Engine Parts,940,0,Rotterdam,21,2
+NEP-VA-2203,Valve seat ring,valves,Wartsila 6L32,Nordic Engine Parts,275,24,Rotterdam,0,4
+NEP-GS-2301,Cylinder head gasket set,gaskets & seals,Wartsila 6L32,Nordic Engine Parts,410,20,Rotterdam,0,2
+NEP-TC-2401,Turbocharger cartridge,turbocharger,Wartsila 6L32,Nordic Engine Parts,14200,1,Rotterdam,0,1
+NEP-PU-2501,HT cooling water pump impeller,pumps,Wartsila 6L32,Nordic Engine Parts,1720,3,Rotterdam,0,1
+NEP-PU-2502,Lube oil pump gear set,pumps,Wartsila 6L32,Nordic Engine Parts,2480,0,Rotterdam,21,1
+NEP-FL-2601,Fuel filter cartridge,filters,Wartsila 6L32,Nordic Engine Parts,95,80,Rotterdam,0,12
+NEP-EL-2701,Exhaust gas temperature sensor,electrical,Wartsila 6L32,Nordic Engine Parts,520,9,Rotterdam,0,1
+NEP-EL-2702,Speed pickup sensor,electrical,Wartsila 6L32,Nordic Engine Parts,385,0,Rotterdam,21,1
+KMS-FI-3001,Fuel injection nozzle,fuel injection,Yanmar 6EY18,Konkan Marine Supply,420,25,Mumbai,0,4
+KMS-FI-3002,Fuel injection pump,fuel injection,Yanmar 6EY18,Konkan Marine Supply,2950,2,Mumbai,0,1
+KMS-CU-3101,Piston ring set (one cylinder),cylinder unit,Yanmar 6EY18,Konkan Marine Supply,310,30,Mumbai,0,2
+KMS-CU-3102,Cylinder liner,cylinder unit,Yanmar 6EY18,Konkan Marine Supply,1650,4,Mumbai,0,1
+KMS-GS-3201,Overhaul gasket kit,gaskets & seals,Yanmar 6EY18,Konkan Marine Supply,540,12,Mumbai,0,1
+KMS-FL-3301,Lube oil filter element,filters,Yanmar 6EY18,Konkan Marine Supply,38,150,Mumbai,0,20
+KMS-PU-3401,Sea water pump impeller,pumps,Yanmar 6EY18,Konkan Marine Supply,265,18,Mumbai,0,2
+KMS-BE-3501,Main bearing set,bearings,Yanmar 6EY18,Konkan Marine Supply,890,0,Mumbai,14,1
+KMS-FI-3601,Fuel injector,fuel injection,Caterpillar 3516,Konkan Marine Supply,1120,8,Mumbai,0,2
+KMS-CU-3701,Piston and liner kit,cylinder unit,Caterpillar 3516,Konkan Marine Supply,3480,0,Mumbai,18,1
+KMS-GS-3801,Head gasket,gaskets & seals,Caterpillar 3516,Konkan Marine Supply,145,40,Mumbai,0,4
+KMS-FL-3901,Fuel filter,filters,Caterpillar 3516,Konkan Marine Supply,42,200,Mumbai,0,24
+KMS-EL-4001,Starter motor,electrical,Caterpillar 3516,Konkan Marine Supply,2260,1,Mumbai,0,1
+KMS-PU-4101,Jacket water pump,pumps,Caterpillar 3516,Konkan Marine Supply,3890,0,Mumbai,18,1

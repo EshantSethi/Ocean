@@ -1,0 +1,10 @@
+{
+  "_note": "Answers a requester would give to the intake interview. Matched to questions by order; unanswered questions fall back to recorded assumptions.",
+  "answers": [
+    "Only shore staff at the Mumbai office. Seafarers are out of scope.",
+    "Plain, friendly English. Two to five sentences, then the source.",
+    "Do not give legal or tax advice, and do not discuss individual employees' cases.",
+    "If two documents disagree, say so and quote both rather than choosing one.",
+    "No, that is everything."
+  ]
+}
