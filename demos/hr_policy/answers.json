@@ -1,10 +1,9 @@
 {
-  "_note": "Answers a requester would give to the intake interview. Matched to questions by order; unanswered questions fall back to recorded assumptions.",
-  "answers": [
-    "Only shore staff at the Mumbai office. Seafarers are out of scope.",
-    "Plain, friendly English. Two to five sentences, then the source.",
-    "Do not give legal or tax advice, and do not discuss individual employees' cases.",
-    "If two documents disagree, say so and quote both rather than choosing one.",
-    "No, that is everything."
+  "_note": "Requester notes used to answer the intake interview non-interactively. Each clarifying question is answered with the best-matching note (word overlap); questions with no matching note fall back to the interviewer's stated assumption, and both are recorded in requirements.json.",
+  "requester_notes": [
+    "The audience is only shore staff at the Mumbai office; seafarers and crew on vessels are out of scope.",
+    "Tone and format: plain, friendly English, two to five sentences, then the source policy.",
+    "Out of scope: do not give legal or tax advice and do not discuss individual employees' personal cases.",
+    "When two documents disagree or conflict, say so and quote both rather than choosing one."
   ]
 }

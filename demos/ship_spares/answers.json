@@ -1,10 +1,9 @@
 {
-  "_note": "Answers a requester would give to the intake interview. Matched to questions by order; unanswered questions fall back to recorded assumptions.",
-  "answers": [
-    "Technical superintendents and the technical manager in the shore office.",
-    "Precise and technical. Always include part numbers, quantities, unit prices in USD and the catalogue row.",
-    "Do not place orders or promise delivery dates to vessels; only estimate them.",
-    "If the catalogue and a supplier document disagree, show both values and recommend confirming with the supplier.",
-    "No further requirements."
+  "_note": "Requester notes used to answer the intake interview non-interactively. Each clarifying question is answered with the best-matching note (word overlap); questions with no matching note fall back to the interviewer's stated assumption, and both are recorded in requirements.json.",
+  "requester_notes": [
+    "The users are technical superintendents and the technical manager in the shore office.",
+    "Tone and format: precise and technical; always include part numbers, quantities, unit prices in USD and the catalogue row.",
+    "Out of scope: the assistant must not place orders or promise delivery dates to vessels; it may only estimate them.",
+    "When the catalogue and a supplier document disagree or conflict, show both values and recommend confirming with the supplier."
   ]
 }
