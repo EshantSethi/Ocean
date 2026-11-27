@@ -284,3 +284,11 @@ def test_answerability_check_drops_answered_refusal_candidates(settings, hr_setu
     responders["groundability_topic"] = lambda v: {"status": "unsupported", "evidence": [], "note": ""}
     evalset = generate_evalset(req, report, hr_corpus, mock_llm(settings, responders))
     assert question in [c.question for c in evalset.cases]
+
+
+def test_quoted_document_wording_is_not_a_refusal(hr_corpus):
+    cid = _chunk_id(hr_corpus, "8 days of casual leave")
+    ans = _answer("You get 8 days of casual leave per year. The policy does not cover seafarers.", [cid])
+    assert not is_refusal(ans)
+    assert judge_case(_case(), ans, hr_corpus, None).status == "pass"
+    assert is_refusal(_answer("The documents do not cover this. Please ask HR.", []))

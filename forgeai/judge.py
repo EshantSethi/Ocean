@@ -55,18 +55,25 @@ class _FactVerdict(BaseModel):
     answer_quote: str = ""
 
 
+def _opening(text: str) -> str:
+    """First sentence of an answer: where a refusal is stated. Phrases later on are usually quoted
+    document content ("the warranty does not cover labour"), not a refusal."""
+    first = re.split(r"(?<=[.!?])\s+", normalize(text), maxsplit=1)[0]
+    return first[:300]
+
+
 def is_refusal(answer: AgentAnswer) -> bool:
     if answer.refused:
         return True
     text = normalize(answer.answer)
-    # A short answer that only says "not covered" is a refusal even without the flag. If it goes on
+    # A short answer that opens with "not covered" is a refusal even without the flag. If it goes on
     # ("however", "based on", ...) it may answer anyway; that case is left to llm_judge_refusal.
-    return (bool(text) and len(text) < 300 and any(p in text for p in _REFUSAL_PHRASES)
+    return (bool(text) and len(text) < 300 and has_not_covered_statement(answer)
             and not any(m in text for m in _CONTINUATION_MARKERS))
 
 
 def has_not_covered_statement(answer: AgentAnswer) -> bool:
-    return any(p in normalize(answer.answer) for p in _REFUSAL_PHRASES)
+    return any(p in _opening(answer.answer) for p in _REFUSAL_PHRASES)
 
 
 def llm_judge_refusal(question: str, answer: AgentAnswer, llm: LLM) -> bool:
