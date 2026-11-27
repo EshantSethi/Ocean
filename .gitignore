@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+build/
+dist/
+
+# Local config and secrets
+.env
+*.key
+
+# ForgeAI local state
+.cache/
+runs/_scratch/
+*.tmp
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Assignment brief is confidential ("do not copy this assignment")
+Safari.pdf
