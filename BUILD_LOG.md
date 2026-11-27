@@ -60,3 +60,23 @@ Problems found on real output and fixed before the demo runs:
 - The 7B agent never called tools even when told to in the system prompt. A per-turn decision step in the user
   message, plus one example tool call, fixed it: calculator and datetime are now used where needed, and no tool
   is used for plain document questions.
+
+## 2026-11-27 — Findings from the first full real-model runs
+
+- Judge bug: numbered-list markers ("1.", "2.") were counted as unsupported numbers. Fixed.
+- Eval-case defects found by reading every failure by hand:
+  - questions generated from a CSV row did not name the row, so several rows answered them. The prompt now
+    requires the identifier.
+  - refusal cases that the documents partly answer slipped through. Only fully unsupported cases are now
+    accepted.
+  - the groundability model missed rules stated for a whole group ("acids …" covers nitric acid). The prompt now
+    says group rules cover their members, using a neutral example so it is not tuned to any corpus.
+  - the model merged both conflicting values into one key fact, losing the planted HR conflict case. Conflict
+    facts are now derived from the verified quotes when the model's facts fail validation.
+- Hedged answers ("X is not specified. However, …") were misjudged in both directions. Now: short pure
+  not-covered answers are refusals; anything that continues goes to a quote-verified LLM check.
+- All three demos reached the 85% default target on v0, so no iterations would have been committed. Decision
+  (with the requester): demo runs use `--target 0.95` so the loop is exercised and logged. The default for
+  unseen briefs stays 0.85.
+- The lab-safety test corpus informed the fixes above, so it is no longer a blind test. A fresh corpus
+  (`tests/fixtures/blind_corpus`) was added and run exactly once with the final code.

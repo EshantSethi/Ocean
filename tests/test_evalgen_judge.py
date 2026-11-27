@@ -8,7 +8,7 @@ from forgeai.evalgen import Quotas, fact_supported, generate_evalset, validate_e
 from forgeai.groundability import apply_findings, check_groundability
 from forgeai.judge import is_refusal, judge_case, llm_match_fact, match_fact, scorecard
 from forgeai.models import AgentAnswer, CaseResult, EvalCase, Evidence, Requirements, ToolCallRecord
-from forgeai.textutil import quote_in_text
+from forgeai.textutil import numbers, quote_in_text
 
 from .conftest import FIXTURES, mock_llm
 
@@ -195,14 +195,16 @@ def test_scorecard_counts_not_run_as_not_passed():
     assert card.by_metric["refusal_accuracy"] == 0.5
 
 
-def test_conflict_facts_must_contain_the_conflicting_numbers(settings, hr_setup, hr_corpus):
+def test_conflict_facts_without_numbers_are_replaced_by_quoted_values(settings, hr_setup, hr_corpus):
     req, report, _ = hr_setup
     assert report.contradictions
     vague = mock_llm(settings, {"evalgen_conflict": lambda v: {
         "question": "How much casual leave do I get?", "key_facts": ["days of casual leave", "casual leave"]}})
     evalset = generate_evalset(req, report, hr_corpus, vague)
-    assert not any(c.category == "conflict" for c in evalset.cases)
-    assert any("conflicting values" in d["reason"] for d in evalset.dropped)
+    conflict = [c for c in evalset.cases if c.category == "conflict"]
+    assert conflict
+    for case in conflict:
+        assert all(numbers(f) for f in case.key_facts)  # vague model facts were not used
 
 
 def test_list_markers_are_not_unsupported_numbers(hr_corpus):
@@ -242,3 +244,22 @@ def test_partially_supported_refusal_candidates_are_dropped(settings, hr_setup, 
     for c in evalset.cases:
         if c.category in ("refusal", "missing_evidence"):
             assert hr_corpus.search(c.question, SEARCH) == []
+
+
+def test_conflicting_values_extracted_from_verified_quotes():
+    from forgeai.evalgen import conflicting_values
+    a = "Confirmed employees receive 18 days of annual leave, 10 days of casual leave and 12 days of sick leave."
+    b = "Employees receive 8 days of casual leave per calendar year, credited on 1 January."
+    fa, fb = conflicting_values(a, b)
+    assert "10 days of casual leave" in fa and "8 days of casual leave" in fb
+    assert conflicting_values("The fee is 20 EUR.", "Offices open at 9 on weekdays.") is None
+
+
+def test_merged_conflict_facts_fall_back_to_derived_values(settings, hr_setup, hr_corpus):
+    req, report, _ = hr_setup
+    merged = mock_llm(settings, {"evalgen_conflict": lambda v: {
+        "question": "How much casual leave do I get?",
+        "key_facts": ["employees receive 10 days of casual leave and 8 days of casual leave"]}})
+    evalset = generate_evalset(req, report, hr_corpus, merged)
+    conflict = [c for c in evalset.cases if c.category == "conflict"]
+    assert conflict and all(len(c.key_facts) == 2 for c in conflict)

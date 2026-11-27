@@ -96,6 +96,30 @@ def fact_supported(fact: str, text: str) -> bool:
     return overlap_ratio(fact, text) >= 0.6
 
 
+def _number_windows(quote: str, exclude: set[str]) -> list[str]:
+    """Short phrases around each number in `quote` that is not in `exclude`: "30 days of notice"."""
+    words = quote.split()
+    out = []
+    for i, w in enumerate(words):
+        found = numbers(w)
+        if found and not found <= exclude:
+            out.append(" ".join(words[max(0, i - 1): i + 5]).strip(" .,;:"))
+    return out
+
+
+def conflicting_values(quote_a: str, quote_b: str) -> tuple[str, str] | None:
+    """Pick the pair of number phrases (one per quote) that talk about the same thing with different values."""
+    na, nb = numbers(quote_a), numbers(quote_b)
+    best, best_score = None, 0.0
+    for wa in _number_windows(quote_a, nb):
+        for wb in _number_windows(quote_b, na):
+            ca, cb = content_words(wa) - numbers(wa), content_words(wb) - numbers(wb)
+            score = len(ca & cb) / len(ca | cb) if ca | cb else 0.0
+            if score > best_score:
+                best, best_score = (wa, wb), score
+    return best if best_score >= 0.3 else None
+
+
 class EvalGenerator:
     def __init__(self, req: Requirements, report: GroundabilityReport, corpus: Corpus, llm: LLM,
                  total: int = 24, progress=None):
@@ -253,8 +277,13 @@ class EvalGenerator:
             facts_a = [f for f in out.key_facts if captures(f, c.a.quote)]
             facts_b = [f for f in out.key_facts if captures(f, c.b.quote) and f not in facts_a]
             if not facts_a or not facts_b:
-                self._drop("conflict", out.question, "key facts do not capture both conflicting values")
-                continue
+                # Both statements are verified quotes, so the conflicting values can be taken from them
+                # directly when the model's facts are unusable (e.g. both values merged into one fact).
+                derived = conflicting_values(c.a.quote, c.b.quote)
+                if derived is None:
+                    self._drop("conflict", out.question, "key facts do not capture both conflicting values")
+                    continue
+                facts_a, facts_b = [derived[0]], [derived[1]]
             self._add(EvalCase(case_id="", category="conflict", question=out.question, expected_behavior="answer",
                                expected_sources=[c.a.doc_id, c.b.doc_id], key_facts=[facts_a[0], facts_b[0]],
                                evidence=[c.a, c.b], notes=f"Documents conflict: {c.explanation}"))
