@@ -94,3 +94,36 @@ def _groundability_conflict(v: dict) -> dict:
                 return {"conflicts": [{"a_chunk_id": ca, "a_quote": sa, "b_chunk_id": cb, "b_quote": sb,
                                        "explanation": "mock: same statement with different numbers"}]}
     return {"conflicts": []}
+
+
+# ----------------------------------------------------------------------------- generator and runner
+
+@responder("generator_agent")
+def _generator_agent(v: dict) -> dict:
+    req = v["requirements"]
+    # Proposes every tool on purpose: the deterministic gate in generator.py must filter them.
+    return {
+        "name": "Mock " + req["objective"][:40],
+        "description": req["objective"],
+        "prompt": {"role": f"You help {req['audience']}.", "scope": req["scope"],
+                   "grounding": "Answer from the excerpts.", "refusal": "Refuse when unsure.",
+                   "citation": "Cite chunk ids.", "format": req["output_format"]},
+        "allowed_topics": [t for t in v["supported_topics"] if t != "(none)"],
+        "disallowed_topics": [t for t in v["unsupported_topics"] if t != "(none)"],
+        "tools": [{"name": t["name"], "justification": "mock proposes every tool", "requirement": ""}
+                  for t in v["tools"]],
+        "refusal_message": "Sorry, the documents do not cover that.",
+    }
+
+
+@responder("runner_agent")
+def _runner_agent(v: dict) -> dict:
+    """Extractive answer: the best-matching sentence of the best excerpt, or a refusal."""
+    question, excerpts = v["question"], v["excerpts"]
+    if not isinstance(excerpts, list) or not excerpts:
+        return {"action": "answer", "refused": True, "refusal_reason": "mock: no excerpts"}
+    best = max(excerpts, key=lambda e: overlap_ratio(question, e["text"]))
+    if overlap_ratio(question, best["text"]) < 0.5:
+        return {"action": "answer", "refused": True, "refusal_reason": "mock: excerpts do not match the question"}
+    return {"action": "answer", "answer": _best_sentence(question, best["text"]),
+            "citations": [best["chunk_id"]], "refused": False, "refusal_reason": ""}
