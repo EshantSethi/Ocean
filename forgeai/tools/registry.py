@@ -85,17 +85,27 @@ def run_tool(name: str, arguments: dict, ctx: ToolContext, allowed: list[str] | 
                               output=f"tool failed: {exc.__class__.__name__}: {exc}")
 
 
+# Most specific first: "delivery date calculation" is a date task, not arithmetic.
+_CAPABILITY_ORDER = ("weather", "datetime", "calculator", "csv_lookup")
+
+
+def tool_for_topic(topic: str) -> str | None:
+    """Tool whose strict capability terms appear in the topic's own wording, if any."""
+    text = topic.lower()
+    tools = load_builtin_tools()
+    for name in _CAPABILITY_ORDER:
+        if name in tools and any(term in text for term in tools[name].capability_terms):
+            return name
+    return None
+
+
 def tool_for_capability(topic: str, capabilities: list[str]) -> str | None:
     """Name of the tool that serves `topic`, if the topic is one of the requested capabilities."""
     from ..textutil import overlap_ratio
 
-    text = topic.lower()
     if not any(overlap_ratio(topic, c) >= 0.5 or overlap_ratio(c, topic) >= 0.5 for c in capabilities):
         return None
-    for tool in load_builtin_tools().values():
-        if any(term in text for term in tool.capability_terms):
-            return tool.name
-    return None
+    return tool_for_topic(topic)
 
 
 def load_builtin_tools() -> dict[str, Tool]:

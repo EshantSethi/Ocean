@@ -163,3 +163,20 @@ def test_tool_capabilities_are_not_judged_against_documents(settings, corpus):
     # No tool provides exchange rates, so this one must still be checked against the documents.
     assert by_topic["convert costs to another currency"].status == "unsupported"
     assert by_topic["convert costs to another currency"].tool is None
+
+
+def test_unsupported_topic_that_names_a_tool_capability_is_kept(settings, corpus):
+    # Intake forgot to list the capability; the topic wording still names it.
+    req = Requirements(brief="b", objective="o", scope="s", audience="a", tone="t", knowledge_sources=[],
+                       must_answer=["weather check at the destination", "order total calculation",
+                                    "cost conversion to another currency"],
+                       must_refuse=[], required_capabilities=[])
+    report = check_groundability(req, corpus, mock_llm(settings))
+    by_topic = {f.topic: f for f in report.findings}
+    assert by_topic["weather check at the destination"].tool == "weather"
+    assert by_topic["order total calculation"].tool == "calculator"
+    assert by_topic["cost conversion to another currency"].status == "unsupported"
+
+    from forgeai.generator import gate_tools
+    selected, notes = gate_tools([], apply_findings(req, report), corpus, report)
+    assert {t.name for t in selected} >= {"weather", "calculator"}

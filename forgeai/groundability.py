@@ -18,7 +18,7 @@ from .llm.base import LLMError
 from .llm.client import LLM
 from .models import Contradiction, Evidence, GroundabilityReport, Requirements, RetrievalConfig, TopicFinding
 from .retrieval.index import Hit
-from .tools.registry import tool_for_capability
+from .tools.registry import tool_for_capability, tool_for_topic
 from .textutil import overlap_ratio, quote_in_text
 
 SEARCH = RetrievalConfig(top_k=6, bm25_weight=0.5)
@@ -123,8 +123,14 @@ def check_groundability(req: Requirements, corpus: Corpus, llm: LLM, progress=No
                                          note=f"capability provided by the '{tool}' tool, not by the documents"))
             continue
         finding, hits = check_topic(topic, corpus, llm)
+        if finding.status != "supported" and (tool := tool_for_topic(topic)):
+            # Not in the documents, but the topic itself names something a tool does (e.g. "weather check at
+            # the port"). Intake does not always list such capabilities; this keeps the feature instead of
+            # building an agent that refuses it.
+            finding = TopicFinding(topic=topic, status="supported", tool=tool, evidence=finding.evidence,
+                                   note=f"not in the documents; capability provided by the '{tool}' tool")
         findings.append(finding)
-        if finding.status == "unsupported":
+        if finding.status == "unsupported" or finding.tool:
             continue
         for c in find_conflicts(topic, hits, corpus, llm):
             pair = frozenset((c.a.chunk_id, c.b.chunk_id))

@@ -125,6 +125,15 @@ def gate_tools(proposed: list[_GeneratedTool], req: Requirements, corpus: Corpus
                                             requirement=p.requirement or f"requirements mention: {', '.join(hits)}")
         notes.append(f"attached '{tool.name}': requirement terms {hits}")
 
+    # Topics that groundability found are served by a tool need that tool, whatever the model proposed.
+    for f in (report.findings if report else []):
+        if f.tool and f.tool not in selected and f.tool in registry:
+            if registry[f.tool].requires_csv and not corpus.csv_docs:
+                continue
+            selected[f.tool] = ToolSelection(name=f.tool, justification=registry[f.tool].use_when,
+                                             requirement=f.topic)
+            notes.append(f"attached '{f.tool}' by rule: required topic '{f.topic}' is a capability of this tool")
+
     # A CSV in the corpus that the requirements ask about gets exact lookups even if the model forgot.
     csv_tool = registry["csv_lookup"]
     if corpus.csv_docs and "csv_lookup" not in selected and triggers(csv_tool):
