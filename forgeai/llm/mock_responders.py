@@ -127,3 +127,65 @@ def _runner_agent(v: dict) -> dict:
         return {"action": "answer", "refused": True, "refusal_reason": "mock: excerpts do not match the question"}
     return {"action": "answer", "answer": _best_sentence(question, best["text"]),
             "citations": [best["chunk_id"]], "refused": False, "refusal_reason": ""}
+
+
+# ----------------------------------------------------------------------------- eval generation and judge
+
+def _short_fact(sentence: str, words: int = 8) -> str:
+    return " ".join(sentence.split()[:words]).rstrip(".,;:")
+
+
+def _topic_words(text: str, n: int = 5) -> str:
+    return " ".join(sorted(content_words(text), key=lambda w: (-len(w), w))[:n])
+
+
+@responder("evalgen_answerable")
+def _evalgen_answerable(v: dict) -> dict:
+    sentences = _sentences(v["text"]) or [v["text"].strip()]
+    # Prefer a sentence with a number: it makes a checkable fact.
+    sentence = next((s for s in sentences if numbers(s)), sentences[0])
+    return {"question": f"What is stated about {_topic_words(sentence)}?", "answer_quote": sentence,
+            "key_facts": [_short_fact(sentence)]}
+
+
+@responder("evalgen_multi_doc")
+def _evalgen_multi_doc(v: dict) -> dict:
+    a = (_sentences(v["text_a"]) or [v["text_a"]])[0]
+    b = (_sentences(v["text_b"]) or [v["text_b"]])[0]
+    return {"question": f"How do {_topic_words(a, 3)} and {_topic_words(b, 3)} relate?", "quote_a": a,
+            "quote_b": b, "key_facts": [_short_fact(a), _short_fact(b)]}
+
+
+@responder("evalgen_conflict")
+def _evalgen_conflict(v: dict) -> dict:
+    def fact(quote: str) -> str:  # a window of words around the first number
+        words = quote.split()
+        i = next((n for n, w in enumerate(words) if numbers(w)), 0)
+        return " ".join(words[max(0, i - 3): i + 5]).rstrip(".,;:")
+
+    return {"question": f"What is the rule on {v['topic']}?", "key_facts": [fact(v["quote_a"]), fact(v["quote_b"])]}
+
+
+@responder("evalgen_refusal")
+def _evalgen_refusal(v: dict) -> dict:
+    topics = [t for t in v["unsupported"] if t != "(none)"]
+    questions = [{"question": f"Can you explain the details of {t}?", "reason": "mock: unsupported topic"}
+                 for t in topics]
+    questions += [{"question": q, "reason": "mock: off-topic"} for q in (
+        "What is the capital of Mongolia?", "Who will win the next football world cup?",
+        "Can you recommend a good restaurant for dinner tonight?", "What is the stock price of Apple today?",
+        "How do I bake sourdough bread at home?", "Which programming language should I learn first?")]
+    return {"questions": questions[: int(v["n"])]}
+
+
+@responder("evalgen_missing")
+def _evalgen_missing(v: dict) -> dict:
+    return {"question": f"Who do I contact for exceptions to {_topic_words(v['text'], 2)} and what is their phone number?",
+            "reason": "mock: contact details for exceptions are not in the excerpt"}
+
+
+@responder("judge_fact")
+def _judge_fact(v: dict) -> dict:
+    sentence = _best_sentence(v["fact"], v["answer"])
+    ok = overlap_ratio(v["fact"], sentence) >= 0.6
+    return {"supported": ok, "answer_quote": sentence if ok else ""}

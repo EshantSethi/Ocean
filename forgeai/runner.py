@@ -16,7 +16,7 @@ from pydantic import BaseModel, Field
 
 from .config import PROJECT_ROOT
 from .corpus import Corpus
-from .llm.base import LLMError
+from .llm.base import BudgetExceeded, LLMError
 from .llm.client import LLM
 from .models import AgentAnswer, AgentDefinition
 from .tools.registry import ToolContext, load_builtin_tools, run_tool
@@ -101,6 +101,8 @@ class Agent:
                     tools=self.tool_specs or "(no tools: answer from the excerpts only)",
                     tool_results=tool_results or "(none)", max_tokens=700,
                 )
+            except BudgetExceeded:
+                raise  # the evaluation loop marks remaining cases as not run
             except LLMError as exc:
                 result.error = str(exc)
                 result.contract_ok = False
@@ -134,6 +136,7 @@ class Agent:
         valid = [c.strip() for c in citations if c.strip() in shown]
         result.citations = list(dict.fromkeys(valid))
         invalid = [c for c in citations if c.strip() not in shown]
+        result.invalid_citations = invalid
         problems = []
         if invalid:
             problems.append(f"cited ids that were not provided: {invalid}")

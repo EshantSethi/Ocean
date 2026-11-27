@@ -197,6 +197,7 @@ class AgentAnswer(BaseModel):
     question: str
     answer: str = ""
     citations: list[str] = Field(default_factory=list)
+    invalid_citations: list[str] = Field(default_factory=list)  # cited ids the agent was never shown
     refused: bool = False
     refusal_reason: str = ""
     retrieved: list[str] = Field(default_factory=list)  # chunk ids given to the model
