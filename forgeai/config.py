@@ -36,7 +36,7 @@ class Settings:
     embed_model: str = "nomic-embed-text"
     openai_base_url: str = ""
     openai_api_key: str = ""
-    timeout_s: float = 180.0
+    timeout_s: float = 300.0
     target_score: float = 0.85
     max_iterations: int = 3
     max_llm_calls: int = 1500
@@ -59,7 +59,7 @@ class Settings:
             embed_model=_env("FORGEAI_EMBED_MODEL", "nomic-embed-text"),
             openai_base_url=_env("FORGEAI_OPENAI_BASE_URL", ""),
             openai_api_key=_env("FORGEAI_OPENAI_API_KEY", ""),
-            timeout_s=float(_env("FORGEAI_TIMEOUT_S", "180")),
+            timeout_s=float(_env("FORGEAI_TIMEOUT_S", "300")),
             target_score=float(_env("FORGEAI_TARGET_SCORE", "0.85")),
             # The assignment caps the loop at three iterations; never allow more.
             max_iterations=min(3, int(_env("FORGEAI_MAX_ITERATIONS", "3"))),

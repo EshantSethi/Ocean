@@ -17,11 +17,15 @@ from typing import TypeVar
 from pydantic import BaseModel, ValidationError
 
 from ..config import PROMPTS_DIR, Settings
-from .base import BudgetExceeded, LLMError, Provider
+import time
+
+from .base import BudgetExceeded, LLMError, Provider, TransientLLMError
 from .cache import DiskCache
 
 T = TypeVar("T", bound=BaseModel)
 
+TRANSIENT_RETRIES = 2
+RETRY_BACKOFF_S = 5.0
 _SECTION_RE = re.compile(r"^---(system|user)---\s*$", re.MULTILINE)
 _VAR_RE = re.compile(r"\{\{(\w+)\}\}")
 
@@ -191,10 +195,19 @@ class LLM:
                 return hit["text"]
 
         try:
-            result = self.provider.complete(
-                system=system, user=user, model=model, json_schema=json_schema, temperature=temperature,
-                max_tokens=max_tokens, prompt_name=responder_name or prompt_name, variables=variables,
-            )
+            result = None
+            for attempt in range(TRANSIENT_RETRIES + 1):
+                try:
+                    result = self.provider.complete(
+                        system=system, user=user, model=model, json_schema=json_schema, temperature=temperature,
+                        max_tokens=max_tokens, prompt_name=responder_name or prompt_name, variables=variables,
+                    )
+                    break
+                except TransientLLMError:
+                    # A busy or restarting local server is not a model failure: wait and try again.
+                    if attempt == TRANSIENT_RETRIES:
+                        raise
+                    time.sleep(RETRY_BACKOFF_S * (attempt + 1))
         except LLMError as exc:
             self._record(CallRecord(prompt_name, model, 0, 0, 0.0, cached=False, ok=False, error=str(exc)))
             raise

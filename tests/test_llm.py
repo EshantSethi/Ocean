@@ -112,3 +112,26 @@ def test_mock_provider_is_labelled_and_uncached(settings, prompts_dir):
 def test_mock_without_responder_fails_loudly(settings, prompts_dir):
     with pytest.raises(LLMError):
         make(MockProvider({}), settings, prompts_dir).json("demo", Answer, role="r", items="x")
+
+
+def test_transient_errors_are_retried(settings, prompts_dir, monkeypatch):
+    from forgeai.llm import client
+    from forgeai.llm.base import TransientLLMError
+
+    monkeypatch.setattr(client, "RETRY_BACKOFF_S", 0)
+
+    class Flaky(ScriptedProvider):
+        def complete(self, **kwargs):
+            self.n += 1
+            if self.n < 3:
+                raise TransientLLMError("timed out")
+            return LLMResult(text='{"value": 1, "label": "ok"}')
+
+    provider = Flaky([])
+    assert make(provider, settings, prompts_dir).json("demo", Answer, role="r", items="x").label == "ok"
+    assert provider.n == 3
+
+    always = Flaky([])
+    always.n = -10  # keeps failing
+    with pytest.raises(TransientLLMError):
+        make(always, settings, prompts_dir).json("demo", Answer, role="r", items="y")

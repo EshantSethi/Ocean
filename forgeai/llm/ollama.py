@@ -6,7 +6,7 @@ import time
 
 import httpx
 
-from .base import LLMError, LLMResult
+from .base import LLMError, LLMResult, TransientLLMError
 
 
 class OllamaProvider:
@@ -37,6 +37,8 @@ class OllamaProvider:
                 payload["format"] = "json"
                 resp = httpx.post(f"{self.base_url}/api/chat", json=payload, timeout=self.timeout_s)
             resp.raise_for_status()
+        except (httpx.TimeoutException, httpx.TransportError) as exc:
+            raise TransientLLMError(f"Ollama request failed ({model}): {exc!r}") from exc
         except httpx.HTTPError as exc:
             raise LLMError(f"Ollama request failed ({model}): {exc}") from exc
         data = resp.json()

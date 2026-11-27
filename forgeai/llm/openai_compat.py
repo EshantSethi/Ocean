@@ -6,7 +6,7 @@ import time
 
 import httpx
 
-from .base import LLMError, LLMResult
+from .base import LLMError, LLMResult, TransientLLMError
 
 
 class OpenAICompatProvider:
@@ -35,6 +35,8 @@ class OpenAICompatProvider:
                 f"{self.base_url}/chat/completions", json=payload, headers=self.headers, timeout=self.timeout_s
             )
             resp.raise_for_status()
+        except (httpx.TimeoutException, httpx.TransportError) as exc:
+            raise TransientLLMError(f"OpenAI-compatible request failed ({model}): {exc!r}") from exc
         except httpx.HTTPError as exc:
             raise LLMError(f"OpenAI-compatible request failed ({model}): {exc}") from exc
         data = resp.json()

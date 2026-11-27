@@ -10,6 +10,10 @@ class LLMError(RuntimeError):
     """The model could not be reached or did not produce usable output."""
 
 
+class TransientLLMError(LLMError):
+    """Timeout or connection problem: worth retrying (e.g. the local server was busy)."""
+
+
 class BudgetExceeded(LLMError):
     """The per-run call budget is used up."""
 

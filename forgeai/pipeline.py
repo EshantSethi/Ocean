@@ -35,6 +35,21 @@ Progress = Callable[[str], None]
 MAX_ITERATIONS = 3
 
 
+def _git_commit() -> str:
+    """Commit of the factory code that produced a run (with '+dirty' for uncommitted changes)."""
+    import subprocess
+
+    from .config import PROJECT_ROOT
+    try:
+        sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=PROJECT_ROOT, capture_output=True,
+                             text=True, timeout=5).stdout.strip()
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", "forgeai", "prompts"], cwd=PROJECT_ROOT,
+                               capture_output=True, text=True, timeout=5).stdout.strip()
+        return (sha + ("+dirty" if dirty else "")) or "unknown"
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
+
+
 def _jsonable(data):
     if isinstance(data, BaseModel):
         return data.model_dump(mode="json")
@@ -77,6 +92,7 @@ class FactoryRun:
             if llm.settings.use_llm_judge else "(LLM judge off)",
             "mock": llm.is_mock, "docs": str(self.docs), "started_at": utc_now(),
             "target_score": llm.settings.target_score, "max_iterations": llm.settings.max_iterations,
+            "git_commit": _git_commit(),
         }
         (self.out / "brief.txt").write_text(self.brief + "\n")
         _write(self.out / "run_meta.json", self.meta)
