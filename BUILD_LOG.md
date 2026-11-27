@@ -44,3 +44,19 @@ Engineering decisions and completed milestones, newest at the bottom.
   Any case that newly fails is flagged as a regression, even when the overall score improves.
 - Prompt rewrites are rejected if they introduce new numbers or restate a test question (overfitting guard).
 - Bug found by tests: lists of models were being serialised as strings in the run artifacts. Fixed.
+
+## 2026-11-27 — Real-model smoke tests (qwen2.5:7b-instruct) and fixes
+
+Measured about 15–22 s per model call on an M4 / 16 GB machine; zero JSON-validation failures in 46 calls.
+Problems found on real output and fixed before the demo runs:
+- Intake asked about document facts and used invented facts as default assumptions ("apply 14 days in
+  advance"; the policy says 7). The prompt now restricts questions to requester decisions, and code drops any
+  question whose assumption states a number.
+- The generated prompt told the agent to "use the most recent document" on conflicts. Stating both values with
+  both sources is now a factory baseline rule.
+- Capabilities (weather, totals, date estimates) were judged against the documents and pushed to must-refuse
+  while the matching tool was attached. Topics served by a registered tool are now recorded as tool
+  capabilities. Matching is strict, so "convert to INR" is not treated as a calculator job.
+- The 7B agent never called tools even when told to in the system prompt. A per-turn decision step in the user
+  message, plus one example tool call, fixed it: calculator and datetime are now used where needed, and no tool
+  is used for plain document questions.

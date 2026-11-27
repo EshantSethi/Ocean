@@ -99,7 +99,8 @@ class Agent:
                     "runner_agent", AgentStep, agent_prompt=self.system_prompt, question=question,
                     excerpts=excerpts or "(none found)", conflicts=self.definition.known_conflicts or "(none)",
                     tools=self.tool_specs or "(no tools: answer from the excerpts only)",
-                    tool_results=tool_results or "(none)", max_tokens=700,
+                    tool_results=tool_results or "(none)", next_step=self._next_step(tool_results),
+                    max_tokens=700,
                 )
             except BudgetExceeded:
                 raise  # the evaluation loop marks remaining cases as not run
@@ -126,6 +127,18 @@ class Agent:
         result.refusal_reason = step.refusal_reason.strip()
         self._check_contract(result, step.citations)
         return result
+
+    def _next_step(self, tool_results: list[dict]) -> str:
+        # Small models ignore tool instructions buried in the system prompt; a local, explicit
+        # decision step right before they answer works much better.
+        if not self.tool_names:
+            return "Now reply with your JSON answer."
+        if not tool_results:
+            return ("Before answering, decide: does this question need arithmetic, an exact table lookup, a date "
+                    "calculation or weather data? If yes, reply now with ONE tool call. If not, reply with your "
+                    "JSON answer.")
+        return ("Use the tool results above. Call another tool only if something is still missing; otherwise "
+                "reply with your JSON answer and cite the ids you used.")
 
     def _check_contract(self, result: AgentAnswer, citations: list[str]) -> None:
         """Keep only citations the agent was actually shown; flag contract violations."""

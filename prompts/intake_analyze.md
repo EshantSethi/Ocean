@@ -16,10 +16,13 @@ Rules:
 - required_capabilities: actions beyond reading documents that the brief explicitly asks for
   (e.g. "calculate totals", "check today's date", "look up rows in the catalogue table",
   "check weather at a port"). Leave empty if the brief only asks for answers from documents.
-- questions: at most 5, ONLY where the answer would change the assistant (audience, scope
-  boundary, tone/format, conflict handling...). Never ask about something the brief already states.
-  Asking zero questions is fine. Give each a reason and the default_assumption you will use if the
-  requester does not answer.
+- questions: at most 5, about the REQUESTER'S DECISIONS only: who exactly the users are, scope
+  boundaries and exclusions, tone and answer format, what to do when documents disagree or are
+  silent. NEVER ask about facts or policy content (amounts, procedures, rules): the documents
+  answer those, and the requester is not the source of truth for them. Never ask about something
+  the brief already states. Asking zero questions is fine. Give each a reason and a
+  default_assumption: a cautious preference such as "Answer only for the audience named in the
+  brief", never an invented fact or number.
 - Use only the brief and the inventory. Do not invent document contents.
 Reply with JSON only.
 ---user---

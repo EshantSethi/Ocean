@@ -77,6 +77,7 @@ class TopicFinding(BaseModel):
     evidence: list[Evidence] = Field(default_factory=list)
     note: str = ""
     downgraded: bool = False  # model claimed support but its quotes failed verification
+    tool: str | None = None  # topic is a capability served by this tool, not by the documents
 
 
 class Contradiction(BaseModel):

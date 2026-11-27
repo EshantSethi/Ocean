@@ -139,3 +139,27 @@ def test_unverifiable_contradiction_is_dropped(settings, tmp_path):
     req = Requirements(brief="b", objective="o", scope="s", audience="a", tone="t",
                        must_answer=["casual leave per year"], must_refuse=[], knowledge_sources=[])
     assert check_groundability(req, corpus, mock_llm(settings, fake)).contradictions == []
+
+
+def test_questions_with_invented_fact_assumptions_are_dropped(settings, corpus):
+    qs = [{"question": "How far in advance must leave be requested?", "reason": "r",
+           "default_assumption": "Employees must apply 14 days in advance."},
+          {"question": "Should answers be formal or casual?", "reason": "r",
+           "default_assumption": "Use a neutral, friendly tone."}]
+    llm = mock_llm(settings, {"intake_analyze": _draft(questions=qs)})
+    req = run_intake(BRIEF, corpus, llm, no_answers)
+    assert [q.question for q in req.questions] == ["Should answers be formal or casual?"]
+
+
+def test_tool_capabilities_are_not_judged_against_documents(settings, corpus):
+    req = Requirements(brief="b", objective="o", scope="s", audience="a", tone="t", knowledge_sources=[],
+                       must_answer=["check weather forecast at the destination", "convert costs to another currency"],
+                       must_refuse=[], required_capabilities=["check weather forecast at the destination",
+                                                              "convert costs to another currency"])
+    report = check_groundability(req, corpus, mock_llm(settings))
+    by_topic = {f.topic: f for f in report.findings}
+    assert by_topic["check weather forecast at the destination"].tool == "weather"
+    assert by_topic["check weather forecast at the destination"].status == "supported"
+    # No tool provides exchange rates, so this one must still be checked against the documents.
+    assert by_topic["convert costs to another currency"].status == "unsupported"
+    assert by_topic["convert costs to another currency"].tool is None

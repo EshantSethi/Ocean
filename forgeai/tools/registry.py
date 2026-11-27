@@ -40,6 +40,9 @@ class Tool:
     # Words in the requirements that justify this tool. The generator refuses to attach a tool
     # whose justification shares none of these with the requirements (see generator.gate_tools).
     trigger_terms: tuple[str, ...]
+    # Stricter terms: a required topic containing one of these is a capability this tool provides
+    # (e.g. "check weather at the port"), not something the documents must contain.
+    capability_terms: tuple[str, ...] = ()
     requires_csv: bool = False
 
     def spec(self) -> dict:
@@ -80,6 +83,19 @@ def run_tool(name: str, arguments: dict, ctx: ToolContext, allowed: list[str] | 
     except Exception as exc:  # unexpected bug in a tool should not crash an eval run
         return ToolCallRecord(tool=name, arguments=arguments, ok=False,
                               output=f"tool failed: {exc.__class__.__name__}: {exc}")
+
+
+def tool_for_capability(topic: str, capabilities: list[str]) -> str | None:
+    """Name of the tool that serves `topic`, if the topic is one of the requested capabilities."""
+    from ..textutil import overlap_ratio
+
+    text = topic.lower()
+    if not any(overlap_ratio(topic, c) >= 0.5 or overlap_ratio(c, topic) >= 0.5 for c in capabilities):
+        return None
+    for tool in load_builtin_tools().values():
+        if any(term in text for term in tool.capability_terms):
+            return tool.name
+    return None
 
 
 def load_builtin_tools() -> dict[str, Tool]:

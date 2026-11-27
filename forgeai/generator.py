@@ -26,7 +26,8 @@ from .tools.registry import load_builtin_tools
 # Non-negotiable rules the factory puts at the start of each section. The model's text follows them.
 BASELINE = {
     "grounding": ("Use only the document excerpts and tool results provided with the question. Do not add facts, "
-                  "numbers or rules from general knowledge."),
+                  "numbers or rules from general knowledge. If documents give different values for the same "
+                  "thing, state both values and cite both sources instead of choosing one."),
     "refusal": ("If the excerpts and tool results do not contain the answer, or the question is outside your "
                 "scope, set refused to true and explain briefly instead of guessing."),
     "citation": ("Cite the chunk id of every excerpt or table row you used. Never cite an id that was not "

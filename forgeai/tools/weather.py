@@ -52,5 +52,6 @@ register(Tool(
     input_model=WeatherInput,
     func=_run,
     use_when="users need current or forecast weather conditions at a place (e.g. a port, site or route)",
+    capability_terms=("weather", "forecast"),
     trigger_terms=("weather", "forecast", "wind", "rain", "storm", "temperature", "sea state", "conditions at"),
 ))

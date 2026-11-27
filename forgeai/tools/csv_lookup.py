@@ -71,6 +71,7 @@ register(Tool(
     input_model=CsvLookupInput,
     func=_run,
     use_when="the documents include a CSV table (catalogue, price list, register) that users ask about",
+    capability_terms=(),
     trigger_terms=("csv", "catalog", "table", "list of", "inventory", "stock", "part", "price list", "register",
                    "lookup", "look up", "record", "spreadsheet", "availability"),
     requires_csv=True,

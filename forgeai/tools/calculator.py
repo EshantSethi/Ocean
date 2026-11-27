@@ -63,6 +63,7 @@ register(Tool(
     input_model=CalculatorInput,
     func=_run,
     use_when="the agent must compute totals, quantities, costs, prorated amounts, percentages or other arithmetic",
+    capability_terms=("calculat", "total", "sum of", "multiply", "arithmetic", "compute"),
     trigger_terms=("calculat", "comput", "total", "cost", "sum", "quantit", "percent", "multiply", "prorat",
                    "accru", "how many", "how much", "price", "arithmetic", "estimate"),
 ))

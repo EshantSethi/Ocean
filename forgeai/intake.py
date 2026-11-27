@@ -16,7 +16,7 @@ from pydantic import BaseModel, Field
 from .corpus import Corpus
 from .llm.client import LLM
 from .models import ClarifyingQuestion, Requirements
-from .textutil import content_words, overlap_ratio
+from .textutil import content_words, numbers, overlap_ratio
 
 MAX_QUESTIONS = 5
 
@@ -63,7 +63,13 @@ def _clean_list(items: list[str], limit: int = 15) -> list[str]:
 def _select_questions(questions: list[DraftQuestion]) -> list[DraftQuestion]:
     unique: list[DraftQuestion] = []
     for q in questions:
-        if q.question.strip() and all(overlap_ratio(q.question, u.question) < 0.7 for u in unique):
+        if not q.question.strip():
+            continue
+        # A default assumption that states a number is an invented fact ("apply 14 days in advance"),
+        # not a preference. Such questions ask about document content, which the requester doesn't own.
+        if numbers(q.default_assumption):
+            continue
+        if all(overlap_ratio(q.question, u.question) < 0.7 for u in unique):
             unique.append(q)
     # The cap is enforced here, not trusted to the prompt.
     return unique[:MAX_QUESTIONS]

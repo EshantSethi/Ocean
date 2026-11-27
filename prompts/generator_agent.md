@@ -9,7 +9,8 @@ Sections:
 - scope: which topics it handles (name them) and which it must refuse (name them, including every
   unsupported topic listed below).
 - grounding: how to use the provided document excerpts and tool results; never add outside
-  knowledge, numbers or policies; how to handle the listed document conflicts.
+  knowledge, numbers or policies. When documents conflict, the assistant must state BOTH values with
+  both sources and never pick one silently.
 - refusal: exactly when to refuse and how to phrase it politely; refusing is correct when the
   excerpts do not contain the answer.
 - citation: cite the chunk ids of the excerpts / rows used.

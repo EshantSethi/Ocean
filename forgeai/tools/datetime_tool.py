@@ -54,6 +54,7 @@ register(Tool(
     input_model=DateTimeInput,
     func=_run,
     use_when="answers depend on today's date, deadlines, notice periods, delivery dates or elapsed time",
+    capability_terms=("today", "current date", "date", "deadline", "days between", "elapsed"),
     trigger_terms=("today", "date", "deadline", "days", "when", "notice period", "delivery", "lead time",
                    "expir", "due", "schedule", "calendar", "upcoming", "holiday", "week"),
 ))

@@ -60,7 +60,8 @@ def groundability_markdown(g: GroundabilityReport) -> str:
     for f in g.findings:
         ev = "; ".join(f'{e.chunk_id}: "{_cell(e.quote, 90)}"' for e in f.evidence)
         note = (" — " if ev and f.note else "") + _cell(f.note, 150)
-        status = f.status + (" (downgraded: quotes failed verification)" if f.downgraded else "")
+        status = f.status + (" (downgraded: quotes failed verification)" if f.downgraded else "") + \
+            (f" (tool: {f.tool})" if f.tool else "")
         lines.append(f"| {_cell(f.topic, 60)} | {status} | {ev}{note} |")
     lines += ["", "**Contradictions between documents:**"]
     if not g.contradictions:

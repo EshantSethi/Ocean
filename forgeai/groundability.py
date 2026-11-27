@@ -18,6 +18,7 @@ from .llm.base import LLMError
 from .llm.client import LLM
 from .models import Contradiction, Evidence, GroundabilityReport, Requirements, RetrievalConfig, TopicFinding
 from .retrieval.index import Hit
+from .tools.registry import tool_for_capability
 from .textutil import overlap_ratio, quote_in_text
 
 SEARCH = RetrievalConfig(top_k=6, bm25_weight=0.5)
@@ -116,6 +117,11 @@ def check_groundability(req: Requirements, corpus: Corpus, llm: LLM, progress=No
     for i, topic in enumerate(req.must_answer):
         if progress:
             progress(f"groundability {i + 1}/{len(req.must_answer)}: {topic}")
+        tool = tool_for_capability(topic, req.required_capabilities)
+        if tool:
+            findings.append(TopicFinding(topic=topic, status="supported", tool=tool,
+                                         note=f"capability provided by the '{tool}' tool, not by the documents"))
+            continue
         finding, hits = check_topic(topic, corpus, llm)
         findings.append(finding)
         if finding.status == "unsupported":
