@@ -14,6 +14,8 @@ because a small model will sometimes invent quotes, facts or test cases.
 
 Built for the OceanAI Jr. GenAI Engineer assignment.
 
+**Demo video (3.5 min):** https://drive.google.com/file/d/1AJ9BUpmmQWVuDK0YJvB4b4c9PQlU7rIA/view?usp=sharing
+
 ## What it does
 
 ```
