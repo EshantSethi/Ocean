@@ -8,7 +8,7 @@
   "started_at": "2026-11-27T15:02:11Z",
   "target_score": 0.85,
   "max_iterations": 3,
-  "git_commit": "056ed08",
+  "git_commit": "ddcaa39",
   "retrieval_mode": "hybrid",
   "skipped_files": [],
   "evalset_problems": [],

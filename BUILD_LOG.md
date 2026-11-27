@@ -94,7 +94,7 @@ Problems found on real output and fixed before the demo runs:
   don't support them.
 - Judge: refusal phrases only count in the answer's opening sentence. A correct warranty answer quoting "does
   not cover labour" had been scored as a refusal.
-- Final runs (commit 056ed08): HR 83%, spares 79% (both with target 95%, not reached), lab safety 87%, blind
+- Final runs (commit ddcaa39): HR 83%, spares 79% (both with target 95%, not reached), lab safety 87%, blind
   sports centre 85%. Every remaining failure was reviewed by hand: 8 real agent errors, 3 eval-case errors
   (README "Results").
 - Left unfixed on purpose and documented: calculator over-attachment on the blind corpus ("price" trigger), false

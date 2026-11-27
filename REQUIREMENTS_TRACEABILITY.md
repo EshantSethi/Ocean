@@ -12,7 +12,7 @@ Maps each of the nine mandatory requirements to its implementation files and tes
 | 6 | Critic–optimizer loop | `forgeai/diagnose.py`, `forgeai/optimizer.py`, `prompts/optimizer_section.md`, `forgeai/pipeline.py` (`optimize_loop`) | `tests/test_optimizer_pipeline.py` | done; unit-tested (mock) and exercised in 4 real-model runs |
 | 7 | Honest reporting | `forgeai/report.py`, `forgeai/pipeline.py` (`report`) | `tests/test_optimizer_pipeline.py` | done; unit-tested (mock) and exercised in 4 real-model runs |
 | 8 | Runnable product | `forgeai/runner.py`, `forgeai/cli.py` (`chat`) | `tests/test_generator_runner.py` | done; unit-tested (mock) and exercised in 4 real-model runs |
-| 9 | Two full demonstrations | `demos/hr_policy/`, `demos/ship_spares/`, `runs/hr_policy/`, `runs/ship_spares/` (+ `runs/unseen_lab_safety/`, `runs/blind_sports_centre/`) | `tests/test_optimizer_pipeline.py` (mock end-to-end, both demos + unseen corpus) | done: complete artifacts of both demos committed (qwen2.5:7b-instruct, commit 056ed08) |
+| 9 | Two full demonstrations | `demos/hr_policy/`, `demos/ship_spares/`, `runs/hr_policy/`, `runs/ship_spares/` (+ `runs/unseen_lab_safety/`, `runs/blind_sports_centre/`) | `tests/test_optimizer_pipeline.py` (mock end-to-end, both demos + unseen corpus) | done: complete artifacts of both demos committed (qwen2.5:7b-instruct, commit ddcaa39) |
 
 ## Evidence in the committed runs
 

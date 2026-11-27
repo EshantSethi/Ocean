@@ -173,7 +173,7 @@ The tests cover:
 ## Results of the committed runs
 
 All four runs used `qwen2.5:7b-instruct` (generation, agent and judge) and `nomic-embed-text` on a 16 GB Apple
-M4, with factory commit `056ed08` (recorded in each `run_meta.json`). The two demos ran with requester notes and
+M4, with factory commit `ddcaa39` (recorded in each `run_meta.json`). The two demos ran with requester notes and
 `--target 0.95`, so the optimizer has something to do. The other two ran unattended (`build` with no answers,
 default target 0.85), the way the review run will.
 
@@ -228,7 +228,7 @@ identical prompts.
 - `tests/fixtures/unseen_corpus` (lab safety) was used during development to find generic weaknesses (see
   `BUILD_LOG.md`), so it is not a blind test.
 - `tests/fixtures/blind_corpus` (sports centre) was added once the factory was otherwise final. One earlier run
-  of it was stopped before any results were read. Its first complete run (commit `129b132`, 17/20) was then
+  of it was stopped before any results were read. Its first complete run (commit `a6a70e2`, 17/20) was then
   reviewed. The two code changes made after that review came from failures in the spares run, not this corpus.
   Its calculator finding was deliberately left unfixed. Replayed on the final commit, it gives the same 17/20.
 
