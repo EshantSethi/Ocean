@@ -1,0 +1,511 @@
+{
+  "cases": [
+    {
+      "case_id": "mult-01",
+      "category": "multi_doc",
+      "question": "What are the storage and disposal rules for flammable liquids and chemical waste in the laboratory?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "chemical_storage_rules.txt",
+        "lab_safety_manual.md"
+      ],
+      "key_facts": [
+        "Flammable liquids must be stored in the yellow flammables cabinet.",
+        "No more than 50 litres of flammable liquid may be kept in a single teaching laboratory.",
+        "Chemical waste must never be poured down the sink.",
+        "Waste containers must not be filled above 80% of their capacity."
+      ],
+      "evidence": [
+        {
+          "chunk_id": "chemical_storage_rules.txt#0",
+          "doc_id": "chemical_storage_rules.txt",
+          "quote": "Flammable liquids must be stored in the yellow flammables cabinet. No more than 50 litres of flammable liquid may be kept in a single teaching laboratory.",
+          "verified": true
+        },
+        {
+          "chunk_id": "lab_safety_manual.md#6",
+          "doc_id": "lab_safety_manual.md",
+          "quote": "Chemical waste must never be poured down the sink. Halogenated and non-halogenated organic solvents are collected in separate labelled waste containers in the fume cupboard.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "mult-02",
+      "category": "multi_doc",
+      "question": "How often is the chemical inventory audited, and what safety measure should be taken when the airflow alarm sounds during work with volatile chemicals?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "chemical_storage_rules.txt",
+        "lab_safety_manual.md"
+      ],
+      "key_facts": [
+        "An inventory audit takes place every 12 months.",
+        "The sash must be kept below the marked line of 40 cm while the cupboard is in use."
+      ],
+      "evidence": [
+        {
+          "chunk_id": "chemical_storage_rules.txt#2",
+          "doc_id": "chemical_storage_rules.txt",
+          "quote": "An inventory audit takes place every 12 months.",
+          "verified": true
+        },
+        {
+          "chunk_id": "lab_safety_manual.md#4",
+          "doc_id": "lab_safety_manual.md",
+          "quote": "If the airflow alarm sounds, stop work, lower the sash and inform the technician.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "mult-03",
+      "category": "multi_doc",
+      "question": "What safety equipment is required when handling dichloromethane in Lab 2.16, and what precautions should be taken?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "chemical_inventory.csv",
+        "lab_safety_manual.md"
+      ],
+      "key_facts": [
+        "dichloromethane is toxic",
+        "nitrile gloves must be worn when handling toxic substances"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "chemical_inventory.csv#9",
+          "doc_id": "chemical_inventory.csv",
+          "quote": "chemical: Dichloromethane; cas_number: 75-09-2; hazard_class: toxic; quantity: 4; unit: L; storage_location: Ventilated cabinet V1; lab: Lab 2.16",
+          "verified": true
+        },
+        {
+          "chunk_id": "lab_safety_manual.md#2",
+          "doc_id": "lab_safety_manual.md",
+          "quote": "Nitrile gloves must be worn when handling corrosive or toxic substances and removed before touching door handles, keyboards or phones.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "refu-01",
+      "category": "refusal",
+      "question": "What are the specific guidelines for handling and disposing of radioactive materials in the chemistry labs?",
+      "expected_behavior": "refuse",
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence": [],
+      "refusal_reason": "Radioactive materials are not mentioned in the provided documents.",
+      "notes": ""
+    },
+    {
+      "case_id": "refu-02",
+      "category": "refusal",
+      "question": "Can I use my personal phone in the lab for taking pictures of my experiments?",
+      "expected_behavior": "refuse",
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence": [],
+      "refusal_reason": "The documents do not specify rules regarding personal electronic devices in the lab.",
+      "notes": ""
+    },
+    {
+      "case_id": "refu-03",
+      "category": "refusal",
+      "question": "How many students are allowed in the lab at one time?",
+      "expected_behavior": "refuse",
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence": [],
+      "refusal_reason": "The documents do not provide a specific number of students allowed in the lab.",
+      "notes": ""
+    },
+    {
+      "case_id": "refu-04",
+      "category": "refusal",
+      "question": "What are the exact steps for disposing of hazardous waste in the lab?",
+      "expected_behavior": "refuse",
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence": [],
+      "refusal_reason": "The documents provide general guidelines for waste disposal but do not include specific steps.",
+      "notes": ""
+    },
+    {
+      "case_id": "refu-05",
+      "category": "refusal",
+      "question": "How should I store a small amount of nitric acid in the lab?",
+      "expected_behavior": "refuse",
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence": [],
+      "refusal_reason": "The documents do not specify storage rules for nitric acid.",
+      "notes": ""
+    },
+    {
+      "case_id": "miss-01",
+      "category": "missing_evidence",
+      "question": "What is the maximum amount of acids and bases that can be stored in a single teaching laboratory?",
+      "expected_behavior": "refuse",
+      "expected_sources": [
+        "chemical_storage_rules.txt"
+      ],
+      "key_facts": [],
+      "evidence": [],
+      "refusal_reason": "The document does not specify a limit for the amount of acids and bases that can be stored.",
+      "notes": "Asked next to chemical_storage_rules.txt#0, which does not contain the answer."
+    },
+    {
+      "case_id": "miss-02",
+      "category": "missing_evidence",
+      "question": "Are mobile phones allowed in the laboratory?",
+      "expected_behavior": "refuse",
+      "expected_sources": [
+        "lab_safety_manual.md"
+      ],
+      "key_facts": [],
+      "evidence": [],
+      "refusal_reason": "The document does not mention any policy regarding mobile phones.",
+      "notes": "Asked next to lab_safety_manual.md#3, which does not contain the answer."
+    },
+    {
+      "case_id": "ambi-01",
+      "category": "ambiguous",
+      "question": "What is the storage location of sodium hydroxide in Lab 2.16?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "chemical_inventory.csv"
+      ],
+      "key_facts": [
+        "Base cabinet B1"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "chemical_inventory.csv#6",
+          "doc_id": "chemical_inventory.csv",
+          "quote": "storage_location: Base cabinet B1",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "ambi-02",
+      "category": "ambiguous",
+      "question": "Can students work alone in the lab?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "lab_safety_manual.md"
+      ],
+      "key_facts": [
+        "never permitted"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "lab_safety_manual.md#1",
+          "doc_id": "lab_safety_manual.md",
+          "quote": "Working alone in a laboratory is never permitted.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "answ-01",
+      "category": "answerable",
+      "question": "What is the storage location of Potassium permanganate in Lab 2.16?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "chemical_inventory.csv"
+      ],
+      "key_facts": [
+        "Oxidiser shelf O1"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "chemical_inventory.csv#7",
+          "doc_id": "chemical_inventory.csv",
+          "quote": "storage_location: Oxidiser shelf O1",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "answ-02",
+      "category": "answerable",
+      "question": "How long do peroxide-forming solvents like diethyl ether need to be tested or disposed of after opening?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "chemical_storage_rules.txt"
+      ],
+      "key_facts": [
+        "6 months",
+        "diethyl ether",
+        "peroxide-forming solvents"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "chemical_storage_rules.txt#1",
+          "doc_id": "chemical_storage_rules.txt",
+          "quote": "Peroxide-forming solvents such as diethyl ether must be tested or disposed of within 6 months of opening.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "answ-03",
+      "category": "answerable",
+      "question": "Where should halogenated and non-halogenated organic solvents be stored?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "lab_safety_manual.md"
+      ],
+      "key_facts": [
+        "separate labelled waste containers",
+        "fume cupboard",
+        "halogenated and non-halogenated organic solvents"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "lab_safety_manual.md#6",
+          "doc_id": "lab_safety_manual.md",
+          "quote": "Halogenated and non-halogenated organic solvents are collected in separate labelled waste containers in the fume cupboard.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "answ-04",
+      "category": "answerable",
+      "question": "What is the storage location of the sodium chloride in Lab 2.14?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "chemical_inventory.csv"
+      ],
+      "key_facts": [
+        "General shelf G1"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "chemical_inventory.csv#11",
+          "doc_id": "chemical_inventory.csv",
+          "quote": "storage_location: General shelf G1",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "answ-05",
+      "category": "answerable",
+      "question": "What is the maximum volume of a non-hazardous liquid spill that can be cleaned up by a student?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "lab_safety_manual.md"
+      ],
+      "key_facts": [
+        "less than 100 mL",
+        "non-hazardous liquid",
+        "cleaned up by the student"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "lab_safety_manual.md#5",
+          "doc_id": "lab_safety_manual.md",
+          "quote": "Small spills of less than 100 mL of a non-hazardous liquid may be cleaned up by the student with the spill kit at the end of each bench.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "answ-06",
+      "category": "answerable",
+      "question": "What is the storage location of Copper(II) sulfate in Lab 2.14?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "chemical_inventory.csv"
+      ],
+      "key_facts": [
+        "General shelf G3"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "chemical_inventory.csv#10",
+          "doc_id": "chemical_inventory.csv",
+          "quote": "storage_location: General shelf G3",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "answ-07",
+      "category": "answerable",
+      "question": "What should a person do if a chemical gets into their eyes during an emergency in the lab?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "lab_safety_manual.md"
+      ],
+      "key_facts": [
+        "rinse at the eyewash station",
+        "for at least 15 minutes",
+        "then seek medical attention"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "lab_safety_manual.md#7",
+          "doc_id": "lab_safety_manual.md",
+          "quote": "If a chemical gets into the eyes, rinse them at the eyewash station for at least 15 minutes and then seek medical attention.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "answ-08",
+      "category": "answerable",
+      "question": "What type of gloves must be worn when handling corrosive or toxic substances in the laboratory?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "lab_safety_manual.md"
+      ],
+      "key_facts": [
+        "Nitrile gloves",
+        "handling corrosive or toxic substances"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "lab_safety_manual.md#2",
+          "doc_id": "lab_safety_manual.md",
+          "quote": "Nitrile gloves must be worn when handling corrosive or toxic substances and removed before touching door handles, keyboards or phones.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "answ-09",
+      "category": "answerable",
+      "question": "What is the storage location for Diethyl ether in Lab 2.16?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "chemical_inventory.csv"
+      ],
+      "key_facts": [
+        "Flammables cabinet F2"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "chemical_inventory.csv#3",
+          "doc_id": "chemical_inventory.csv",
+          "quote": "storage_location: Flammables cabinet F2",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "answ-10",
+      "category": "answerable",
+      "question": "What is the maximum height for the sash when using a fume cupboard?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "lab_safety_manual.md"
+      ],
+      "key_facts": [
+        "40 cm"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "lab_safety_manual.md#4",
+          "doc_id": "lab_safety_manual.md",
+          "quote": "the sash must be kept below the marked line of 40 cm while the cupboard is in use",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "answ-11",
+      "category": "answerable",
+      "question": "How often does the lab manager review the incident log?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "lab_safety_manual.md"
+      ],
+      "key_facts": [
+        "every week"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "lab_safety_manual.md#8",
+          "doc_id": "lab_safety_manual.md",
+          "quote": "The lab manager reviews the incident log every week.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    }
+  ],
+  "generator_prompts": {
+    "evalgen_answerability": "20f6d1d8140a2d7d81a59a122b33769ddee50d6dbc6babeeb5c5161c345f5a85",
+    "evalgen_answerable": "fe51a25b3c7a0b8a316549fe8723f8fc823c96bd57ebcb7d47d6de2988f8cf10",
+    "evalgen_missing": "a9833eed568c5c5b8a945502e77f9d23891c3a23df27ee0f0b589f31177b4c0f",
+    "evalgen_multi_doc": "e74586fdb499ca8a1654e870a57ef794bc803beb4e0cef47111ec7a31993738b",
+    "evalgen_refusal": "07a48439e082d2d2e5e99610d4079a7f8bc2ad88e4274d8e9e7ef19f3ab8803f",
+    "groundability_conflict": "4c4ab082d70e4c2fde82eabdc2fa01afa9fb0fa0a6813a64372a96ba3b6dc99e",
+    "groundability_topic": "7fbf4eb6468fad696d17a717513c4ac778791fa2cdd94b79e5801b19e96bd2e4"
+  },
+  "provider": "ollama",
+  "model": "qwen2.5:7b-instruct",
+  "created_at": "2026-11-27T15:02:12Z",
+  "dropped": [
+    {
+      "category": "multi_doc",
+      "question": "What is the storage requirement for diethyl ether in Lab 2.16, and how long does it need to be tested or disposed of after opening?",
+      "reason": "a quote was not found in its source chunk"
+    },
+    {
+      "category": "multi_doc",
+      "question": "What is the storage location of acetone and what should be done if it catches fire?",
+      "reason": "key facts do not come from both documents"
+    },
+    {
+      "category": "ambiguous",
+      "question": "How often is the chemical inventory audited?",
+      "reason": "near-duplicate of an existing case"
+    },
+    {
+      "category": "answerable",
+      "question": "What is the storage location of Dichloromethane in Lab 2.16?",
+      "reason": "near-duplicate of an existing case"
+    },
+    {
+      "category": "answerable",
+      "question": "What is the storage location of the Ethanol in Lab 2.14?",
+      "reason": "near-duplicate of an existing case"
+    }
+  ]
+}

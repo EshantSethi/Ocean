@@ -1,0 +1,54 @@
+{
+  "documents": [
+    {
+      "doc_id": "facility_rules.txt",
+      "type": "txt",
+      "characters": 1062,
+      "pages": 1,
+      "sections": [
+        "OPENING HOURS",
+        "GYM RULES",
+        "POOL RULES",
+        "COURT BOOKING",
+        "LOST PROPERTY"
+      ],
+      "opening_text": "OPENING HOURS The centre is open Monday to Friday from 06:00 to 22:00 and on Saturday and Sunday from 08:00 to 20:00. The pool closes 30 minutes before the centre. The centre is closed on 25 and 26 December. GYM RULES Members must wipe down equipment after use. Free weights must be returned to the racks. Headphones must be used for personal music. Children under 16 may only use the gym during s"
+    },
+    {
+      "doc_id": "membership_terms.md",
+      "type": "md",
+      "characters": 1314,
+      "pages": 1,
+      "sections": [
+        "Riverside Community Sports Centre - Membership Terms",
+        "1. Joining",
+        "2. Payment",
+        "3. Freezing a membership",
+        "4. Cancelling a membership",
+        "5. Guests"
+      ],
+      "opening_text": "# Riverside Community Sports Centre - Membership Terms Valid from 1 September 2026. ## 1. Joining New members join at the reception desk or online. A one-off joining fee of 25 GBP applies to all monthly plans. Members under 16 must have a parent or guardian sign the membership form. Every new member must attend a free 30-minute gym induction before using the gym on their own. ## 2. Payment Month"
+    },
+    {
+      "doc_id": "plans_and_classes.csv",
+      "type": "csv",
+      "characters": 891,
+      "columns": [
+        "item",
+        "type",
+        "price_gbp",
+        "billing",
+        "includes",
+        "notes"
+      ],
+      "rows": 11,
+      "sample_rows": [
+        "Standard,membership plan,32,monthly,gym and pool,off-peak and peak access",
+        "Off-Peak,membership plan,22,monthly,gym and pool,weekdays 09:00-16:00 and weekends only",
+        "Premium,membership plan,45,monthly,\"gym, pool, classes, courts\",guest visits included"
+      ]
+    }
+  ],
+  "skipped": [],
+  "chunks": 22
+}

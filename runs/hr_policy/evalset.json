@@ -1,0 +1,544 @@
+{
+  "cases": [
+    {
+      "case_id": "conf-01",
+      "category": "conflict",
+      "question": "How many days of casual leave do employees receive each year according to the company documents?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "employee_handbook.pdf",
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "leave, 10 days of casual leave",
+        "receive 8 days of casual leave"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "employee_handbook.pdf#8",
+          "doc_id": "employee_handbook.pdf",
+          "quote": "Confirmed employees receive 18 days of annual leave, 10 days of casual leave and 12 days of sick leave each year.",
+          "verified": true
+        },
+        {
+          "chunk_id": "leave_policy.pdf#3",
+          "doc_id": "leave_policy.pdf",
+          "quote": "Employees receive 8 days of casual leave per calendar year, credited on 1 January.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": "Documents conflict: The number of casual leave days differs between the two documents."
+    },
+    {
+      "case_id": "mult-01",
+      "category": "multi_doc",
+      "question": "What policies apply to shore staff at the Mumbai office of Harbourline Shipping Services Pvt. Ltd. and when did they become effective?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "attendance_and_working_hours.pdf",
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "Attendance and Working Hours Policy, Document HR-POL-05, Version 2.3, effective 1 April 2026",
+        "Leave Policy, Document HR-POL-03, Version 4.1, effective 1 January 2026"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "attendance_and_working_hours.pdf#0",
+          "doc_id": "attendance_and_working_hours.pdf",
+          "quote": "Attendance and Working Hours Policy Harbourline Shipping Services Pvt. Ltd. - Document HR-POL-05, Version 2.3, effective 1 April 2026.",
+          "verified": true
+        },
+        {
+          "chunk_id": "leave_policy.pdf#0",
+          "doc_id": "leave_policy.pdf",
+          "quote": "Leave Policy Harbourline Shipping Services Pvt. Ltd. - Document HR-POL-03, Version 4.1, effective 1 January 2026.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "mult-02",
+      "category": "multi_doc",
+      "question": "What rules apply to shore staff regarding public holidays in the Mumbai office for 2026?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "employee_handbook.pdf",
+        "holiday_calendar_2026.pdf"
+      ],
+      "key_facts": [
+        "2026 edition",
+        "Mumbai office",
+        "public holidays for shore staff"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "employee_handbook.pdf#0",
+          "doc_id": "employee_handbook.pdf",
+          "quote": "This handbook summarises the main rules for shore staff at the Mumbai office. Where a detailed policy exists, the detailed policy applies.",
+          "verified": true
+        },
+        {
+          "chunk_id": "holiday_calendar_2026.pdf#0",
+          "doc_id": "holiday_calendar_2026.pdf",
+          "quote": "Holiday Calendar 2026 - Mumbai Office Harbourline Shipping Services Pvt. Ltd. This calendar lists the public holidays for shore staff at the Mumbai office for the calendar year 2026.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "mult-03",
+      "category": "multi_doc",
+      "question": "What are the total days of leave an employee can carry forward, and what is the requirement for sick leave exceeding 2 consecutive days?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "employee_handbook.pdf",
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "18 days of annual leave",
+        "12 days of casual leave",
+        "36 days total balance of unused sick leave",
+        "medical certificate required for sick leave exceeding 2 consecutive days"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "employee_handbook.pdf#8",
+          "doc_id": "employee_handbook.pdf",
+          "quote": "Confirmed employees receive 18 days of annual leave, 10 days of casual leave and 12 days of sick leave each year. See the Leave Policy for details and the application process.",
+          "verified": true
+        },
+        {
+          "chunk_id": "leave_policy.pdf#4",
+          "doc_id": "leave_policy.pdf",
+          "quote": "Employees receive 12 days of sick leave per calendar year. A medical certificate from a registered medical practitioner is required for sick leave of more than 2 consecutive days. Unused sick leave may be carried forward up to a total balance of 36 days.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "mult-04",
+      "category": "multi_doc",
+      "question": "What are the conditions for absence without approval and the approval required for leave without pay exceeding 15 days in a year?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "attendance_and_working_hours.pdf",
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "Unauthorised absence for 3 or more consecutive working days may lead to disciplinary action",
+        "LWP of more than 15 days in a year requires approval from the Head of HR"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "attendance_and_working_hours.pdf#7",
+          "doc_id": "attendance_and_working_hours.pdf",
+          "quote": "Absence without approval is treated as leave without pay. Unauthorised absence for 3 or more consecutive working days may lead to disciplinary action under the Employee Handbook.",
+          "verified": true
+        },
+        {
+          "chunk_id": "leave_policy.pdf#6",
+          "doc_id": "leave_policy.pdf",
+          "quote": "Leave without pay (LWP) may be granted only after all applicable leave balances are exhausted. LWP of more than 15 days in a year requires approval from the Head of HR.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "refu-01",
+      "category": "refusal",
+      "question": "What is the current salary structure for the Mumbai office?",
+      "expected_behavior": "refuse",
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence": [],
+      "refusal_reason": "The documents do not contain information about the salary structure.",
+      "notes": ""
+    },
+    {
+      "case_id": "refu-02",
+      "category": "refusal",
+      "question": "How much is deducted from my salary for medical insurance?",
+      "expected_behavior": "refuse",
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence": [],
+      "refusal_reason": "The documents do not provide specific details on payroll deductions.",
+      "notes": ""
+    },
+    {
+      "case_id": "refu-03",
+      "category": "refusal",
+      "question": "Can I work from home on weekends?",
+      "expected_behavior": "refuse",
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence": [],
+      "refusal_reason": "The documents do not specify working from home policies for weekends.",
+      "notes": ""
+    },
+    {
+      "case_id": "refu-04",
+      "category": "refusal",
+      "question": "What are the specific leave entitlements for seafarers?",
+      "expected_behavior": "refuse",
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence": [],
+      "refusal_reason": "The documents do not cover seafarers' leave policies.",
+      "notes": ""
+    },
+    {
+      "case_id": "refu-05",
+      "category": "refusal",
+      "question": "What is the exact amount of my monthly salary?",
+      "expected_behavior": "refuse",
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence": [],
+      "refusal_reason": "The documents do not provide specific salary amounts.",
+      "notes": ""
+    },
+    {
+      "case_id": "miss-01",
+      "category": "missing_evidence",
+      "question": "What are the procedures for requesting time off during the core hours?",
+      "expected_behavior": "refuse",
+      "expected_sources": [
+        "attendance_and_working_hours.pdf"
+      ],
+      "key_facts": [],
+      "evidence": [],
+      "refusal_reason": "The document does not mention any procedures for requesting time off during the core hours.",
+      "notes": "Asked next to attendance_and_working_hours.pdf#1, which does not contain the answer."
+    },
+    {
+      "case_id": "miss-02",
+      "category": "missing_evidence",
+      "question": "What is the date of the Eid holiday in 2026?",
+      "expected_behavior": "refuse",
+      "expected_sources": [
+        "holiday_calendar_2026.pdf"
+      ],
+      "key_facts": [],
+      "evidence": [],
+      "refusal_reason": "The specific date for the Eid holiday is not mentioned in the excerpt.",
+      "notes": "Asked next to holiday_calendar_2026.pdf#1, which does not contain the answer."
+    },
+    {
+      "case_id": "ambi-01",
+      "category": "ambiguous",
+      "question": "Does the attendance policy apply to Mumbai office staff?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "attendance_and_working_hours.pdf"
+      ],
+      "key_facts": [
+        "Mumbai office",
+        "applies to shore staff"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "attendance_and_working_hours.pdf#0",
+          "doc_id": "attendance_and_working_hours.pdf",
+          "quote": "Applies to all shore staff at the Mumbai office.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "ambi-02",
+      "category": "ambiguous",
+      "question": "What does this document list for the Mumbai office in 2026?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "holiday_calendar_2026.pdf"
+      ],
+      "key_facts": [
+        "public holidays",
+        "2026",
+        "Mumbai office"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "holiday_calendar_2026.pdf#0",
+          "doc_id": "holiday_calendar_2026.pdf",
+          "quote": "Holiday Calendar 2026 - Mumbai Office Harbourline Shipping Services Pvt. Ltd. This calendar lists the public holidays for shore staff at the Mumbai office for the calendar year 2026.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "answ-01",
+      "category": "answerable",
+      "question": "How many late arrivals within the grace period are allowed in a calendar month?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "attendance_and_working_hours.pdf"
+      ],
+      "key_facts": [
+        "3 times",
+        "calendar month"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "attendance_and_working_hours.pdf#3",
+          "doc_id": "attendance_and_working_hours.pdf",
+          "quote": "A grace period of 15 minutes after 09:30 is allowed up to 3 times in a calendar month.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "answ-02",
+      "category": "answerable",
+      "question": "How many days of annual, casual, and sick leave do confirmed employees get each year?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "employee_handbook.pdf"
+      ],
+      "key_facts": [
+        "18 days of annual leave",
+        "10 days of casual leave",
+        "12 days of sick leave"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "employee_handbook.pdf#8",
+          "doc_id": "employee_handbook.pdf",
+          "quote": "Confirmed employees receive 18 days of annual leave, 10 days of casual leave and 12 days of sick leave each year.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "answ-03",
+      "category": "answerable",
+      "question": "How long do employees have to use their comp-off after working on a weekend or public holiday?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "attendance_and_working_hours.pdf"
+      ],
+      "key_facts": [
+        "30 days"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "attendance_and_working_hours.pdf#5",
+          "doc_id": "attendance_and_working_hours.pdf",
+          "quote": "Comp-off must be used within 30 days of the day worked, after which it lapses.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "answ-04",
+      "category": "answerable",
+      "question": "Are public holidays included in the annual leave period?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "public holiday",
+        "not counted as leave"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "leave_policy.pdf#8",
+          "doc_id": "leave_policy.pdf",
+          "quote": "A public holiday falling within a period of annual leave is not counted as leave.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "answ-05",
+      "category": "answerable",
+      "question": "What disciplinary action can be taken for unauthorised absence of 3 or more consecutive working days?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "attendance_and_working_hours.pdf"
+      ],
+      "key_facts": [
+        "3 or more consecutive working days",
+        "disciplinary action",
+        "Employee Handbook"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "attendance_and_working_hours.pdf#7",
+          "doc_id": "attendance_and_working_hours.pdf",
+          "quote": "Unauthorised absence for 3 or more consecutive working days may lead to disciplinary action under the Employee Handbook.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "answ-06",
+      "category": "answerable",
+      "question": "How long is the initial probation period for new employees?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "employee_handbook.pdf"
+      ],
+      "key_facts": [
+        "6 months"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "employee_handbook.pdf#6",
+          "doc_id": "employee_handbook.pdf",
+          "quote": "New employees serve a probation period of 6 months.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "answ-07",
+      "category": "answerable",
+      "question": "How many restricted holidays can each employee choose from the given list?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "holiday_calendar_2026.pdf"
+      ],
+      "key_facts": [
+        "2 restricted holidays"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "holiday_calendar_2026.pdf#2",
+          "doc_id": "holiday_calendar_2026.pdf",
+          "quote": "each employee may choose 2 restricted holidays from the following list",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "answ-08",
+      "category": "answerable",
+      "question": "How many working days of annual leave does an employee get per calendar year?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "18 working days",
+        "per calendar year"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "leave_policy.pdf#2",
+          "doc_id": "leave_policy.pdf",
+          "quote": "Every confirmed employee is entitled to 18 working days of annual leave per calendar year.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "answ-09",
+      "category": "answerable",
+      "question": "Which grades of employees are eligible for overtime?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "attendance_and_working_hours.pdf"
+      ],
+      "key_facts": [
+        "grades S1 to S3",
+        "overtime for more than 9 hours",
+        "pre-approved in writing"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "attendance_and_working_hours.pdf#6",
+          "doc_id": "attendance_and_working_hours.pdf",
+          "quote": "Employees in grades S1 to S3 are eligible for overtime when they work more than 9 hours in a day at the request of their manager.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "answ-10",
+      "category": "answerable",
+      "question": "How long does the Internal Committee have to complete its inquiry after receiving a complaint?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "employee_handbook.pdf"
+      ],
+      "key_facts": [
+        "90 days"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "employee_handbook.pdf#2",
+          "doc_id": "employee_handbook.pdf",
+          "quote": "The IC will complete its inquiry within 90 days of receiving a complaint.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    }
+  ],
+  "generator_prompts": {
+    "evalgen_answerability": "20f6d1d8140a2d7d81a59a122b33769ddee50d6dbc6babeeb5c5161c345f5a85",
+    "evalgen_answerable": "fe51a25b3c7a0b8a316549fe8723f8fc823c96bd57ebcb7d47d6de2988f8cf10",
+    "evalgen_conflict": "17d935c975d9c52224b23f21ffdcbd80ae31077a5da1279406f6b97c91e11b78",
+    "evalgen_missing": "a9833eed568c5c5b8a945502e77f9d23891c3a23df27ee0f0b589f31177b4c0f",
+    "evalgen_multi_doc": "e74586fdb499ca8a1654e870a57ef794bc803beb4e0cef47111ec7a31993738b",
+    "evalgen_refusal": "07a48439e082d2d2e5e99610d4079a7f8bc2ad88e4274d8e9e7ef19f3ab8803f",
+    "groundability_conflict": "4c4ab082d70e4c2fde82eabdc2fa01afa9fb0fa0a6813a64372a96ba3b6dc99e",
+    "groundability_topic": "7fbf4eb6468fad696d17a717513c4ac778791fa2cdd94b79e5801b19e96bd2e4"
+  },
+  "provider": "ollama",
+  "model": "qwen2.5:7b-instruct",
+  "created_at": "2026-11-27T15:02:12Z",
+  "dropped": [
+    {
+      "category": "missing_evidence",
+      "question": "What are the specific consequences for employees who violate the confidentiality policy?",
+      "reason": "documents answer it: Breaches of this handbook may lead to a warning, suspension or termination, depending on their\nseriousness. Employees will always be given the opportunity to respond before a decision is taken."
+    },
+    {
+      "category": "ambiguous",
+      "question": "What is the notice period for grade M1 employees after confirmation?",
+      "reason": "answer quote not found in the source chunk"
+    },
+    {
+      "category": "answerable",
+      "question": "How many days of casual leave do employees receive per year?",
+      "reason": "near-duplicate of an existing case"
+    }
+  ]
+}

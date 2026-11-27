@@ -1,0 +1,161 @@
+[
+  {
+    "agent_version": 0,
+    "n_cases": 24,
+    "n_executed": 24,
+    "n_passed": 19,
+    "pass_rate": 0.792,
+    "mean_score": 0.756,
+    "by_category": {
+      "conflict": {
+        "cases": 1,
+        "passed": 1,
+        "pass_rate": 1.0
+      },
+      "multi_doc": {
+        "cases": 4,
+        "passed": 4,
+        "pass_rate": 1.0
+      },
+      "refusal": {
+        "cases": 5,
+        "passed": 1,
+        "pass_rate": 0.2
+      },
+      "missing_evidence": {
+        "cases": 2,
+        "passed": 1,
+        "pass_rate": 0.5
+      },
+      "ambiguous": {
+        "cases": 2,
+        "passed": 2,
+        "pass_rate": 1.0
+      },
+      "answerable": {
+        "cases": 10,
+        "passed": 10,
+        "pass_rate": 1.0
+      }
+    },
+    "by_metric": {
+      "fact_recall": 0.912,
+      "source_attribution": 0.971,
+      "retrieval_hit_rate": 1.0,
+      "refusal_accuracy": 0.792,
+      "answers_with_unsupported_numbers": 0.042,
+      "citation_validity": 1.0,
+      "errors": 0.0
+    },
+    "failure_counts": {
+      "hallucination": 1,
+      "wrong_refusal": 4
+    }
+  },
+  {
+    "agent_version": 1,
+    "n_cases": 24,
+    "n_executed": 24,
+    "n_passed": 19,
+    "pass_rate": 0.792,
+    "mean_score": 0.756,
+    "by_category": {
+      "conflict": {
+        "cases": 1,
+        "passed": 1,
+        "pass_rate": 1.0
+      },
+      "multi_doc": {
+        "cases": 4,
+        "passed": 4,
+        "pass_rate": 1.0
+      },
+      "refusal": {
+        "cases": 5,
+        "passed": 1,
+        "pass_rate": 0.2
+      },
+      "missing_evidence": {
+        "cases": 2,
+        "passed": 1,
+        "pass_rate": 0.5
+      },
+      "ambiguous": {
+        "cases": 2,
+        "passed": 2,
+        "pass_rate": 1.0
+      },
+      "answerable": {
+        "cases": 10,
+        "passed": 10,
+        "pass_rate": 1.0
+      }
+    },
+    "by_metric": {
+      "fact_recall": 0.912,
+      "source_attribution": 0.971,
+      "retrieval_hit_rate": 1.0,
+      "refusal_accuracy": 0.792,
+      "answers_with_unsupported_numbers": 0.042,
+      "citation_validity": 1.0,
+      "errors": 0.0
+    },
+    "failure_counts": {
+      "hallucination": 1,
+      "wrong_refusal": 4
+    }
+  },
+  {
+    "agent_version": 2,
+    "n_cases": 24,
+    "n_executed": 24,
+    "n_passed": 19,
+    "pass_rate": 0.792,
+    "mean_score": 0.756,
+    "by_category": {
+      "conflict": {
+        "cases": 1,
+        "passed": 1,
+        "pass_rate": 1.0
+      },
+      "multi_doc": {
+        "cases": 4,
+        "passed": 4,
+        "pass_rate": 1.0
+      },
+      "refusal": {
+        "cases": 5,
+        "passed": 1,
+        "pass_rate": 0.2
+      },
+      "missing_evidence": {
+        "cases": 2,
+        "passed": 1,
+        "pass_rate": 0.5
+      },
+      "ambiguous": {
+        "cases": 2,
+        "passed": 2,
+        "pass_rate": 1.0
+      },
+      "answerable": {
+        "cases": 10,
+        "passed": 10,
+        "pass_rate": 1.0
+      }
+    },
+    "by_metric": {
+      "fact_recall": 0.912,
+      "source_attribution": 0.971,
+      "retrieval_hit_rate": 1.0,
+      "refusal_accuracy": 0.792,
+      "answers_with_unsupported_numbers": 0.042,
+      "citation_validity": 1.0,
+      "errors": 0.0
+    },
+    "failure_counts": {
+      "hallucination": 1,
+      "wrong_refusal": 4
+    }
+  }
+]

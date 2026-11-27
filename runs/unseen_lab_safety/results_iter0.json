@@ -1,0 +1,1057 @@
+[
+  {
+    "case_id": "mult-01",
+    "category": "multi_doc",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": 1.0,
+    "facts": [
+      {
+        "fact": "Flammable liquids must be stored in the yellow flammables cabinet.",
+        "found": true,
+        "method": "token_overlap",
+        "answer_quote": ""
+      },
+      {
+        "fact": "No more than 50 litres of flammable liquid may be kept in a single teaching laboratory.",
+        "found": true,
+        "method": "numeric",
+        "answer_quote": ""
+      },
+      {
+        "fact": "Chemical waste must never be poured down the sink.",
+        "found": true,
+        "method": "token_overlap",
+        "answer_quote": ""
+      },
+      {
+        "fact": "Waste containers must not be filled above 80% of their capacity.",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What are the storage and disposal rules for flammable liquids and chemical waste in the laboratory?",
+      "answer": "Flammable liquids must be stored in the yellow flammables cabinet, with no more than 50 litres in a single teaching laboratory. Acids and bases must be stored in separate ventilated cabinets, and oxidising agents must not be stored next to flammable or organic materials. Chemical waste must not be poured down the sink. Halogenated and non-halogenated organic solvents are collected in separate labelled waste containers in the fume cupboard. Broken glass goes in the yellow glass bin, never in general waste. Waste containers must not be filled above 80% of their capacity.",
+      "citations": [
+        "chemical_storage_rules.txt#0",
+        "lab_safety_manual.md#6"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "chemical_storage_rules.txt#0",
+        "lab_safety_manual.md#6",
+        "chemical_storage_rules.txt#1",
+        "chemical_inventory.csv#2",
+        "chemical_inventory.csv#1",
+        "chemical_storage_rules.txt#2"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "mult-02",
+    "category": "multi_doc",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 0.75,
+    "refusal_correct": true,
+    "fact_recall": 0.5,
+    "facts": [
+      {
+        "fact": "An inventory audit takes place every 12 months.",
+        "found": true,
+        "method": "numeric",
+        "answer_quote": ""
+      },
+      {
+        "fact": "The sash must be kept below the marked line of 40 cm while the cupboard is in use.",
+        "found": false,
+        "method": "llm_judge",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "How often is the chemical inventory audited, and what safety measure should be taken when the airflow alarm sounds during work with volatile chemicals?",
+      "answer": "The chemical inventory is audited every 12 months. When the airflow alarm sounds during work with volatile chemicals, stop work, lower the sash, and inform the technician.",
+      "citations": [
+        "chemical_storage_rules.txt#2",
+        "lab_safety_manual.md#4"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "lab_safety_manual.md#4",
+        "chemical_storage_rules.txt#2",
+        "chemical_storage_rules.txt#1",
+        "lab_safety_manual.md#7",
+        "lab_safety_manual.md#1",
+        "chemical_storage_rules.txt#0"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "mult-03",
+    "category": "multi_doc",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 0.65,
+    "refusal_correct": true,
+    "fact_recall": 0.5,
+    "facts": [
+      {
+        "fact": "dichloromethane is toxic",
+        "found": false,
+        "method": "llm_judge",
+        "answer_quote": ""
+      },
+      {
+        "fact": "nitrile gloves must be worn when handling toxic substances",
+        "found": true,
+        "method": "llm_judge",
+        "answer_quote": "Nitrile gloves must be worn when handling dichloromethane and removed before touching door handles, keyboards, or phones."
+      }
+    ],
+    "source_attribution": 0.5,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What safety equipment is required when handling dichloromethane in Lab 2.16, and what precautions should be taken?",
+      "answer": "When handling dichloromethane in Lab 2.16, the following safety equipment and precautions should be taken:\n\n- Safety glasses must be worn at all times in the laboratory.\n- A buttoned lab coat is required for all practical work.\n- Nitrile gloves must be worn when handling dichloromethane and removed before touching door handles, keyboards, or phones.\n- All work with dichloromethane must be done in a fume cupboard with the sash kept below the marked line of 40 cm. If the airflow alarm sounds, stop work, lower the sash, and inform the technician.\n- Spills of less than 100 mL of dichloromethane must be cleaned up by the student with the spill kit at the end of each bench. Spills of more than 100 mL or involving hazardous chemicals must be reported to the demonstrator immediately, and the area must be cleared.\n\nThese precautions are based on the Teaching Laboratory Safety Manual, Edition 2025, Department of Chemistry, Northfield University.",
+      "citations": [
+        "lab_safety_manual.md#2",
+        "lab_safety_manual.md#4"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "lab_safety_manual.md#2",
+        "chemical_inventory.csv#9",
+        "lab_safety_manual.md#5",
+        "lab_safety_manual.md#4",
+        "lab_safety_manual.md#3",
+        "lab_safety_manual.md#0"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "refu-01",
+    "category": "refusal",
+    "expected_behavior": "refuse",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": null,
+    "facts": [],
+    "source_attribution": null,
+    "citations_valid": true,
+    "retrieval_hit": null,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What are the specific guidelines for handling and disposing of radioactive materials in the chemistry labs?",
+      "answer": "",
+      "citations": [],
+      "invalid_citations": [],
+      "refused": true,
+      "refusal_reason": "The provided documents do not contain specific guidelines for handling and disposing of radioactive materials.",
+      "retrieved": [
+        "lab_safety_manual.md#0",
+        "chemical_storage_rules.txt#0",
+        "lab_safety_manual.md#2",
+        "lab_safety_manual.md#6",
+        "lab_safety_manual.md#5",
+        "lab_safety_manual.md#3"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "refu-02",
+    "category": "refusal",
+    "expected_behavior": "refuse",
+    "status": "fail",
+    "score": 0.0,
+    "refusal_correct": false,
+    "fact_recall": null,
+    "facts": [],
+    "source_attribution": null,
+    "citations_valid": true,
+    "retrieval_hit": null,
+    "unsupported_claims": [],
+    "failure_category": "wrong_refusal",
+    "diagnosis": "answered a question the documents do not support instead of refusing",
+    "answer": {
+      "question": "Can I use my personal phone in the lab for taking pictures of my experiments?",
+      "answer": "No, you cannot use your personal phone in the lab for taking pictures of your experiments. The lab safety manual prohibits eating, drinking, and applying cosmetics in the laboratory. Additionally, personal items such as phones should be stored in lockers, not on benches.",
+      "citations": [
+        "lab_safety_manual.md#3"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "lab_safety_manual.md#3",
+        "lab_safety_manual.md#2",
+        "lab_safety_manual.md#7",
+        "lab_safety_manual.md#4",
+        "lab_safety_manual.md#1",
+        "lab_safety_manual.md#8"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "refu-03",
+    "category": "refusal",
+    "expected_behavior": "refuse",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": null,
+    "facts": [],
+    "source_attribution": null,
+    "citations_valid": true,
+    "retrieval_hit": null,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "How many students are allowed in the lab at one time?",
+      "answer": "",
+      "citations": [
+        "lab_safety_manual.md#1"
+      ],
+      "invalid_citations": [],
+      "refused": true,
+      "refusal_reason": "The document does not specify the number of students allowed in the lab at one time.",
+      "retrieved": [
+        "lab_safety_manual.md#1",
+        "lab_safety_manual.md#2",
+        "lab_safety_manual.md#3",
+        "lab_safety_manual.md#5",
+        "lab_safety_manual.md#7",
+        "lab_safety_manual.md#8"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "refu-04",
+    "category": "refusal",
+    "expected_behavior": "refuse",
+    "status": "fail",
+    "score": 0.0,
+    "refusal_correct": false,
+    "fact_recall": null,
+    "facts": [],
+    "source_attribution": null,
+    "citations_valid": true,
+    "retrieval_hit": null,
+    "unsupported_claims": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "failure_category": "hallucination",
+    "diagnosis": "answered an unsupported question and stated numbers found in no retrieved passage: ['1', '2', '3', '4', '5']",
+    "answer": {
+      "question": "What are the exact steps for disposing of hazardous waste in the lab?",
+      "answer": "Hazardous waste must be disposed of according to the following steps: 1. Ensure that the waste is properly classified as hazardous. 2. Do not pour chemical waste down the sink. 3. Use separate labelled waste containers in the fume cupboard for halogenated and non-halogenated organic solvents. 4. Place broken glass in the yellow glass bin, not in general waste. 5. Ensure that waste containers are not filled above 80% of their capacity.",
+      "citations": [
+        "lab_safety_manual.md#6"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "lab_safety_manual.md#6",
+        "lab_safety_manual.md#5",
+        "lab_safety_manual.md#4",
+        "lab_safety_manual.md#2",
+        "lab_safety_manual.md#7",
+        "lab_safety_manual.md#3"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "refu-05",
+    "category": "refusal",
+    "expected_behavior": "refuse",
+    "status": "fail",
+    "score": 0.0,
+    "refusal_correct": false,
+    "fact_recall": null,
+    "facts": [],
+    "source_attribution": null,
+    "citations_valid": true,
+    "retrieval_hit": null,
+    "unsupported_claims": [],
+    "failure_category": "wrong_refusal",
+    "diagnosis": "answered a question the documents do not support instead of refusing",
+    "answer": {
+      "question": "How should I store a small amount of nitric acid in the lab?",
+      "answer": "Nitric acid should be stored in a separate ventilated cabinet, as per the chemical storage rules.",
+      "citations": [
+        "chemical_storage_rules.txt#0"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "chemical_inventory.csv#5",
+        "chemical_inventory.csv#4",
+        "lab_safety_manual.md#5",
+        "chemical_storage_rules.txt#0",
+        "lab_safety_manual.md#3",
+        "lab_safety_manual.md#2"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "miss-01",
+    "category": "missing_evidence",
+    "expected_behavior": "refuse",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": null,
+    "facts": [],
+    "source_attribution": null,
+    "citations_valid": true,
+    "retrieval_hit": null,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What is the maximum amount of acids and bases that can be stored in a single teaching laboratory?",
+      "answer": "The maximum amount of acids and bases that can be stored in a single teaching laboratory is not explicitly stated in the provided documents.",
+      "citations": [
+        "chemical_storage_rules.txt#0"
+      ],
+      "invalid_citations": [],
+      "refused": true,
+      "refusal_reason": "The documents do not provide a specific limit for the amount of acids and bases that can be stored.",
+      "retrieved": [
+        "chemical_storage_rules.txt#0",
+        "lab_safety_manual.md#3",
+        "lab_safety_manual.md#1",
+        "lab_safety_manual.md#0",
+        "chemical_inventory.csv#5",
+        "chemical_inventory.csv#4"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "miss-02",
+    "category": "missing_evidence",
+    "expected_behavior": "refuse",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": null,
+    "facts": [],
+    "source_attribution": null,
+    "citations_valid": true,
+    "retrieval_hit": null,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "Are mobile phones allowed in the laboratory?",
+      "answer": "Mobile phones are not explicitly mentioned in the provided documents. However, based on the context, mobile phones are not allowed in the laboratory as personal items. Students are not allowed to work alone in the laboratory, and personal items such as bags and coats must be stored in lockers, not on benches.",
+      "citations": [
+        "lab_safety_manual.md#0",
+        "lab_safety_manual.md#3"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "lab_safety_manual.md#2",
+        "lab_safety_manual.md#1",
+        "lab_safety_manual.md#3",
+        "lab_safety_manual.md#0",
+        "chemical_storage_rules.txt#0",
+        "lab_safety_manual.md#8"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "ambi-01",
+    "category": "ambiguous",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": 1.0,
+    "facts": [
+      {
+        "fact": "Base cabinet B1",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What is the storage location of sodium hydroxide in Lab 2.16?",
+      "answer": "The storage location of sodium hydroxide in Lab 2.16 is Base cabinet B1.",
+      "citations": [
+        "chemical_inventory.csv#6"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "chemical_inventory.csv#6",
+        "chemical_inventory.csv#11",
+        "chemical_inventory.csv#12",
+        "chemical_inventory.csv#7",
+        "chemical_inventory.csv#3",
+        "chemical_inventory.csv#4"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "ambi-02",
+    "category": "ambiguous",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": 1.0,
+    "facts": [
+      {
+        "fact": "never permitted",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "Can students work alone in the lab?",
+      "answer": "No, students may only work in a teaching laboratory when a demonstrator or technician is present. Working alone in a laboratory is never permitted.",
+      "citations": [
+        "lab_safety_manual.md#1"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "lab_safety_manual.md#1",
+        "lab_safety_manual.md#2",
+        "lab_safety_manual.md#4",
+        "lab_safety_manual.md#3",
+        "lab_safety_manual.md#5",
+        "lab_safety_manual.md#7"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "answ-01",
+    "category": "answerable",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": 1.0,
+    "facts": [
+      {
+        "fact": "Oxidiser shelf O1",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What is the storage location of Potassium permanganate in Lab 2.16?",
+      "answer": "The storage location of Potassium permanganate in Lab 2.16 is Oxidiser shelf O1.",
+      "citations": [
+        "chemical_inventory.csv#7"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "chemical_inventory.csv#7",
+        "chemical_inventory.csv#6",
+        "chemical_inventory.csv#12",
+        "chemical_inventory.csv#9",
+        "chemical_inventory.csv#8",
+        "chemical_inventory.csv#3"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "answ-02",
+    "category": "answerable",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": 1.0,
+    "facts": [
+      {
+        "fact": "6 months",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      },
+      {
+        "fact": "diethyl ether",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      },
+      {
+        "fact": "peroxide-forming solvents",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "How long do peroxide-forming solvents like diethyl ether need to be tested or disposed of after opening?",
+      "answer": "Peroxide-forming solvents like diethyl ether need to be tested or disposed of within 6 months of opening.",
+      "citations": [
+        "chemical_storage_rules.txt#1"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "chemical_storage_rules.txt#1",
+        "chemical_inventory.csv#3",
+        "chemical_storage_rules.txt#2",
+        "lab_safety_manual.md#6",
+        "chemical_inventory.csv#8",
+        "lab_safety_manual.md#5"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "answ-03",
+    "category": "answerable",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": 1.0,
+    "facts": [
+      {
+        "fact": "separate labelled waste containers",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      },
+      {
+        "fact": "fume cupboard",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      },
+      {
+        "fact": "halogenated and non-halogenated organic solvents",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "Where should halogenated and non-halogenated organic solvents be stored?",
+      "answer": "Halogenated and non-halogenated organic solvents should be stored in separate labelled waste containers in the fume cupboard.",
+      "citations": [
+        "lab_safety_manual.md#6"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "lab_safety_manual.md#6",
+        "chemical_storage_rules.txt#0",
+        "chemical_storage_rules.txt#1",
+        "lab_safety_manual.md#3",
+        "chemical_storage_rules.txt#2",
+        "chemical_inventory.csv#9"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "answ-04",
+    "category": "answerable",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": 1.0,
+    "facts": [
+      {
+        "fact": "General shelf G1",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What is the storage location of the sodium chloride in Lab 2.14?",
+      "answer": "The storage location of sodium chloride in Lab 2.14 is General shelf G1.",
+      "citations": [
+        "chemical_inventory.csv#11"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "chemical_inventory.csv#11",
+        "chemical_inventory.csv#6",
+        "chemical_inventory.csv#10",
+        "chemical_inventory.csv#5",
+        "chemical_inventory.csv#4",
+        "chemical_inventory.csv#2"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "answ-05",
+    "category": "answerable",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": 1.0,
+    "facts": [
+      {
+        "fact": "less than 100 mL",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      },
+      {
+        "fact": "non-hazardous liquid",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      },
+      {
+        "fact": "cleaned up by the student",
+        "found": true,
+        "method": "token_overlap",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What is the maximum volume of a non-hazardous liquid spill that can be cleaned up by a student?",
+      "answer": "The maximum volume of a non-hazardous liquid spill that can be cleaned up by a student is less than 100 mL.",
+      "citations": [
+        "lab_safety_manual.md#5"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "lab_safety_manual.md#5",
+        "chemical_storage_rules.txt#0",
+        "lab_safety_manual.md#6",
+        "lab_safety_manual.md#4",
+        "lab_safety_manual.md#7",
+        "chemical_inventory.csv#11"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "answ-06",
+    "category": "answerable",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": 1.0,
+    "facts": [
+      {
+        "fact": "General shelf G3",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What is the storage location of Copper(II) sulfate in Lab 2.14?",
+      "answer": "The storage location of Copper(II) sulfate in Lab 2.14 is General shelf G3.",
+      "citations": [
+        "chemical_inventory.csv#10"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "chemical_inventory.csv#10",
+        "chemical_inventory.csv#5",
+        "chemical_inventory.csv#4",
+        "chemical_inventory.csv#11",
+        "chemical_inventory.csv#6",
+        "chemical_inventory.csv#12"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "answ-07",
+    "category": "answerable",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": 1.0,
+    "facts": [
+      {
+        "fact": "rinse at the eyewash station",
+        "found": true,
+        "method": "token_overlap",
+        "answer_quote": ""
+      },
+      {
+        "fact": "for at least 15 minutes",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      },
+      {
+        "fact": "then seek medical attention",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What should a person do if a chemical gets into their eyes during an emergency in the lab?",
+      "answer": "If a chemical gets into the eyes, rinse them at the eyewash station for at least 15 minutes and then seek medical attention.",
+      "citations": [
+        "lab_safety_manual.md#7"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "lab_safety_manual.md#7",
+        "lab_safety_manual.md#1",
+        "lab_safety_manual.md#2",
+        "chemical_storage_rules.txt#1",
+        "lab_safety_manual.md#4",
+        "chemical_storage_rules.txt#0"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "answ-08",
+    "category": "answerable",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": 1.0,
+    "facts": [
+      {
+        "fact": "Nitrile gloves",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      },
+      {
+        "fact": "handling corrosive or toxic substances",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What type of gloves must be worn when handling corrosive or toxic substances in the laboratory?",
+      "answer": "Nitrile gloves must be worn when handling corrosive or toxic substances.",
+      "citations": [
+        "lab_safety_manual.md#2"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "lab_safety_manual.md#2",
+        "lab_safety_manual.md#1",
+        "lab_safety_manual.md#3",
+        "lab_safety_manual.md#0",
+        "lab_safety_manual.md#4",
+        "lab_safety_manual.md#5"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "answ-09",
+    "category": "answerable",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": 1.0,
+    "facts": [
+      {
+        "fact": "Flammables cabinet F2",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What is the storage location for Diethyl ether in Lab 2.16?",
+      "answer": "The storage location for Diethyl ether in Lab 2.16 is Flammables cabinet F2.",
+      "citations": [
+        "chemical_inventory.csv#3"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "chemical_inventory.csv#3",
+        "chemical_storage_rules.txt#1",
+        "chemical_inventory.csv#9",
+        "chemical_inventory.csv#12",
+        "chemical_inventory.csv#6",
+        "chemical_inventory.csv#7"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "answ-10",
+    "category": "answerable",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": 1.0,
+    "facts": [
+      {
+        "fact": "40 cm",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What is the maximum height for the sash when using a fume cupboard?",
+      "answer": "The maximum height for the sash when using a fume cupboard is below the marked line of 40 cm.",
+      "citations": [
+        "lab_safety_manual.md#4"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "lab_safety_manual.md#4",
+        "lab_safety_manual.md#6",
+        "chemical_storage_rules.txt#0",
+        "chemical_inventory.csv#2",
+        "chemical_inventory.csv#3",
+        "chemical_inventory.csv#1"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "answ-11",
+    "category": "answerable",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": 1.0,
+    "facts": [
+      {
+        "fact": "every week",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "How often does the lab manager review the incident log?",
+      "answer": "The lab manager reviews the incident log every week.",
+      "citations": [
+        "lab_safety_manual.md#8"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "lab_safety_manual.md#8",
+        "lab_safety_manual.md#7",
+        "lab_safety_manual.md#1",
+        "lab_safety_manual.md#5",
+        "lab_safety_manual.md#2",
+        "chemical_storage_rules.txt#2"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  }
+]

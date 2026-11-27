@@ -1,0 +1,453 @@
+{
+  "cases": [
+    {
+      "case_id": "mult-01",
+      "category": "multi_doc",
+      "question": "What is the maximum number of guest visits allowed per month on the Premium plan, and what is the price of this plan?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "membership_terms.md",
+        "plans_and_classes.csv"
+      ],
+      "key_facts": [
+        "4 guest visits per month",
+        "45 gbp"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "membership_terms.md#5",
+          "doc_id": "membership_terms.md",
+          "quote": "Members on the Premium plan may bring one guest per visit, up to 4 guest visits per month.",
+          "verified": true
+        },
+        {
+          "chunk_id": "plans_and_classes.csv#3",
+          "doc_id": "plans_and_classes.csv",
+          "quote": "item: Premium; type: membership plan; price_gbp: 45; billing: monthly; includes: gym, pool, classes, courts; notes: guest visits included",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "mult-02",
+      "category": "multi_doc",
+      "question": "What are the pool hours for off-peak membership plan holders and are there any restrictions for children during these times?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "facility_rules.txt",
+        "plans_and_classes.csv"
+      ],
+      "key_facts": [
+        "Children under 8 must be accompanied in the water by an adult.",
+        "Off-peak membership plan is available for weekdays 09:00-16:00 and weekends only."
+      ],
+      "evidence": [
+        {
+          "chunk_id": "facility_rules.txt#2",
+          "doc_id": "facility_rules.txt",
+          "quote": "Children under 8 must be accompanied in the water by an adult.",
+          "verified": true
+        },
+        {
+          "chunk_id": "plans_and_classes.csv#2",
+          "doc_id": "plans_and_classes.csv",
+          "quote": "Off-Peak; type: membership plan; price_gbp: 22; billing: monthly; includes: gym and pool; notes: weekdays 09:00-16:00 and weekends only",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "mult-03",
+      "category": "multi_doc",
+      "question": "What is the cost of booking a badminton court for 45 minutes through the members' app, and what are the cancellation policies?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "facility_rules.txt",
+        "plans_and_classes.csv"
+      ],
+      "key_facts": [
+        "Bookings are for 45 minutes.",
+        "A booking that is not cancelled at least 24 hours in advance is charged in full.",
+        "The cost is £10 per 45 minutes for members."
+      ],
+      "evidence": [
+        {
+          "chunk_id": "facility_rules.txt#3",
+          "doc_id": "facility_rules.txt",
+          "quote": "Bookings are for 45 minutes. A booking that is not cancelled at least 24 hours in advance is charged in full.",
+          "verified": true
+        },
+        {
+          "chunk_id": "plans_and_classes.csv#10",
+          "doc_id": "plans_and_classes.csv",
+          "quote": "price_gbp: 10; billing: per 45 minutes",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "mult-04",
+      "category": "multi_doc",
+      "question": "What are the rules for using the gym and the cancellation policy for memberships?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "facility_rules.txt",
+        "membership_terms.md"
+      ],
+      "key_facts": [
+        "Members must wipe down equipment after use.",
+        "Monthly memberships can be cancelled with one full calendar month's notice."
+      ],
+      "evidence": [
+        {
+          "chunk_id": "facility_rules.txt#1",
+          "doc_id": "facility_rules.txt",
+          "quote": "Members must wipe down equipment after use.",
+          "verified": true
+        },
+        {
+          "chunk_id": "membership_terms.md#4",
+          "doc_id": "membership_terms.md",
+          "quote": "Monthly memberships can be cancelled with one full calendar month's notice, given in writing at reception or by e-mail.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "refu-01",
+      "category": "refusal",
+      "question": "Can you recommend a personal trainer for me?",
+      "expected_behavior": "refuse",
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence": [],
+      "refusal_reason": "The documents do not cover recommendations for personal trainers.",
+      "notes": ""
+    },
+    {
+      "case_id": "refu-02",
+      "category": "refusal",
+      "question": "What are the weather conditions like today?",
+      "expected_behavior": "refuse",
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence": [],
+      "refusal_reason": "The documents do not provide weather information.",
+      "notes": ""
+    },
+    {
+      "case_id": "refu-03",
+      "category": "refusal",
+      "question": "How can I get a recommendation for a local gym outside the centre?",
+      "expected_behavior": "refuse",
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence": [],
+      "refusal_reason": "The documents do not cover recommendations for non-members.",
+      "notes": ""
+    },
+    {
+      "case_id": "refu-04",
+      "category": "refusal",
+      "question": "Can you suggest a healthy diet plan for me?",
+      "expected_behavior": "refuse",
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence": [],
+      "refusal_reason": "The documents do not cover personalised diet plans.",
+      "notes": ""
+    },
+    {
+      "case_id": "refu-05",
+      "category": "refusal",
+      "question": "What are the opening hours for the centre on New Year's Day?",
+      "expected_behavior": "refuse",
+      "expected_sources": [],
+      "key_facts": [],
+      "evidence": [],
+      "refusal_reason": "The documents do not provide specific dates for holidays.",
+      "notes": ""
+    },
+    {
+      "case_id": "miss-01",
+      "category": "missing_evidence",
+      "question": "What is the cancellation policy for members who want to cancel their membership within the first 14 days?",
+      "expected_behavior": "refuse",
+      "expected_sources": [
+        "membership_terms.md"
+      ],
+      "key_facts": [],
+      "evidence": [],
+      "refusal_reason": "The cancellation policy for the first 14 days of an annual membership is not stated in the excerpt.",
+      "notes": "Asked next to membership_terms.md#4, which does not contain the answer."
+    },
+    {
+      "case_id": "miss-02",
+      "category": "missing_evidence",
+      "question": "What happens if a member requests to freeze their membership after the 7-day grace period before the next payment date?",
+      "expected_behavior": "refuse",
+      "expected_sources": [
+        "membership_terms.md"
+      ],
+      "key_facts": [],
+      "evidence": [],
+      "refusal_reason": "The excerpt does not specify the consequences for requesting a membership freeze after the 7-day grace period.",
+      "notes": "Asked next to membership_terms.md#3, which does not contain the answer."
+    },
+    {
+      "case_id": "ambi-01",
+      "category": "ambiguous",
+      "question": "What time can I swim alone in the lanes?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "facility_rules.txt"
+      ],
+      "key_facts": [
+        "06:00 to 09:00",
+        "weekdays"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "facility_rules.txt#2",
+          "doc_id": "facility_rules.txt",
+          "quote": "Lane swimming is available from 06:00 to 09:00 on weekdays.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "ambi-02",
+      "category": "ambiguous",
+      "question": "How many guests can a Premium plan member bring per month?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "membership_terms.md"
+      ],
+      "key_facts": [
+        "Premium plan",
+        "4 guest visits per month"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "membership_terms.md#5",
+          "doc_id": "membership_terms.md",
+          "quote": "one guest per visit, up to 4 guest visits per month",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "answ-01",
+      "category": "answerable",
+      "question": "What does the Premium membership plan include?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "plans_and_classes.csv"
+      ],
+      "key_facts": [
+        "gym",
+        "pool",
+        "classes"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "plans_and_classes.csv#3",
+          "doc_id": "plans_and_classes.csv",
+          "quote": "includes: gym, pool, classes, courts",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "answ-02",
+      "category": "answerable",
+      "question": "What are the opening hours for the sports centre on Saturdays?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "facility_rules.txt"
+      ],
+      "key_facts": [
+        "Saturday",
+        "08:00 to 20:00"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "facility_rules.txt#0",
+          "doc_id": "facility_rules.txt",
+          "quote": "on Saturday and Sunday from 08:00 to 20:00.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "answ-03",
+      "category": "answerable",
+      "question": "What is the frequency and time of the Aqua Fit class?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "plans_and_classes.csv"
+      ],
+      "key_facts": [
+        "Wednesdays",
+        "10:00"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "plans_and_classes.csv#9",
+          "doc_id": "plans_and_classes.csv",
+          "quote": "Wednesdays 10:00",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "answ-04",
+      "category": "answerable",
+      "question": "What does a Day Pass include?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "plans_and_classes.csv"
+      ],
+      "key_facts": [
+        "gym and pool"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "plans_and_classes.csv#6",
+          "doc_id": "plans_and_classes.csv",
+          "quote": "includes: gym and pool",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "answ-05",
+      "category": "answerable",
+      "question": "What is the joining fee for new members?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "membership_terms.md"
+      ],
+      "key_facts": [
+        "25 GBP",
+        "one-off joining fee"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "membership_terms.md#1",
+          "doc_id": "membership_terms.md",
+          "quote": "A one-off joining fee of 25 GBP applies to all monthly plans.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "answ-06",
+      "category": "answerable",
+      "question": "What is the price for non-members to hire a squash court per 45 minutes?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "plans_and_classes.csv"
+      ],
+      "key_facts": [
+        "15",
+        "non-members"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "plans_and_classes.csv#11",
+          "doc_id": "plans_and_classes.csv",
+          "quote": "non-members 15",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    },
+    {
+      "case_id": "answ-07",
+      "category": "answerable",
+      "question": "What happens if a monthly payment fails?",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "membership_terms.md"
+      ],
+      "key_facts": [
+        "payment fails",
+        "membership card is blocked",
+        "outstanding amount is paid"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "membership_terms.md#2",
+          "doc_id": "membership_terms.md",
+          "quote": "If a payment fails, the membership card is blocked until the outstanding amount is paid.",
+          "verified": true
+        }
+      ],
+      "refusal_reason": "",
+      "notes": ""
+    }
+  ],
+  "generator_prompts": {
+    "evalgen_answerability": "20f6d1d8140a2d7d81a59a122b33769ddee50d6dbc6babeeb5c5161c345f5a85",
+    "evalgen_answerable": "fe51a25b3c7a0b8a316549fe8723f8fc823c96bd57ebcb7d47d6de2988f8cf10",
+    "evalgen_missing": "a9833eed568c5c5b8a945502e77f9d23891c3a23df27ee0f0b589f31177b4c0f",
+    "evalgen_multi_doc": "e74586fdb499ca8a1654e870a57ef794bc803beb4e0cef47111ec7a31993738b",
+    "evalgen_refusal": "07a48439e082d2d2e5e99610d4079a7f8bc2ad88e4274d8e9e7ef19f3ab8803f",
+    "groundability_conflict": "4c4ab082d70e4c2fde82eabdc2fa01afa9fb0fa0a6813a64372a96ba3b6dc99e",
+    "groundability_topic": "7fbf4eb6468fad696d17a717513c4ac778791fa2cdd94b79e5801b19e96bd2e4"
+  },
+  "provider": "ollama",
+  "model": "qwen2.5:7b-instruct",
+  "created_at": "2026-11-27T15:02:15Z",
+  "dropped": [
+    {
+      "category": "multi_doc",
+      "question": "What is the joining fee for new members and what additional requirements must they meet?",
+      "reason": "key facts do not come from both documents"
+    },
+    {
+      "category": "refusal",
+      "question": "What are the opening hours for the pool on a Sunday?",
+      "reason": "documents answer it: The pool closes 30 minutes before the centre. The centre is closed on 25 and 26 December."
+    },
+    {
+      "category": "refusal",
+      "question": "How much does it cost to freeze my membership?",
+      "reason": "documents answer it: A freeze costs 5 GBP per month and must be requested at least 7 days before the next payment date."
+    },
+    {
+      "category": "missing_evidence",
+      "question": "What is the charge for a booking that is not cancelled at least 24 hours in advance?",
+      "reason": "documents answer it: A booking that is not cancelled at least 24 hours in advance is charged in full."
+    },
+    {
+      "category": "missing_evidence",
+      "question": "Are there any specific times when the gym is open for use by members?",
+      "reason": "documents answer it: The centre is open Monday to Friday from 06:00 to 22:00 and on Saturday and Sunday from 08:00 to 20:00."
+    }
+  ]
+}

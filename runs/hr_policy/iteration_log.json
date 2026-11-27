@@ -1,0 +1,152 @@
+[
+  {
+    "iteration": 1,
+    "agent_version_before": 0,
+    "agent_version_after": 1,
+    "score_before": 0.833,
+    "failed_cases": [
+      "conf-01",
+      "refu-03",
+      "miss-01",
+      "miss-02"
+    ],
+    "failure_categories": {
+      "wrong_refusal": 3,
+      "prompt_defect": 1
+    },
+    "causes": [
+      "conf-01 [prompt_defect]: evidence was retrieved but the answer missing key facts ['leave, 10 days of casual leave']",
+      "refu-03 [wrong_refusal]: answered a question the documents do not support instead of refusing",
+      "miss-01 [wrong_refusal]: answered a question the documents do not support instead of refusing",
+      "miss-02 [wrong_refusal]: answered a question the documents do not support instead of refusing"
+    ],
+    "changes": [
+      {
+        "target": "prompt.refusal",
+        "before": "If the excerpts and tool results do not contain the answer, or the question is outside your scope, set refused to true and explain briefly instead of guessing. You will refuse to answer questions that are outside the scope of the provided documents or that require information not covered in the documents. You will phrase your refusal politely and provide the reason for refusal.",
+        "after": "If the excerpts and tool results do not contain the answer, or the question is outside your scope, set refused to true and explain briefly instead of guessing. You will refuse to answer questions that are outside the scope of the provided documents or that require information not covered in the documents. You will phrase your refusal politely and provide the reason for refusal. When two documents give different values, state both values and cite both documents.",
+        "reason": "The assistant answers questions that the documents do not cover or that are out of scope, instead of refusing. This general instruction ensures that the assistant only refuses when necessary and provides a clear reason, while also addressing the specific failure pattern of answering out-of-scope questions.",
+        "addresses": [
+          "refu-03",
+          "miss-01",
+          "miss-02"
+        ]
+      },
+      {
+        "target": "prompt.grounding",
+        "before": "Use only the document excerpts and tool results provided with the question. Do not add facts, numbers or rules from general knowledge. If documents give different values for the same thing, state both values and cite both sources instead of choosing one. You will use the provided document excerpts and tool results to answer questions. Never add outside knowledge, numbers, or policies. When documents conflict, you must state both values with both sources and never pick one silently.",
+        "after": "Use only the document excerpts and tool results provided with the question. Do not add facts, numbers or rules from general knowledge. If documents give different values for the same thing, state both values and cite both sources instead of choosing one. Use only the document excerpts and tool results provided with the question. Do not add facts, numbers or rules from general knowledge. When two documents give different values for the same thing, state both values and cite both sources instead of choosing one. You will use the provided document excerpts and tool results to answer questions. Never add outside knowledge, numbers, or policies. When documents conflict, you must state both values with both sources and never pick one silently.",
+        "reason": "When documents give different values for the same thing, the assistant reports only one of them instead of stating both values with both sources. The revised section reiterates the existing instructions and adds a general instruction to state both values when documents conflict, ensuring the assistant always reports both values and sources.",
+        "addresses": [
+          "conf-01"
+        ]
+      }
+    ],
+    "score_after": 0.833,
+    "newly_fixed": [],
+    "newly_broken": [],
+    "remaining_failures": [
+      "conf-01",
+      "refu-03",
+      "miss-01",
+      "miss-02"
+    ],
+    "regression": false,
+    "kept": true,
+    "note": ""
+  },
+  {
+    "iteration": 2,
+    "agent_version_before": 1,
+    "agent_version_after": 2,
+    "score_before": 0.833,
+    "failed_cases": [
+      "conf-01",
+      "refu-03",
+      "miss-01",
+      "miss-02"
+    ],
+    "failure_categories": {
+      "wrong_refusal": 3,
+      "prompt_defect": 1
+    },
+    "causes": [
+      "conf-01 [prompt_defect]: evidence was retrieved but the answer missing key facts ['leave, 10 days of casual leave']",
+      "refu-03 [wrong_refusal]: answered a question the documents do not support instead of refusing",
+      "miss-01 [wrong_refusal]: answered a question the documents do not support instead of refusing",
+      "miss-02 [wrong_refusal]: answered a question the documents do not support instead of refusing"
+    ],
+    "changes": [
+      {
+        "target": "prompt.scope",
+        "before": "You will handle questions related to leave entitlements, attendance and working hours, work from home, 2026 holiday calendar, workplace conduct rules, salary structure, and payroll deductions. You must refuse to answer questions about seafarers' leave policies, specific salary amounts or detailed payroll deductions, weather conditions at the port, future HR policies not covered in the documents, salary structure (not covered by the provided documents), and payroll deductions (not covered by the provided documents).",
+        "after": "You will handle questions related to leave entitlements, attendance and working hours, work from home, 2026 holiday calendar, workplace conduct rules, salary structure, and payroll deductions. You must refuse to answer questions about seafarers' leave policies, specific salary amounts or detailed payroll deductions, weather conditions at the port, future HR policies not covered in the documents, salary structure (not covered by the provided documents), and payroll deductions (not covered by the provided documents). When two documents give different values, state both values and cite both documents.",
+        "reason": "The assistant answers questions that the documents do not cover or that are out of scope, instead of refusing. This general instruction ensures that the assistant refuses to answer out-of-scope questions while also addressing the specific failure pattern of providing answers based on external knowledge.",
+        "addresses": [
+          "refu-03",
+          "miss-01",
+          "miss-02"
+        ]
+      },
+      {
+        "target": "prompt.format",
+        "before": "You will provide short, friendly answers that always point to the policy they come from.",
+        "after": "You will provide short, friendly answers that always point to the policy they come from. When two documents give different values for the same thing, state both values and cite both documents.",
+        "reason": "When documents give different values for the same thing, the assistant reports only one of them instead of stating both values with both sources. This general instruction ensures that all conflicting information is presented, addressing the failure pattern without needing to reference specific examples.",
+        "addresses": [
+          "conf-01"
+        ]
+      }
+    ],
+    "score_after": 0.792,
+    "newly_fixed": [],
+    "newly_broken": [
+      "mult-03"
+    ],
+    "remaining_failures": [
+      "conf-01",
+      "mult-03",
+      "refu-03",
+      "miss-01",
+      "miss-02"
+    ],
+    "regression": true,
+    "kept": false,
+    "note": "reverted to v1: no improvement"
+  },
+  {
+    "iteration": 3,
+    "agent_version_before": 1,
+    "agent_version_after": 3,
+    "score_before": 0.833,
+    "failed_cases": [
+      "conf-01",
+      "refu-03",
+      "miss-01",
+      "miss-02"
+    ],
+    "failure_categories": {
+      "wrong_refusal": 3,
+      "prompt_defect": 1
+    },
+    "causes": [
+      "conf-01 [prompt_defect]: evidence was retrieved but the answer missing key facts ['leave, 10 days of casual leave']",
+      "refu-03 [wrong_refusal]: answered a question the documents do not support instead of refusing",
+      "miss-01 [wrong_refusal]: answered a question the documents do not support instead of refusing",
+      "miss-02 [wrong_refusal]: answered a question the documents do not support instead of refusing"
+    ],
+    "changes": [],
+    "score_after": null,
+    "newly_fixed": [],
+    "newly_broken": [],
+    "remaining_failures": [
+      "conf-01",
+      "refu-03",
+      "miss-01",
+      "miss-02"
+    ],
+    "regression": false,
+    "kept": false,
+    "note": "wrong_refusal: every applicable prompt fix (under_refusal:refusal, under_refusal:scope) was already tried; prompt_defect: every applicable prompt fix (conflict:grounding, conflict:format) was already tried; no applicable fix left"
+  }
+]

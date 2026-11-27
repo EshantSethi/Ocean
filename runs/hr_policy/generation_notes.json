@@ -1,0 +1,5 @@
+[
+  "chunk size 550 chars (average paragraph 224 chars)",
+  "top_k 6 (4 documents, no CSV); hybrid BM25+embeddings",
+  "attached 'datetime': requirement terms ['calendar', 'holiday']"
+]

@@ -1,0 +1,167 @@
+{
+  "findings": [
+    {
+      "topic": "leave entitlements and application process",
+      "status": "supported",
+      "evidence": [
+        {
+          "chunk_id": "attendance_and_working_hours.pdf#8",
+          "doc_id": "attendance_and_working_hours.pdf",
+          "quote": "Leave entitlements and the leave application process are described in the Leave Policy (HR-POL-03).",
+          "verified": true
+        },
+        {
+          "chunk_id": "employee_handbook.pdf#8",
+          "doc_id": "employee_handbook.pdf",
+          "quote": "Confirmed employees receive 18 days of annual leave, 10 days of casual leave and 12 days of sick leave each year. See the Leave Policy for details and the application process.",
+          "verified": true
+        },
+        {
+          "chunk_id": "leave_policy.pdf#7",
+          "doc_id": "leave_policy.pdf",
+          "quote": "All leave must be applied for through the HRMS portal. Planned annual leave must be applied for at least 7 calendar days in advance. Casual and sick leave should be recorded in HRMS no later than the day the employee returns to work. Leave is approved by the reporting manager; leave of more than 10 consecutive working days also requires approval from the department head.",
+          "verified": true
+        }
+      ],
+      "note": "",
+      "downgraded": false,
+      "tool": null
+    },
+    {
+      "topic": "attendance and working hours",
+      "status": "supported",
+      "evidence": [
+        {
+          "chunk_id": "attendance_and_working_hours.pdf#1",
+          "doc_id": "attendance_and_working_hours.pdf",
+          "quote": "The standard working week is Monday to Friday. Office hours are 09:30 to 18:00, including a 45-minute lunch break. Core hours, during which all employees must be available, are 10:30 to 16:00.",
+          "verified": true
+        },
+        {
+          "chunk_id": "attendance_and_working_hours.pdf#2",
+          "doc_id": "attendance_and_working_hours.pdf",
+          "quote": "Attendance is recorded with the biometric system at the main entrance. Employees must record both their arrival and their departure. An employee who forgets to record attendance must submit a regularisation request in HRMS within 3 working days, approved by the reporting manager.",
+          "verified": true
+        },
+        {
+          "chunk_id": "attendance_and_working_hours.pdf#7",
+          "doc_id": "attendance_and_working_hours.pdf",
+          "quote": "Absence without approval is treated as leave without pay. Unauthorised absence for 3 or more consecutive working days may lead to disciplinary action under the Employee Handbook.",
+          "verified": true
+        }
+      ],
+      "note": "",
+      "downgraded": false,
+      "tool": null
+    },
+    {
+      "topic": "work from home policy",
+      "status": "supported",
+      "evidence": [
+        {
+          "chunk_id": "attendance_and_working_hours.pdf#4",
+          "doc_id": "attendance_and_working_hours.pdf",
+          "quote": "Employees who have completed probation may work from home for up to 2 days per week, with the prior approval of their reporting manager. Work from home is not permitted during the first 6 months of employment or during the annual audit period in April. Employees working from home must be reachable during core hours.",
+          "verified": true
+        },
+        {
+          "chunk_id": "leave_policy.pdf#9",
+          "doc_id": "leave_policy.pdf",
+          "quote": "Questions about this policy should be sent to hr.mumbai@harbourline.example.",
+          "verified": true
+        }
+      ],
+      "note": "",
+      "downgraded": false,
+      "tool": null
+    },
+    {
+      "topic": "2026 holiday calendar",
+      "status": "supported",
+      "evidence": [
+        {
+          "chunk_id": "holiday_calendar_2026.pdf#1",
+          "doc_id": "holiday_calendar_2026.pdf",
+          "quote": "-  26 January 2026 (Monday): Republic Day -  4 March 2026 (Wednesday): Holi -  3 April 2026 (Friday): Good Friday -  1 May 2026 (Friday): Maharashtra Day -  15 August 2026 (Saturday): Independence Day -  14 September 2026 (Monday): Ganesh Chaturthi -  2 October 2026 (Friday): Gandhi Jayanti -  20 October 2026 (Tuesday): Dussehra -  9 November 2026 (Monday): Diwali (Lakshmi Puja) -  25 December 2026 (Friday): Christmas",
+          "verified": true
+        },
+        {
+          "chunk_id": "holiday_calendar_2026.pdf#3",
+          "doc_id": "holiday_calendar_2026.pdf",
+          "quote": "When a fixed public holiday falls on a Saturday or Sunday, no substitute holiday is given.",
+          "verified": true
+        },
+        {
+          "chunk_id": "leave_policy.pdf#8",
+          "doc_id": "leave_policy.pdf",
+          "quote": "Public holidays are published each year in the holiday calendar. A public holiday falling within a period of annual leave is not counted as leave.",
+          "verified": true
+        }
+      ],
+      "note": "",
+      "downgraded": false,
+      "tool": null
+    },
+    {
+      "topic": "workplace conduct rules (gifts, dress code, harassment complaints)",
+      "status": "supported",
+      "evidence": [
+        {
+          "chunk_id": "employee_handbook.pdf#4",
+          "doc_id": "employee_handbook.pdf",
+          "quote": "Employees may accept gifts from business partners worth up to INR 2,000 per occasion. Gifts above this value must be declared to the Compliance Officer within 5 working days and may have to be returned. Cash gifts may never be accepted.",
+          "verified": true
+        },
+        {
+          "chunk_id": "employee_handbook.pdf#2",
+          "doc_id": "employee_handbook.pdf",
+          "quote": "Harbourline has zero tolerance for sexual harassment. Complaints can be made to the Internal Committee (IC) in writing within 3 months of the incident. The IC will complete its inquiry within 90 days of receiving a complaint. Retaliation against anyone who raises a complaint is a disciplinary offence.",
+          "verified": true
+        },
+        {
+          "chunk_id": "employee_handbook.pdf#3",
+          "doc_id": "employee_handbook.pdf",
+          "quote": "Business casual is the standard dress code from Monday to Thursday. Smart casual is allowed on Fridays. Employees visiting vessels or shipyards must wear safety shoes and the company-issued coverall.",
+          "verified": true
+        }
+      ],
+      "note": "",
+      "downgraded": false,
+      "tool": null
+    },
+    {
+      "topic": "salary structure",
+      "status": "unsupported",
+      "evidence": [],
+      "note": "The excerpts do not contain any information related to the salary structure. They cover topics such as working hours, leave policies, probation periods, and benefits like maternity and paternity leave, but none of them discuss salary or the structure of salaries.",
+      "downgraded": false,
+      "tool": null
+    },
+    {
+      "topic": "payroll deductions",
+      "status": "unsupported",
+      "evidence": [],
+      "note": "The excerpts do not contain any information related to payroll deductions. They cover topics such as probation periods, annual leave, attendance, working hours, and overtime, but none of these excerpts discuss payroll deductions.",
+      "downgraded": false,
+      "tool": null
+    }
+  ],
+  "contradictions": [
+    {
+      "topic": "leave entitlements and application process",
+      "a": {
+        "chunk_id": "employee_handbook.pdf#8",
+        "doc_id": "employee_handbook.pdf",
+        "quote": "Confirmed employees receive 18 days of annual leave, 10 days of casual leave and 12 days of sick leave each year.",
+        "verified": true
+      },
+      "b": {
+        "chunk_id": "leave_policy.pdf#3",
+        "doc_id": "leave_policy.pdf",
+        "quote": "Employees receive 8 days of casual leave per calendar year, credited on 1 January.",
+        "verified": true
+      },
+      "explanation": "The number of casual leave days differs between the two documents."
+    }
+  ]
+}

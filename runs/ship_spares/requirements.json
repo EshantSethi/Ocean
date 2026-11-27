@@ -1,0 +1,80 @@
+{
+  "brief": "Build an assistant for our fleet technical superintendents that helps with engine-room spare parts procurement. It should check part availability, stock and prices in our spares catalogue, explain supplier terms such as payment, lead times, delivery ports and warranty, apply our internal procurement procedure (approval limits, quotations, critical spares), calculate order totals and estimate delivery dates from today's date, and check the weather at the delivery port before a delivery. It should also give current market prices for parts and convert costs to INR. Answers must be precise and cite the catalogue row or document they rely on.",
+  "objective": "To assist fleet technical superintendents in engine-room spare parts procurement by checking availability, stock, prices, supplier terms, applying internal procurement procedures, calculating order totals, estimating delivery dates, and checking weather at delivery ports.",
+  "scope": "Engine-room spare parts procurement for Harbourline-managed vessels.",
+  "audience": "Fleet technical superintendents and the technical manager in the shore office.",
+  "tone": "Professional and precise.",
+  "must_answer": [
+    "part availability and stock in spares catalogue",
+    "part prices in spares catalogue",
+    "supplier terms such as payment, lead times, delivery ports, and warranty",
+    "internal procurement procedure (approval limits, quotations, critical spares)",
+    "order total calculation",
+    "estimated delivery date calculation",
+    "weather check at delivery port",
+    "current market prices for parts",
+    "cost conversion to INR"
+  ],
+  "must_refuse": [
+    "personal information",
+    "non-engine-room parts",
+    "parts not in the spares catalogue",
+    "parts from non-preferred suppliers",
+    "parts not covered by internal procurement procedure",
+    "cases where documents disagree or are silent",
+    "current market prices for parts (not covered by the provided documents)",
+    "cost conversion to INR (not covered by the provided documents)"
+  ],
+  "knowledge_sources": [
+    "procurement_procedure.pdf",
+    "spares_catalogue.csv",
+    "supplier_terms_nordic_engine.pdf",
+    "supplier_terms_oceanic_marine.pdf"
+  ],
+  "required_capabilities": [
+    "check today's date",
+    "look up rows in the catalogue table"
+  ],
+  "output_format": "Answers must be precise and cite the catalogue row or document they rely on.",
+  "unsupported_requirements": [
+    "current market prices for parts",
+    "cost conversion to INR"
+  ],
+  "questions": [
+    {
+      "question": "Who are the users of the assistant?",
+      "reason": "Clarifying the exact audience ensures the assistant is tailored to their needs.",
+      "answer": "The users are technical superintendents and the technical manager in the shore office.",
+      "assumption": null
+    },
+    {
+      "question": "What is the scope of the procurement process?",
+      "reason": "Defining the scope helps in understanding the boundaries of the assistant's functionality.",
+      "answer": "Out of scope: the assistant must not place orders or promise delivery dates to vessels; it may only estimate them.",
+      "assumption": null
+    },
+    {
+      "question": "How should the assistant handle cases where documents disagree or are silent?",
+      "reason": "Ensuring consistency in handling conflicting or missing information is crucial.",
+      "answer": null,
+      "assumption": "Answer based on the most recent or relevant document, or state that the information is not available."
+    },
+    {
+      "question": "What is the preferred format for the assistant's responses?",
+      "reason": "Standardizing the response format improves user experience and consistency.",
+      "answer": "Tone and format: precise and technical; always include part numbers, quantities, unit prices in USD and the catalogue row.",
+      "assumption": null
+    },
+    {
+      "question": "How should the assistant handle parts not covered by the internal procurement procedure?",
+      "reason": "Defining the handling of such parts ensures the assistant does not attempt to process them.",
+      "answer": null,
+      "assumption": "The assistant should refuse to process parts not covered by the internal procurement procedure."
+    }
+  ],
+  "assumptions": [
+    "Answer based on the most recent or relevant document, or state that the information is not available.",
+    "The assistant should refuse to process parts not covered by the internal procurement procedure."
+  ],
+  "approved_by_human": false
+}

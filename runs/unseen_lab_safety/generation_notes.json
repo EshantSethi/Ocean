@@ -1,0 +1,5 @@
+[
+  "chunk size 500 chars (average paragraph 214 chars)",
+  "top_k 6 (3 documents, with CSV); hybrid BM25+embeddings",
+  "attached 'csv_lookup': requirement terms ['catalog', 'table', 'inventory', 'look up', \"topics answered from CSV rows: ['chemical inventory and storage locations']\"]"
+]

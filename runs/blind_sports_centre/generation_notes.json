@@ -1,0 +1,8 @@
+[
+  "chunk size 500 chars (average paragraph 194 chars)",
+  "top_k 6 (3 documents, with CSV); hybrid BM25+embeddings",
+  "attached 'calculator': requirement terms ['price']",
+  "attached 'csv_lookup': requirement terms [\"topics answered from CSV rows: ['membership plans and prices', 'how to book classes and courts']\"]",
+  "rejected 'datetime': no requirement mentions a need for it (proposed reason: \"Not required as the assistant does not need to return today's date, add days to a date, or count days between two dates.\")",
+  "rejected 'weather': no requirement mentions a need for it (proposed reason: 'Not required as the assistant does not need to get a daily weather forecast.')"
+]

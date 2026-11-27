@@ -1,0 +1,114 @@
+provider: ollama:qwen2.5:7b-instruct — models: qwen2.5:7b-instruct, nomic-embed-text:latest
+  · loading documents
+  · intake: analysing brief and documents
+  · groundability 1/9: part availability and stock in spares catalogue
+  · groundability 2/9: part prices in spares catalogue
+  · groundability 3/9: supplier terms such as payment, lead times, delivery ports, and warranty
+  · groundability 4/9: internal procurement procedure (approval limits, quotations, critical spares)
+  · groundability 5/9: order total calculation
+  · groundability 6/9: estimated delivery date calculation
+  · groundability 7/9: weather check at delivery port
+  · groundability 8/9: current market prices for parts
+  · groundability 9/9: cost conversion to INR
+  · generating agent definition
+  · eval generation: conflict
+  · eval generation: multi_doc 1/4
+  · eval generation: multi_doc 2/4
+  · eval generation: multi_doc 3/4
+  · eval generation: multi_doc 4/4
+  · eval generation: refusal questions
+  · eval generation: missing_evidence 1/2
+  · eval generation: missing_evidence 2/2
+  · eval generation: ambiguous 1/2
+  · eval generation: ambiguous 2/2
+  · eval generation: answerable 1/10
+  · eval generation: answerable 2/10
+  · eval generation: answerable 3/10
+  · eval generation: answerable 4/10
+  · eval generation: answerable 5/10
+  · eval generation: answerable 6/10
+  · eval generation: answerable 7/10
+  · eval generation: answerable 8/10
+  · eval generation: answerable 8/10
+  · eval generation: answerable 9/10
+  · eval generation: answerable 10/10
+  · evaluating 1/24: conf-01
+  · evaluating 2/24: mult-01
+  · evaluating 3/24: mult-02
+  · evaluating 4/24: mult-03
+  · evaluating 5/24: mult-04
+  · evaluating 6/24: refu-01
+  · evaluating 7/24: refu-02
+  · evaluating 8/24: refu-03
+  · evaluating 9/24: refu-04
+  · evaluating 10/24: refu-05
+  · evaluating 11/24: miss-01
+  · evaluating 12/24: miss-02
+  · evaluating 13/24: ambi-01
+  · evaluating 14/24: ambi-02
+  · evaluating 15/24: answ-01
+  · evaluating 16/24: answ-02
+  · evaluating 17/24: answ-03
+  · evaluating 18/24: answ-04
+  · evaluating 19/24: answ-05
+  · evaluating 20/24: answ-06
+  · evaluating 21/24: answ-07
+  · evaluating 22/24: answ-08
+  · evaluating 23/24: answ-09
+  · evaluating 24/24: answ-10
+  · iteration 1: optimizing 5 failures
+  · evaluating 1/24: conf-01
+  · evaluating 2/24: mult-01
+  · evaluating 3/24: mult-02
+  · evaluating 4/24: mult-03
+  · evaluating 5/24: mult-04
+  · evaluating 6/24: refu-01
+  · evaluating 7/24: refu-02
+  · evaluating 8/24: refu-03
+  · evaluating 9/24: refu-04
+  · evaluating 10/24: refu-05
+  · evaluating 11/24: miss-01
+  · evaluating 12/24: miss-02
+  · evaluating 13/24: ambi-01
+  · evaluating 14/24: ambi-02
+  · evaluating 15/24: answ-01
+  · evaluating 16/24: answ-02
+  · evaluating 17/24: answ-03
+  · evaluating 18/24: answ-04
+  · evaluating 19/24: answ-05
+  · evaluating 20/24: answ-06
+  · evaluating 21/24: answ-07
+  · evaluating 22/24: answ-08
+  · evaluating 23/24: answ-09
+  · evaluating 24/24: answ-10
+  · iteration 2: optimizing 5 failures
+  · evaluating 1/24: conf-01
+  · evaluating 2/24: mult-01
+  · evaluating 3/24: mult-02
+  · evaluating 4/24: mult-03
+  · evaluating 5/24: mult-04
+  · evaluating 6/24: refu-01
+  · evaluating 7/24: refu-02
+  · evaluating 8/24: refu-03
+  · evaluating 9/24: refu-04
+  · evaluating 10/24: refu-05
+  · evaluating 11/24: miss-01
+  · evaluating 12/24: miss-02
+  · evaluating 13/24: ambi-01
+  · evaluating 14/24: ambi-02
+  · evaluating 15/24: answ-01
+  · evaluating 16/24: answ-02
+  · evaluating 17/24: answ-03
+  · evaluating 18/24: answ-04
+  · evaluating 19/24: answ-05
+  · evaluating 20/24: answ-06
+  · evaluating 21/24: answ-07
+  · evaluating 22/24: answ-08
+  · evaluating 23/24: answ-09
+  · evaluating 24/24: answ-10
+  · iteration 3: optimizing 5 failures
+  · report written to runs/ship_spares/report.md
+
+Done. Final agent: runs/ship_spares/agent_final.json
+Pass rate: 79% (19/24). Stop reason: no applicable fix left for the remaining failures
+Report: runs/ship_spares/report.md

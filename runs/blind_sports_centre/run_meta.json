@@ -1,0 +1,28 @@
+{
+  "factory_version": "0.1.0",
+  "provider": "ollama",
+  "model": "qwen2.5:7b-instruct",
+  "judge_model": "qwen2.5:7b-instruct",
+  "mock": false,
+  "docs": "tests/fixtures/blind_corpus/docs",
+  "started_at": "2026-11-27T15:02:14Z",
+  "target_score": 0.85,
+  "max_iterations": 3,
+  "git_commit": "056ed08",
+  "retrieval_mode": "hybrid",
+  "skipped_files": [],
+  "evalset_problems": [],
+  "finished_at": "2026-11-27T15:02:15Z",
+  "duration_s": 1.4,
+  "llm_usage": {
+    "provider": "ollama",
+    "model": "qwen2.5:7b-instruct",
+    "calls": 71,
+    "cached_calls": 71,
+    "failed_calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0
+  },
+  "stop_reason": "target reached: pass rate 85% >= target 85%"
+}

@@ -1,0 +1,28 @@
+{
+  "factory_version": "0.1.0",
+  "provider": "ollama",
+  "model": "qwen2.5:7b-instruct",
+  "judge_model": "qwen2.5:7b-instruct",
+  "mock": false,
+  "docs": "demos/hr_policy/docs",
+  "started_at": "2026-11-27T15:02:11Z",
+  "target_score": 0.95,
+  "max_iterations": 3,
+  "git_commit": "056ed08",
+  "retrieval_mode": "hybrid",
+  "skipped_files": [],
+  "evalset_problems": [],
+  "finished_at": "2026-11-27T15:02:15Z",
+  "duration_s": 4.2,
+  "llm_usage": {
+    "provider": "ollama",
+    "model": "qwen2.5:7b-instruct",
+    "calls": 146,
+    "cached_calls": 146,
+    "failed_calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_s": 0
+  },
+  "stop_reason": "no applicable fix left for the remaining failures"
+}

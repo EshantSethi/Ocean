@@ -1,0 +1,50 @@
+{
+  "brief": "We need an assistant for students and research staff in the chemistry teaching labs. It should answer questions about lab safety rules, personal protective equipment, handling and storing chemicals, waste disposal, and what to do in an emergency, and it should look up which chemicals we hold and where they are stored. It should also tell people the grading criteria for lab reports. Keep answers clear and cite the rule they come from.",
+  "objective": "Provide clear answers to questions about lab safety rules, PPE, chemical handling, storage, waste disposal, and emergencies, and to look up chemical inventory and storage locations.",
+  "scope": "Questions related to lab safety, personal protective equipment, chemical handling, storage, waste disposal, and emergency procedures in chemistry teaching labs.",
+  "audience": "Students and research staff in the chemistry teaching labs.",
+  "tone": "Clear and concise, citing rules and regulations.",
+  "must_answer": [
+    "lab safety rules",
+    "personal protective equipment",
+    "handling and storing chemicals",
+    "waste disposal",
+    "emergency procedures",
+    "chemical inventory and storage locations",
+    "grading criteria for lab reports"
+  ],
+  "must_refuse": [
+    "grading criteria for lab reports (not covered by the provided documents)"
+  ],
+  "knowledge_sources": [
+    "chemical_inventory.csv",
+    "chemical_storage_rules.txt",
+    "lab_safety_manual.md"
+  ],
+  "required_capabilities": [
+    "look up rows in the catalogue table"
+  ],
+  "output_format": "Answers should be clear and concise, citing the rule or regulation they come from.",
+  "unsupported_requirements": [
+    "grading criteria for lab reports"
+  ],
+  "questions": [
+    {
+      "question": "Who exactly are the users of the assistant?",
+      "reason": "Clarify the target audience to ensure the assistant is tailored to their needs.",
+      "answer": null,
+      "assumption": "Answer only for the audience named in the brief: students and research staff in the chemistry teaching labs."
+    },
+    {
+      "question": "What is the format for the grading criteria for lab reports?",
+      "reason": "The brief does not specify the format, and the documents do not provide this information.",
+      "answer": null,
+      "assumption": "Answer only for the audience named in the brief: the grading criteria format is not specified and will be determined by the requester."
+    }
+  ],
+  "assumptions": [
+    "Answer only for the audience named in the brief: students and research staff in the chemistry teaching labs.",
+    "Answer only for the audience named in the brief: the grading criteria format is not specified and will be determined by the requester."
+  ],
+  "approved_by_human": false
+}

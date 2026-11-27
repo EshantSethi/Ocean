@@ -1,0 +1,72 @@
+{
+  "documents": [
+    {
+      "doc_id": "attendance_and_working_hours.pdf",
+      "type": "pdf",
+      "characters": 2330,
+      "pages": 1,
+      "sections": [
+        "1. Office hours",
+        "2. Recording attendance",
+        "3. Late arrival",
+        "4. Work from home",
+        "5. Weekend and holiday work",
+        "6. Overtime",
+        "7. Unauthorised absence",
+        "8. Leave"
+      ],
+      "opening_text": "Attendance and Working Hours Policy Harbourline Shipping Services Pvt. Ltd. - Document HR-POL-05, Version 2.3, effective 1 April 2026. Applies to all shore staff at the Mumbai office. 1. Office hours The standard working week is Monday to Friday. Office hours are 09:30 to 18:00, including a 45-minute lunch break. Core hours, during which all employees must be available, are 10:30 to 16:00. 2. Reco"
+    },
+    {
+      "doc_id": "employee_handbook.pdf",
+      "type": "pdf",
+      "characters": 2250,
+      "pages": 2,
+      "sections": [
+        "1. Code of conduct",
+        "2. Prevention of sexual harassment (POSH)",
+        "3. Dress code",
+        "4. Gifts and hospitality",
+        "5. Confidentiality",
+        "6. Probation and confirmation",
+        "7. Notice period",
+        "8. Leave at a glance",
+        "9. Disciplinary process"
+      ],
+      "opening_text": "Employee Handbook - Shore Staff Harbourline Shipping Services Pvt. Ltd. - 2026 edition. This handbook summarises the main rules for shore staff at the Mumbai office. Where a detailed policy exists, the detailed policy applies. 1. Code of conduct Employees are expected to act honestly, treat colleagues with respect and follow all company policies. Conflicts of interest, including any financial inte"
+    },
+    {
+      "doc_id": "holiday_calendar_2026.pdf",
+      "type": "pdf",
+      "characters": 1189,
+      "pages": 1,
+      "sections": [
+        "1. Fixed public holidays",
+        "2. Restricted holidays",
+        "3. Holidays on a weekend",
+        "4. Questions"
+      ],
+      "opening_text": "Holiday Calendar 2026 - Mumbai Office Harbourline Shipping Services Pvt. Ltd. This calendar lists the public holidays for shore staff at the Mumbai office for the calendar year 2026. 1. Fixed public holidays - 26 January 2026 (Monday): Republic Day - 4 March 2026 (Wednesday): Holi - 3 April 2026 (Friday): Good Friday - 1 May 2026 (Friday): Maharashtra Day - 15 August 2026 (Saturday)"
+    },
+    {
+      "doc_id": "leave_policy.pdf",
+      "type": "pdf",
+      "characters": 2742,
+      "pages": 2,
+      "sections": [
+        "1. Purpose and scope",
+        "2. Annual leave",
+        "3. Casual leave",
+        "4. Sick leave",
+        "5. Maternity, paternity and bereavement leave",
+        "6. Leave without pay",
+        "7. Applying for leave",
+        "8. Public holidays",
+        "9. Contact"
+      ],
+      "opening_text": "Leave Policy Harbourline Shipping Services Pvt. Ltd. - Document HR-POL-03, Version 4.1, effective 1 January 2026. Applies to all shore staff at the Mumbai office. 1. Purpose and scope This policy sets out the types of leave available to shore staff, how leave is earned, and how it is applied for and approved. It does not apply to seafarers, whose leave is governed by their employment agreements. 2"
+    }
+  ],
+  "skipped": [],
+  "chunks": 34
+}

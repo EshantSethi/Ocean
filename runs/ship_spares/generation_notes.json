@@ -1,0 +1,8 @@
+[
+  "chunk size 500 chars (average paragraph 204 chars)",
+  "top_k 7 (4 documents, with CSV); hybrid BM25+embeddings",
+  "attached 'calculator': requirement terms ['calculat', 'total', 'price', 'estimate']",
+  "attached 'csv_lookup': requirement terms ['catalog', 'table', 'stock', 'part', 'look up', 'availability', \"topics answered from CSV rows: ['part availability and stock in spares catalogue', 'part prices in spares catalogue']\"]",
+  "attached 'datetime': requirement terms ['today', 'date', 'delivery', 'lead time']",
+  "attached 'weather': requirement terms ['weather']"
+]

@@ -1,0 +1,81 @@
+{
+  "documents": [
+    {
+      "doc_id": "procurement_procedure.pdf",
+      "type": "pdf",
+      "characters": 2346,
+      "pages": 2,
+      "sections": [
+        "1. Purpose",
+        "2. Requisition",
+        "3. Quotations",
+        "4. Approval limits",
+        "5. Preferred suppliers",
+        "6. Critical spares",
+        "7. Emergency procurement",
+        "8. Delivery planning",
+        "9. Records"
+      ],
+      "opening_text": "Spare Parts Procurement Procedure Harbourline Shipping Services - Technical Department. Document TECH-PRO-07, revision 5, effective 1 February 2026. 1. Purpose This procedure describes how engine-room spare parts are requisitioned, quoted, approved and ordered for Harbourline-managed vessels. 2. Requisition The Chief Engineer raises a spare parts requisition in the planned maintenance system, stat"
+    },
+    {
+      "doc_id": "spares_catalogue.csv",
+      "type": "csv",
+      "characters": 4763,
+      "columns": [
+        "part_no",
+        "description",
+        "category",
+        "compatible_engine",
+        "supplier",
+        "unit_price_usd",
+        "stock_qty",
+        "warehouse",
+        "lead_time_days",
+        "min_order_qty"
+      ],
+      "rows": 45,
+      "sample_rows": [
+        "OMS-FI-1001,Fuel injection valve nozzle,fuel injection,MAN B&W 6S50MC-C,Oceanic Marine Spares,1450,12,Singapore,0,2",
+        "OMS-FI-1002,Fuel injection valve complete assembly,fuel injection,MAN B&W 6S50MC-C,Oceanic Marine Spares,6200,3,Singapore,0,1",
+        "OMS-FI-1003,Fuel pump plunger and barrel,fuel injection,MAN B&W 6S50MC-C,Oceanic Marine Spares,8900,0,Singapore,28,1"
+      ]
+    },
+    {
+      "doc_id": "supplier_terms_nordic_engine.pdf",
+      "type": "pdf",
+      "characters": 1920,
+      "pages": 1,
+      "sections": [
+        "1. Products and certification",
+        "2. Payment terms",
+        "3. Lead time",
+        "4. Delivery to vessels",
+        "5. Dangerous goods",
+        "6. Warranty",
+        "7. Claims",
+        "8. Contact"
+      ],
+      "opening_text": "Supply Terms - Nordic Engine Parts B.V. Nordic Engine Parts B.V., Waalhaven Zuidzijde 21, Rotterdam, the Netherlands. General terms of supply for Harbourline Shipping Services, edition 2026. 1. Products and certification Nordic Engine Parts supplies spare parts for Wartsila 32-series four-stroke engines. All parts are OEM-certified and delivered with the manufacturer's certificate of origin. Nordi"
+    },
+    {
+      "doc_id": "supplier_terms_oceanic_marine.pdf",
+      "type": "pdf",
+      "characters": 2300,
+      "pages": 2,
+      "sections": [
+        "1. Scope",
+        "2. Ordering",
+        "3. Payment terms",
+        "4. Delivery",
+        "5. Packing and documentation",
+        "6. Warranty",
+        "7. Returns",
+        "8. Contact"
+      ],
+      "opening_text": "Supply Terms - Oceanic Marine Spares Pte. Ltd. Oceanic Marine Spares Pte. Ltd., 18 Pioneer Sector, Singapore. Terms applicable to all orders from Harbourline Shipping Services, revision March 2026. 1. Scope Oceanic Marine Spares supplies genuine and approved-quality spare parts for MAN B&W two-stroke engines of the S50MC-C series, including fuel injection, cylinder unit, turbocharger, valve, filte"
+    }
+  ],
+  "skipped": [],
+  "chunks": 73
+}

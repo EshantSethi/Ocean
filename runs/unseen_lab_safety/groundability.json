@@ -1,0 +1,157 @@
+{
+  "findings": [
+    {
+      "topic": "lab safety rules",
+      "status": "supported",
+      "evidence": [
+        {
+          "chunk_id": "chemical_storage_rules.txt#0",
+          "doc_id": "chemical_storage_rules.txt",
+          "quote": "Flammable liquids must be stored in the yellow flammables cabinet. No more than 50 litres of flammable liquid may be kept in a single teaching laboratory.",
+          "verified": true
+        },
+        {
+          "chunk_id": "lab_safety_manual.md#0",
+          "doc_id": "lab_safety_manual.md",
+          "quote": "Department of Chemistry, Northfield University. Edition 2025.",
+          "verified": true
+        },
+        {
+          "chunk_id": "lab_safety_manual.md#2",
+          "doc_id": "lab_safety_manual.md",
+          "quote": "Safety glasses must be worn at all times in the laboratory, including when you are writing up notes. A buttoned lab coat is required for all practical work. Nitrile gloves must be worn when handling corrosive or toxic substances and removed before touching door handles, keyboards or phones. Open-toed shoes are not allowed in the laboratory.",
+          "verified": true
+        }
+      ],
+      "note": "",
+      "downgraded": false,
+      "tool": null
+    },
+    {
+      "topic": "personal protective equipment",
+      "status": "supported",
+      "evidence": [
+        {
+          "chunk_id": "lab_safety_manual.md#2",
+          "doc_id": "lab_safety_manual.md",
+          "quote": "Nitrile gloves must be worn when handling corrosive or toxic substances and removed before touching door handles, keyboards or phones.",
+          "verified": true
+        },
+        {
+          "chunk_id": "lab_safety_manual.md#2",
+          "doc_id": "lab_safety_manual.md",
+          "quote": "Open-toed shoes are not allowed in the laboratory.",
+          "verified": true
+        },
+        {
+          "chunk_id": "lab_safety_manual.md#7",
+          "doc_id": "lab_safety_manual.md",
+          "quote": "If a chemical gets into the eyes, rinse them at the eyewash station for at least 15 minutes and then seek medical attention.",
+          "verified": true
+        }
+      ],
+      "note": "",
+      "downgraded": false,
+      "tool": null
+    },
+    {
+      "topic": "handling and storing chemicals",
+      "status": "partial",
+      "evidence": [
+        {
+          "chunk_id": "chemical_storage_rules.txt#0",
+          "doc_id": "chemical_storage_rules.txt",
+          "quote": "Flammable liquids must be stored in the yellow flammables cabinet. No more than 50 litres of flammable liquid may be kept in a single teaching laboratory.",
+          "verified": true
+        },
+        {
+          "chunk_id": "chemical_storage_rules.txt#1",
+          "doc_id": "chemical_storage_rules.txt",
+          "quote": "Every container must carry the chemical name, the hazard pictograms, the date received and the date opened. Peroxide-forming solvents such as diethyl ether must be tested or disposed of within 6 months of opening.",
+          "verified": true
+        }
+      ],
+      "note": "The excerpts provide information on storing chemicals, including specific rules for flammable liquids and the labeling of containers. However, they do not cover handling and storing procedures in detail, such as the use of personal protective equipment, the proper disposal of chemicals, or the management of spills and leaks.",
+      "downgraded": false,
+      "tool": null
+    },
+    {
+      "topic": "waste disposal",
+      "status": "partial",
+      "evidence": [
+        {
+          "chunk_id": "lab_safety_manual.md#6",
+          "doc_id": "lab_safety_manual.md",
+          "quote": "Chemical waste must never be poured down the sink.",
+          "verified": true
+        }
+      ],
+      "note": "The excerpts do not cover the disposal methods for different types of waste, such as broken glass or specific chemical waste, which would be more relevant to the topic of waste disposal.",
+      "downgraded": false,
+      "tool": null
+    },
+    {
+      "topic": "emergency procedures",
+      "status": "supported",
+      "evidence": [
+        {
+          "chunk_id": "lab_safety_manual.md#7",
+          "doc_id": "lab_safety_manual.md",
+          "quote": "In case of fire, activate the nearest fire alarm call point, leave the building by the nearest exit and gather at the assembly point in the north car park. Do not use the lifts.",
+          "verified": true
+        },
+        {
+          "chunk_id": "lab_safety_manual.md#7",
+          "doc_id": "lab_safety_manual.md",
+          "quote": "If a chemical gets into the eyes, rinse them at the eyewash station for at least 15 minutes and then seek medical attention.",
+          "verified": true
+        },
+        {
+          "chunk_id": "lab_safety_manual.md#7",
+          "doc_id": "lab_safety_manual.md",
+          "quote": "The emergency number for campus security is 4444.",
+          "verified": true
+        }
+      ],
+      "note": "",
+      "downgraded": false,
+      "tool": null
+    },
+    {
+      "topic": "chemical inventory and storage locations",
+      "status": "supported",
+      "evidence": [
+        {
+          "chunk_id": "chemical_storage_rules.txt#2",
+          "doc_id": "chemical_storage_rules.txt",
+          "quote": "Chemicals are tracked in the chemical inventory. The technician updates the inventory whenever a container is received, moved or disposed of. An inventory audit takes place every 12 months.",
+          "verified": true
+        },
+        {
+          "chunk_id": "chemical_inventory.csv#2",
+          "doc_id": "chemical_inventory.csv",
+          "quote": "chemical: Ethanol; cas_number: 64-17-5; hazard_class: flammable; quantity: 20; unit: L; storage_location: Flammables cabinet F1; lab: Lab 2.14",
+          "verified": true
+        },
+        {
+          "chunk_id": "chemical_inventory.csv#4",
+          "doc_id": "chemical_inventory.csv",
+          "quote": "chemical: Hydrochloric acid 37%; cas_number: 7647-01-0; hazard_class: corrosive; quantity: 5; unit: L; storage_location: Acid cabinet A1; lab: Lab 2.14",
+          "verified": true
+        }
+      ],
+      "note": "",
+      "downgraded": false,
+      "tool": null
+    },
+    {
+      "topic": "grading criteria for lab reports",
+      "status": "unsupported",
+      "evidence": [],
+      "note": "The excerpts do not contain any information related to grading criteria for lab reports. They only cover safety rules and procedures in the laboratory.",
+      "downgraded": false,
+      "tool": null
+    }
+  ],
+  "contradictions": []
+}

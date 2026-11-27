@@ -1,0 +1,139 @@
+{
+  "findings": [
+    {
+      "topic": "membership plans and prices",
+      "status": "supported",
+      "evidence": [
+        {
+          "chunk_id": "plans_and_classes.csv#3",
+          "doc_id": "plans_and_classes.csv",
+          "quote": "item: Premium; type: membership plan; price_gbp: 45; billing: monthly; includes: gym, pool, classes, courts; notes: guest visits included",
+          "verified": true
+        },
+        {
+          "chunk_id": "plans_and_classes.csv#1",
+          "doc_id": "plans_and_classes.csv",
+          "quote": "item: Standard; type: membership plan; price_gbp: 32; billing: monthly; includes: gym and pool; notes: off-peak and peak access",
+          "verified": true
+        },
+        {
+          "chunk_id": "plans_and_classes.csv#4",
+          "doc_id": "plans_and_classes.csv",
+          "quote": "item: Annual Standard; type: membership plan; price_gbp: 330; billing: yearly; includes: gym and pool; notes: equivalent to 27.50 per month",
+          "verified": true
+        }
+      ],
+      "note": "",
+      "downgraded": false,
+      "tool": null
+    },
+    {
+      "topic": "how to join a membership",
+      "status": "supported",
+      "evidence": [
+        {
+          "chunk_id": "membership_terms.md#1",
+          "doc_id": "membership_terms.md",
+          "quote": "New members join at the reception desk or online.",
+          "verified": true
+        }
+      ],
+      "note": "The excerpt provides information on how to join a membership, which directly supports the topic.",
+      "downgraded": false,
+      "tool": null
+    },
+    {
+      "topic": "how to freeze a membership",
+      "status": "supported",
+      "evidence": [
+        {
+          "chunk_id": "membership_terms.md#3",
+          "doc_id": "membership_terms.md",
+          "quote": "Members on monthly plans may freeze their membership for a minimum of 1 month and a maximum of 3 months per calendar year. A freeze costs 5 GBP per month and must be requested at least 7 days before the next payment date. Annual memberships cannot be frozen, except for medical reasons supported by a doctor's note.",
+          "verified": true
+        }
+      ],
+      "note": "",
+      "downgraded": false,
+      "tool": null
+    },
+    {
+      "topic": "how to cancel a membership",
+      "status": "partial",
+      "evidence": [
+        {
+          "chunk_id": "membership_terms.md#4",
+          "doc_id": "membership_terms.md",
+          "quote": "Monthly memberships can be cancelled with one full calendar month's notice, given in writing at reception or by e-mail. Annual memberships are non-refundable after the first 14 days.",
+          "verified": true
+        }
+      ],
+      "note": "The excerpts mention how to cancel a monthly membership but do not provide information on how to cancel an annual membership or any other specific details about the cancellation process.",
+      "downgraded": false,
+      "tool": null
+    },
+    {
+      "topic": "opening hours and facility rules for the gym, pool, and courts",
+      "status": "supported",
+      "evidence": [
+        {
+          "chunk_id": "facility_rules.txt#0",
+          "doc_id": "facility_rules.txt",
+          "quote": "The centre is open Monday to Friday from 06:00 to 22:00 and on Saturday and Sunday from 08:00 to 20:00. The pool closes 30 minutes before the centre. The centre is closed on 25 and 26 December.",
+          "verified": true
+        },
+        {
+          "chunk_id": "facility_rules.txt#2",
+          "doc_id": "facility_rules.txt",
+          "quote": "A shower is required before entering the pool. Swimming caps are recommended but not compulsory. Lane swimming is available from 06:00 to 09:00 on weekdays. Children under 8 must be accompanied in the water by an adult.",
+          "verified": true
+        },
+        {
+          "chunk_id": "facility_rules.txt#1",
+          "doc_id": "facility_rules.txt",
+          "quote": "Members must wipe down equipment after use. Free weights must be returned to the racks. Headphones must be used for personal music. Children under 16 may only use the gym during supervised junior sessions on Saturday mornings.",
+          "verified": true
+        }
+      ],
+      "note": "",
+      "downgraded": false,
+      "tool": null
+    },
+    {
+      "topic": "how to book classes and courts",
+      "status": "supported",
+      "evidence": [
+        {
+          "chunk_id": "facility_rules.txt#3",
+          "doc_id": "facility_rules.txt",
+          "quote": "Badminton and squash courts can be booked up to 7 days in advance through the members' app or at reception. Bookings are for 45 minutes. A booking that is not cancelled at least 24 hours in advance is charged in full. Non-marking indoor shoes are compulsory on all courts.",
+          "verified": true
+        },
+        {
+          "chunk_id": "plans_and_classes.csv#10",
+          "doc_id": "plans_and_classes.csv",
+          "quote": "item: Court hire (badminton); type: court; price_gbp: 10; billing: per 45 minutes; includes: ; notes: members price; non-members 14",
+          "verified": true
+        },
+        {
+          "chunk_id": "plans_and_classes.csv#11",
+          "doc_id": "plans_and_classes.csv",
+          "quote": "item: Court hire (squash); type: court; price_gbp: 11; billing: per 45 minutes; includes: ; notes: members price; non-members 15",
+          "verified": true
+        }
+      ],
+      "note": "",
+      "downgraded": false,
+      "tool": null
+    },
+    {
+      "topic": "personalised training and diet plans for members",
+      "status": "unsupported",
+      "evidence": [],
+      "note": "The excerpts do not contain any information related to personalised training and diet plans for members. They cover membership terms, court hire prices, guest policies, and facility rules, but do not address the specific topic of training and diet plans.",
+      "downgraded": false,
+      "tool": null
+    }
+  ],
+  "contradictions": []
+}

@@ -1,0 +1,56 @@
+{
+  "documents": [
+    {
+      "doc_id": "chemical_inventory.csv",
+      "type": "csv",
+      "characters": 889,
+      "columns": [
+        "chemical",
+        "cas_number",
+        "hazard_class",
+        "quantity",
+        "unit",
+        "storage_location",
+        "lab"
+      ],
+      "rows": 12,
+      "sample_rows": [
+        "Acetone,67-64-1,flammable,10,L,Flammables cabinet F1,Lab 2.14",
+        "Ethanol,64-17-5,flammable,20,L,Flammables cabinet F1,Lab 2.14",
+        "Diethyl ether,60-29-7,flammable,2.5,L,Flammables cabinet F2,Lab 2.16"
+      ]
+    },
+    {
+      "doc_id": "chemical_storage_rules.txt",
+      "type": "txt",
+      "characters": 750,
+      "pages": 1,
+      "sections": [
+        "CHEMICAL STORAGE RULES",
+        "LABELLING",
+        "INVENTORY"
+      ],
+      "opening_text": "CHEMICAL STORAGE RULES Flammable liquids must be stored in the yellow flammables cabinet. No more than 50 litres of flammable liquid may be kept in a single teaching laboratory. Acids and bases must be stored in separate ventilated cabinets. Oxidising agents must never be stored next to flammable or organic materials. LABELLING Every container must carry the chemical name, the hazard pictogram"
+    },
+    {
+      "doc_id": "lab_safety_manual.md",
+      "type": "md",
+      "characters": 2339,
+      "pages": 1,
+      "sections": [
+        "Teaching Laboratory Safety Manual",
+        "1. Access and supervision",
+        "2. Personal protective equipment",
+        "3. Food, drink and personal items",
+        "4. Fume cupboards",
+        "5. Spills",
+        "6. Waste disposal",
+        "7. Emergencies",
+        "8. Accidents and near misses"
+      ],
+      "opening_text": "# Teaching Laboratory Safety Manual Department of Chemistry, Northfield University. Edition 2025. ## 1. Access and supervision Students may only work in a teaching laboratory when a demonstrator or technician is present. Working alone in a laboratory is never permitted. Lab doors must remain closed during practical sessions. ## 2. Personal protective equipment Safety glasses must be worn at all"
+    }
+  ],
+  "skipped": [],
+  "chunks": 24
+}

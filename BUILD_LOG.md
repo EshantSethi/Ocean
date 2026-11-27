@@ -80,3 +80,23 @@ Problems found on real output and fixed before the demo runs:
   unseen briefs stays 0.85.
 - The lab-safety test corpus informed the fixes above, so it is no longer a blind test. A fresh corpus
   (`tests/fixtures/blind_corpus`) was added and run exactly once with the final code.
+
+## 2026-11-27 — Final runs and the last fixes
+
+- The optimizer now escalates a failing pattern to the next prompt section (e.g. refusal → scope) instead of
+  stopping after one attempt. Still one change per attempt, and a change is never repeated.
+- Should-refuse eval candidates get a direct answerability check ("quote the excerpt that answers this"). Only a
+  verified quote removes a candidate.
+- Model-server timeouts are retried (a busy local server is not a model failure). The default timeout is 300 s.
+  The git commit is recorded in `run_meta.json`.
+- The spares run lost its calculator and weather tools because intake listed them as topics but not as
+  capabilities. Topics whose own wording names a tool capability now keep the tool, but only when the documents
+  don't support them.
+- Judge: refusal phrases only count in the answer's opening sentence. A correct warranty answer quoting "does
+  not cover labour" had been scored as a refusal.
+- Final runs (commit 056ed08): HR 83%, spares 79% (both with target 95%, not reached), lab safety 87%, blind
+  sports centre 85%. Every remaining failure was reviewed by hand: 8 real agent errors, 3 eval-case errors
+  (README "Results").
+- Left unfixed on purpose and documented: calculator over-attachment on the blind corpus ("price" trigger), false
+  supplier-terms contradiction and missed lead-time conflict in spares, INR exchange-rate fabrication by the
+  agent.

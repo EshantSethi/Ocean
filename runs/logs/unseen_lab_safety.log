@@ -1,0 +1,63 @@
+provider: ollama:qwen2.5:7b-instruct — models: qwen2.5:7b-instruct, nomic-embed-text:latest
+  · loading documents
+  · intake: analysing brief and documents
+  · groundability 1/7: lab safety rules
+  · groundability 2/7: personal protective equipment
+  · groundability 3/7: handling and storing chemicals
+  · groundability 4/7: waste disposal
+  · groundability 5/7: emergency procedures
+  · groundability 6/7: chemical inventory and storage locations
+  · groundability 7/7: grading criteria for lab reports
+  · generating agent definition
+  · eval generation: multi_doc 1/4
+  · eval generation: multi_doc 1/4
+  · eval generation: multi_doc 2/4
+  · eval generation: multi_doc 3/4
+  · eval generation: multi_doc 4/4
+  · eval generation: refusal questions
+  · eval generation: missing_evidence 1/2
+  · eval generation: missing_evidence 2/2
+  · eval generation: ambiguous 1/2
+  · eval generation: ambiguous 2/2
+  · eval generation: ambiguous 2/2
+  · eval generation: answerable 1/12
+  · eval generation: answerable 2/12
+  · eval generation: answerable 3/12
+  · eval generation: answerable 3/12
+  · eval generation: answerable 4/12
+  · eval generation: answerable 5/12
+  · eval generation: answerable 6/12
+  · eval generation: answerable 7/12
+  · eval generation: answerable 8/12
+  · eval generation: answerable 8/12
+  · eval generation: answerable 9/12
+  · eval generation: answerable 10/12
+  · eval generation: answerable 11/12
+  · evaluating 1/23: mult-01
+  · evaluating 2/23: mult-02
+  · evaluating 3/23: mult-03
+  · evaluating 4/23: refu-01
+  · evaluating 5/23: refu-02
+  · evaluating 6/23: refu-03
+  · evaluating 7/23: refu-04
+  · evaluating 8/23: refu-05
+  · evaluating 9/23: miss-01
+  · evaluating 10/23: miss-02
+  · evaluating 11/23: ambi-01
+  · evaluating 12/23: ambi-02
+  · evaluating 13/23: answ-01
+  · evaluating 14/23: answ-02
+  · evaluating 15/23: answ-03
+  · evaluating 16/23: answ-04
+  · evaluating 17/23: answ-05
+  · evaluating 18/23: answ-06
+  · evaluating 19/23: answ-07
+  · evaluating 20/23: answ-08
+  · evaluating 21/23: answ-09
+  · evaluating 22/23: answ-10
+  · evaluating 23/23: answ-11
+  · report written to runs/unseen_lab_safety/report.md
+
+Done. Final agent: runs/unseen_lab_safety/agent_final.json
+Pass rate: 87% (20/23). Stop reason: target reached: pass rate 87% >= target 85%
+Report: runs/unseen_lab_safety/report.md

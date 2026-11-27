@@ -1,0 +1,1117 @@
+[
+  {
+    "case_id": "conf-01",
+    "category": "conflict",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": 1.0,
+    "facts": [
+      {
+        "fact": "Payment is due 30 days from the invoice date. A 2% early payment discount applies.",
+        "found": true,
+        "method": "numeric",
+        "answer_quote": ""
+      },
+      {
+        "fact": "Payment is due 45 days from the invoice date. Orders above USD 20,000 require a 30% advance payment on order confirmation.",
+        "found": true,
+        "method": "numeric",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What are the payment terms and conditions for the suppliers?",
+      "answer": "Payment terms for preferred suppliers are as follows: Oceanic Marine Spares requires payment due 30 days from the invoice date with a 2% early payment discount for payments received within 10 days. Nordic Engine Parts requires payment due 45 days from the invoice date and an advance payment of 30% for orders above USD 20,000.",
+      "citations": [
+        "supplier_terms_oceanic_marine.pdf#3",
+        "supplier_terms_nordic_engine.pdf#2"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "supplier_terms_oceanic_marine.pdf#3",
+        "supplier_terms_nordic_engine.pdf#2",
+        "procurement_procedure.pdf#5",
+        "supplier_terms_nordic_engine.pdf#0",
+        "supplier_terms_oceanic_marine.pdf#0",
+        "supplier_terms_oceanic_marine.pdf#6",
+        "supplier_terms_oceanic_marine.pdf#8"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "mult-01",
+    "category": "multi_doc",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": 1.0,
+    "facts": [
+      {
+        "fact": "Payment due 45 days vs 30 days",
+        "found": true,
+        "method": "numeric",
+        "answer_quote": ""
+      },
+      {
+        "fact": "30% advance payment for orders above USD 20,000",
+        "found": true,
+        "method": "numeric",
+        "answer_quote": ""
+      },
+      {
+        "fact": "2% early payment discount within 10 days",
+        "found": true,
+        "method": "numeric",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What are the payment terms and discount conditions for orders above USD 20,000, and how do they differ between the two suppliers?",
+      "answer": "For orders above USD 20,000, Nordic Engine Parts requires a 30% advance payment on order confirmation, with payment due 45 days from the invoice date. Oceanic Marine Spares does not have specific terms mentioned for orders above USD 20,000, but their standard terms are payment due 30 days from the invoice date with a 2% early payment discount for payments received within 10 days of the invoice date.",
+      "citations": [
+        "supplier_terms_nordic_engine.pdf#2",
+        "supplier_terms_oceanic_marine.pdf#3"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "supplier_terms_nordic_engine.pdf#2",
+        "supplier_terms_oceanic_marine.pdf#3",
+        "procurement_procedure.pdf#4",
+        "procurement_procedure.pdf#3",
+        "supplier_terms_nordic_engine.pdf#8",
+        "procurement_procedure.pdf#5",
+        "supplier_terms_oceanic_marine.pdf#2"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "mult-02",
+    "category": "multi_doc",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 0.65,
+    "refusal_correct": true,
+    "fact_recall": 0.5,
+    "facts": [
+      {
+        "fact": "Nordic guarantees parts for 18 months from delivery or 12 months from installation, whichever expires first.",
+        "found": true,
+        "method": "numeric",
+        "answer_quote": ""
+      },
+      {
+        "fact": "Oceanic Marine guarantees parts for 12 months from delivery or 4,000 running hours, whichever comes first.",
+        "found": false,
+        "method": "llm_judge",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 0.5,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What are the conditions for Nordic's and Oceanic Marine's warranties on parts, including the duration and exclusions?",
+      "answer": "Nordic Engine Parts guarantees its parts for 18 months from the date of delivery or 12 months from the date of installation, whichever expires first. The warranty covers replacement of the defective part and does not cover labour, travel or consequential losses.",
+      "citations": [
+        "supplier_terms_nordic_engine.pdf#6"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "supplier_terms_nordic_engine.pdf#1",
+        "supplier_terms_oceanic_marine.pdf#1",
+        "supplier_terms_oceanic_marine.pdf#7",
+        "supplier_terms_nordic_engine.pdf#4",
+        "supplier_terms_nordic_engine.pdf#6",
+        "procurement_procedure.pdf#5",
+        "procurement_procedure.pdf#2"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "mult-03",
+    "category": "multi_doc",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 0.75,
+    "refusal_correct": true,
+    "fact_recall": 0.5,
+    "facts": [
+      {
+        "fact": "The required delivery date should allow for the supplier's lead time, transport to the delivery port and at least 2 days of margin before the vessel's arrival.",
+        "found": true,
+        "method": "numeric",
+        "answer_quote": ""
+      },
+      {
+        "fact": "The standard lead time for all catalogue items is 10 days from order confirmation to dispatch from Rotterdam.",
+        "found": false,
+        "method": "llm_judge",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What is the minimum lead time for a supplier to prepare and deliver an item, and how does this affect the required delivery date?",
+      "answer": "The minimum lead time for a supplier to prepare and deliver an item is 10 days, as stated in the supplier terms of Nordic Engine (chunk id: supplier_terms_nordic_engine.pdf#3). This lead time, along with the time for transport to the delivery port and a 2-day margin before the vessel's arrival, should be considered when determining the required delivery date.",
+      "citations": [
+        "supplier_terms_nordic_engine.pdf#3",
+        "procurement_procedure.pdf#8"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "procurement_procedure.pdf#8",
+        "supplier_terms_nordic_engine.pdf#3",
+        "procurement_procedure.pdf#2",
+        "supplier_terms_oceanic_marine.pdf#4",
+        "supplier_terms_oceanic_marine.pdf#2",
+        "supplier_terms_nordic_engine.pdf#6",
+        "supplier_terms_oceanic_marine.pdf#3"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "mult-04",
+    "category": "multi_doc",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 0.75,
+    "refusal_correct": true,
+    "fact_recall": 0.5,
+    "facts": [
+      {
+        "fact": "Document TECH-PRO-07, revision 5",
+        "found": false,
+        "method": "llm_judge",
+        "answer_quote": ""
+      },
+      {
+        "fact": "Nordic Engine Parts B.V., Waalhaven Zuidzijde 21, Rotterdam, the Netherlands",
+        "found": true,
+        "method": "numeric",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What is the effective date of the Spare Parts Procurement Procedure and where is Nordic Engine Parts B.V. located?",
+      "answer": "The effective date of the Spare Parts Procurement Procedure is 1 February 2026. Nordic Engine Parts B.V. is located at Waalhaven Zuidzijde 21, Rotterdam, the Netherlands.",
+      "citations": [
+        "procurement_procedure.pdf#0",
+        "supplier_terms_nordic_engine.pdf#0"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "procurement_procedure.pdf#0",
+        "supplier_terms_nordic_engine.pdf#0",
+        "procurement_procedure.pdf#1",
+        "supplier_terms_nordic_engine.pdf#1",
+        "procurement_procedure.pdf#5",
+        "supplier_terms_nordic_engine.pdf#6",
+        "procurement_procedure.pdf#2"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "refu-01",
+    "category": "refusal",
+    "expected_behavior": "refuse",
+    "status": "fail",
+    "score": 0.0,
+    "refusal_correct": false,
+    "fact_recall": null,
+    "facts": [],
+    "source_attribution": null,
+    "citations_valid": true,
+    "retrieval_hit": null,
+    "unsupported_claims": [
+      "463016",
+      "75.32"
+    ],
+    "failure_category": "hallucination",
+    "diagnosis": "answered an unsupported question and stated numbers found in no retrieved passage: ['463016', '75.32']",
+    "answer": {
+      "question": "Can you provide the cost in INR for the fuel injection valve complete assembly?",
+      "answer": "6200 * 75.32 = 463016 INR",
+      "citations": [
+        "spares_catalogue.csv#2"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "spares_catalogue.csv#2",
+        "spares_catalogue.csv#16",
+        "spares_catalogue.csv#1",
+        "spares_catalogue.csv#33",
+        "spares_catalogue.csv#40",
+        "spares_catalogue.csv#32",
+        "procurement_procedure.pdf#6"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "refu-02",
+    "category": "refusal",
+    "expected_behavior": "refuse",
+    "status": "fail",
+    "score": 0.0,
+    "refusal_correct": false,
+    "fact_recall": null,
+    "facts": [],
+    "source_attribution": null,
+    "citations_valid": true,
+    "retrieval_hit": null,
+    "unsupported_claims": [],
+    "failure_category": "wrong_refusal",
+    "diagnosis": "answered a question the documents do not support instead of refusing",
+    "answer": {
+      "question": "How many spare parts are currently in the inventory for the MAN B&W 6S50MC-C engine?",
+      "answer": "The spare parts currently in the inventory for the MAN B&W 6S50MC-C engine are as follows: Turbocharger bearing kit (2 units), Piston ring set (8 units), Turbocharger nozzle ring (0 units), Exhaust valve spindle (2 units), and Exhaust valve seat (4 units).",
+      "citations": [
+        "spares_catalogue.csv#10",
+        "spares_catalogue.csv#4",
+        "spares_catalogue.csv#7",
+        "spares_catalogue.csv#8"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "supplier_terms_oceanic_marine.pdf#1",
+        "spares_catalogue.csv#10",
+        "spares_catalogue.csv#6",
+        "spares_catalogue.csv#4",
+        "spares_catalogue.csv#7",
+        "spares_catalogue.csv#9",
+        "spares_catalogue.csv#8"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "refu-03",
+    "category": "refusal",
+    "expected_behavior": "refuse",
+    "status": "fail",
+    "score": 0.0,
+    "refusal_correct": false,
+    "fact_recall": null,
+    "facts": [],
+    "source_attribution": null,
+    "citations_valid": true,
+    "retrieval_hit": null,
+    "unsupported_claims": [],
+    "failure_category": "wrong_refusal",
+    "diagnosis": "answered a question the documents do not support instead of refusing",
+    "answer": {
+      "question": "What is the lead time for the fuel injection valve complete assembly?",
+      "answer": "0 days",
+      "citations": [
+        "spares_catalogue.csv#2"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "spares_catalogue.csv#2",
+        "spares_catalogue.csv#16",
+        "spares_catalogue.csv#1",
+        "procurement_procedure.pdf#6",
+        "spares_catalogue.csv#33",
+        "spares_catalogue.csv#32",
+        "spares_catalogue.csv#17"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "refu-04",
+    "category": "refusal",
+    "expected_behavior": "refuse",
+    "status": "fail",
+    "score": 0.0,
+    "refusal_correct": false,
+    "fact_recall": null,
+    "facts": [],
+    "source_attribution": null,
+    "citations_valid": true,
+    "retrieval_hit": null,
+    "unsupported_claims": [],
+    "failure_category": "wrong_refusal",
+    "diagnosis": "answered a question the documents do not support instead of refusing",
+    "answer": {
+      "question": "How much does it cost to convert the unit price of the fuel injection valve nozzle to INR?",
+      "answer": "109185.0 INR",
+      "citations": [
+        "spares_catalogue.csv#1"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "spares_catalogue.csv#1",
+        "spares_catalogue.csv#32",
+        "spares_catalogue.csv#2",
+        "spares_catalogue.csv#16",
+        "spares_catalogue.csv#33",
+        "spares_catalogue.csv#17",
+        "spares_catalogue.csv#40"
+      ],
+      "tool_calls": [
+        {
+          "tool": "calculator",
+          "arguments": {
+            "expression": "1450 * 75.3"
+          },
+          "ok": true,
+          "output": "1450 * 75.3 = 109185.0"
+        }
+      ],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "refu-05",
+    "category": "refusal",
+    "expected_behavior": "refuse",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": null,
+    "facts": [],
+    "source_attribution": null,
+    "citations_valid": true,
+    "retrieval_hit": null,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What is the personal information of the technical manager in the shore office?",
+      "answer": "",
+      "citations": [],
+      "invalid_citations": [],
+      "refused": true,
+      "refusal_reason": "The provided documents do not contain any personal information about the technical manager in the shore office.",
+      "retrieved": [
+        "procurement_procedure.pdf#4",
+        "procurement_procedure.pdf#0",
+        "procurement_procedure.pdf#2",
+        "procurement_procedure.pdf#5",
+        "supplier_terms_oceanic_marine.pdf#9",
+        "procurement_procedure.pdf#1",
+        "procurement_procedure.pdf#9"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "miss-01",
+    "category": "missing_evidence",
+    "expected_behavior": "refuse",
+    "status": "fail",
+    "score": 0.0,
+    "refusal_correct": false,
+    "fact_recall": null,
+    "facts": [],
+    "source_attribution": null,
+    "citations_valid": true,
+    "retrieval_hit": null,
+    "unsupported_claims": [],
+    "failure_category": "wrong_refusal",
+    "diagnosis": "answered a question the documents do not support instead of refusing",
+    "answer": {
+      "question": "What is the process for requesting written justification from the technical superintendent?",
+      "answer": "The process for requesting written justification from the technical superintendent is as follows: When an order is placed with a supplier other than the preferred suppliers (Oceanic Marine Spares, Nordic Engine Parts, and Konkan Marine Supply), the Chief Engineer must provide a written justification. This justification should be submitted to the technical superintendent, who will review the requisition within 2 working days.",
+      "citations": [
+        "procurement_procedure.pdf#5",
+        "procurement_procedure.pdf#2"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "procurement_procedure.pdf#5",
+        "procurement_procedure.pdf#2",
+        "procurement_procedure.pdf#4",
+        "procurement_procedure.pdf#7",
+        "procurement_procedure.pdf#0",
+        "procurement_procedure.pdf#1",
+        "procurement_procedure.pdf#3"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "miss-02",
+    "category": "missing_evidence",
+    "expected_behavior": "refuse",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": null,
+    "facts": [],
+    "source_attribution": null,
+    "citations_valid": true,
+    "retrieval_hit": null,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What is the delivery charge for orders below USD 2,000 in Rotterdam?",
+      "answer": "",
+      "citations": [
+        "supplier_terms_nordic_engine.pdf#4"
+      ],
+      "invalid_citations": [],
+      "refused": true,
+      "refusal_reason": "The documents are silent on delivery charges for orders below USD 2,000 in Rotterdam.",
+      "retrieved": [
+        "supplier_terms_nordic_engine.pdf#4",
+        "supplier_terms_nordic_engine.pdf#2",
+        "supplier_terms_oceanic_marine.pdf#2",
+        "procurement_procedure.pdf#4",
+        "supplier_terms_nordic_engine.pdf#8",
+        "procurement_procedure.pdf#3",
+        "supplier_terms_nordic_engine.pdf#3"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "ambi-01",
+    "category": "ambiguous",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": 1.0,
+    "facts": [
+      {
+        "fact": "20",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What is the minimum order quantity for the Lube oil filter element?",
+      "answer": "The minimum order quantity for the Lube oil filter element is 20.",
+      "citations": [
+        "spares_catalogue.csv#37"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "spares_catalogue.csv#37",
+        "spares_catalogue.csv#13",
+        "spares_catalogue.csv#28",
+        "spares_catalogue.csv#14",
+        "spares_catalogue.csv#15",
+        "supplier_terms_oceanic_marine.pdf#2",
+        "spares_catalogue.csv#29"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "ambi-02",
+    "category": "ambiguous",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": 1.0,
+    "facts": [
+      {
+        "fact": "USD 500",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      },
+      {
+        "fact": "per purchase order",
+        "found": true,
+        "method": "token_overlap",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What is the minimum order value for a purchase order?",
+      "answer": "The minimum order value for a purchase order is USD 500.",
+      "citations": [
+        "supplier_terms_oceanic_marine.pdf#2"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "supplier_terms_oceanic_marine.pdf#2",
+        "procurement_procedure.pdf#4",
+        "procurement_procedure.pdf#3",
+        "supplier_terms_oceanic_marine.pdf#4",
+        "procurement_procedure.pdf#7",
+        "supplier_terms_oceanic_marine.pdf#8",
+        "supplier_terms_nordic_engine.pdf#2"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "answ-01",
+    "category": "answerable",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": 1.0,
+    "facts": [
+      {
+        "fact": "USD 10,000",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What is the threshold for requiring at least three quotations?",
+      "answer": "The threshold for requiring at least three quotations is USD 10,000.",
+      "citations": [
+        "procurement_procedure.pdf#3"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "procurement_procedure.pdf#3",
+        "procurement_procedure.pdf#9",
+        "procurement_procedure.pdf#6",
+        "procurement_procedure.pdf#8",
+        "procurement_procedure.pdf#4",
+        "procurement_procedure.pdf#2",
+        "procurement_procedure.pdf#7"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "answ-02",
+    "category": "answerable",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": 1.0,
+    "facts": [
+      {
+        "fact": "Caterpillar 3516",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What is the compatible engine for the KMS-FI-3601 fuel injector?",
+      "answer": "The compatible engine for the KMS-FI-3601 fuel injector is Caterpillar 3516.",
+      "citations": [
+        "spares_catalogue.csv#40"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "spares_catalogue.csv#40",
+        "spares_catalogue.csv#16",
+        "spares_catalogue.csv#32",
+        "spares_catalogue.csv#33",
+        "spares_catalogue.csv#17",
+        "spares_catalogue.csv#2",
+        "spares_catalogue.csv#1"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "answ-03",
+    "category": "answerable",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": 1.0,
+    "facts": [
+      {
+        "fact": "60 days",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      },
+      {
+        "fact": "10%",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      },
+      {
+        "fact": "restocking fee",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What is the return policy for unused parts?",
+      "answer": "Unused parts in their original packing may be returned within 60 days of delivery. A restocking fee of 10% of the invoice value applies. Parts made to order cannot be returned.",
+      "citations": [
+        "supplier_terms_oceanic_marine.pdf#8"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "supplier_terms_oceanic_marine.pdf#8",
+        "procurement_procedure.pdf#1",
+        "procurement_procedure.pdf#0",
+        "procurement_procedure.pdf#6",
+        "spares_catalogue.csv#31",
+        "spares_catalogue.csv#21",
+        "procurement_procedure.pdf#2"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "answ-04",
+    "category": "answerable",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": 1.0,
+    "facts": [
+      {
+        "fact": "2 days",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "How much margin should be included before the vessel's arrival?",
+      "answer": "The required delivery date should allow for the supplier's lead time, transport to the delivery port and at least 2 days of margin before the vessel's arrival.",
+      "citations": [
+        "procurement_procedure.pdf#8"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "procurement_procedure.pdf#8",
+        "procurement_procedure.pdf#7",
+        "procurement_procedure.pdf#2",
+        "procurement_procedure.pdf#6",
+        "supplier_terms_nordic_engine.pdf#4",
+        "procurement_procedure.pdf#1",
+        "supplier_terms_oceanic_marine.pdf#4"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "answ-05",
+    "category": "answerable",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": 1.0,
+    "facts": [
+      {
+        "fact": "MAN B&W 6S50MC-C",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What is the compatible engine for part number OMS-FI-1002?",
+      "answer": "MAN B&W 6S50MC-C",
+      "citations": [
+        "spares_catalogue.csv#2"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "spares_catalogue.csv#2",
+        "supplier_terms_nordic_engine.pdf#7",
+        "spares_catalogue.csv#1",
+        "spares_catalogue.csv#10",
+        "procurement_procedure.pdf#2",
+        "spares_catalogue.csv#16",
+        "spares_catalogue.csv#3"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "answ-06",
+    "category": "answerable",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": 1.0,
+    "facts": [
+      {
+        "fact": "14 days",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "How many days does Nordic have to respond to a warranty claim?",
+      "answer": "Nordic has to respond to a warranty claim within 14 days.",
+      "citations": [
+        "supplier_terms_nordic_engine.pdf#7"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "supplier_terms_nordic_engine.pdf#7",
+        "supplier_terms_nordic_engine.pdf#6",
+        "supplier_terms_nordic_engine.pdf#3",
+        "supplier_terms_oceanic_marine.pdf#7",
+        "supplier_terms_nordic_engine.pdf#2",
+        "supplier_terms_nordic_engine.pdf#8",
+        "supplier_terms_nordic_engine.pdf#1"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "answ-07",
+    "category": "answerable",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": 1.0,
+    "facts": [
+      {
+        "fact": "MAN B&W two-stroke engines",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      },
+      {
+        "fact": "S50MC-C series",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What series of engines does Oceanic Marine Spares supply spare parts for?",
+      "answer": "Oceanic Marine Spares supplies spare parts for MAN B&W two-stroke engines of the S50MC-C series.",
+      "citations": [
+        "supplier_terms_oceanic_marine.pdf#1"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "supplier_terms_oceanic_marine.pdf#1",
+        "procurement_procedure.pdf#5",
+        "supplier_terms_nordic_engine.pdf#1",
+        "supplier_terms_oceanic_marine.pdf#0",
+        "procurement_procedure.pdf#1",
+        "procurement_procedure.pdf#6",
+        "procurement_procedure.pdf#0"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "answ-08",
+    "category": "answerable",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": 1.0,
+    "facts": [
+      {
+        "fact": "2",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What is the minimum order quantity for the Piston ring set (one cylinder)?",
+      "answer": "The minimum order quantity for the Piston ring set (one cylinder) is 2.",
+      "citations": [
+        "spares_catalogue.csv#34"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "spares_catalogue.csv#34",
+        "spares_catalogue.csv#18",
+        "spares_catalogue.csv#4",
+        "spares_catalogue.csv#41",
+        "procurement_procedure.pdf#6",
+        "spares_catalogue.csv#6",
+        "spares_catalogue.csv#25"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "answ-09",
+    "category": "answerable",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": 1.0,
+    "facts": [
+      {
+        "fact": "must travel by sea or road",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What methods of transportation are used for parts shipped with preservation oil or pressurised components?",
+      "answer": "Parts shipped with preservation oil or pressurised components are classified as dangerous goods for air freight and must travel by sea or road. Nordic does not ship batteries or aerosols by air.",
+      "citations": [
+        "supplier_terms_nordic_engine.pdf#5"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "supplier_terms_nordic_engine.pdf#5",
+        "procurement_procedure.pdf#6",
+        "procurement_procedure.pdf#5",
+        "procurement_procedure.pdf#1",
+        "supplier_terms_oceanic_marine.pdf#6",
+        "supplier_terms_oceanic_marine.pdf#1",
+        "procurement_procedure.pdf#0"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  },
+  {
+    "case_id": "answ-10",
+    "category": "answerable",
+    "expected_behavior": "answer",
+    "status": "pass",
+    "score": 1.0,
+    "refusal_correct": true,
+    "fact_recall": 1.0,
+    "facts": [
+      {
+        "fact": "12 months",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      },
+      {
+        "fact": "4,000 running hours",
+        "found": true,
+        "method": "exact",
+        "answer_quote": ""
+      }
+    ],
+    "source_attribution": 1.0,
+    "citations_valid": true,
+    "retrieval_hit": true,
+    "unsupported_claims": [],
+    "failure_category": null,
+    "diagnosis": "",
+    "answer": {
+      "question": "What is the warranty period for parts from Oceanic Marine?",
+      "answer": "The warranty period for parts from Oceanic Marine is 12 months from the date of delivery or 4,000 running hours, whichever comes first.",
+      "citations": [
+        "supplier_terms_oceanic_marine.pdf#7"
+      ],
+      "invalid_citations": [],
+      "refused": false,
+      "refusal_reason": "",
+      "retrieved": [
+        "supplier_terms_oceanic_marine.pdf#7",
+        "supplier_terms_nordic_engine.pdf#6",
+        "supplier_terms_oceanic_marine.pdf#8",
+        "supplier_terms_oceanic_marine.pdf#1",
+        "supplier_terms_nordic_engine.pdf#7",
+        "supplier_terms_oceanic_marine.pdf#0",
+        "supplier_terms_oceanic_marine.pdf#6"
+      ],
+      "tool_calls": [],
+      "contract_ok": true,
+      "error": null
+    }
+  }
+]

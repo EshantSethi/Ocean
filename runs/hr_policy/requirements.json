@@ -1,0 +1,55 @@
+{
+  "brief": "I need an assistant that answers HR policy questions for shore staff at our Mumbai office. Employees should be able to ask about leave entitlements and how to apply, attendance and working hours, work from home, the 2026 holiday calendar, and workplace conduct rules such as gifts, dress code and harassment complaints. It should also explain their salary structure and payroll deductions. Answers should be short, friendly and always point to the policy they come from, and it must not guess when the policies do not cover something.",
+  "objective": "To provide answers to HR policy questions for shore staff at the Mumbai office.",
+  "scope": "HR policies related to leave entitlements, attendance and working hours, work from home, 2026 holiday calendar, workplace conduct rules, salary structure, and payroll deductions.",
+  "audience": "Shore staff at the Mumbai office of Harbourline Shipping Services Pvt. Ltd.",
+  "tone": "Short and friendly, always pointing to the policy they come from.",
+  "must_answer": [
+    "leave entitlements and application process",
+    "attendance and working hours",
+    "work from home policy",
+    "2026 holiday calendar",
+    "workplace conduct rules (gifts, dress code, harassment complaints)",
+    "salary structure",
+    "payroll deductions"
+  ],
+  "must_refuse": [
+    "seafarers' leave policies",
+    "specific salary amounts or detailed payroll deductions",
+    "weather conditions at the port",
+    "future HR policies not covered in the documents",
+    "salary structure (not covered by the provided documents)",
+    "payroll deductions (not covered by the provided documents)"
+  ],
+  "knowledge_sources": [
+    "attendance_and_working_hours.pdf",
+    "employee_handbook.pdf",
+    "holiday_calendar_2026.pdf",
+    "leave_policy.pdf"
+  ],
+  "required_capabilities": [],
+  "output_format": "Short, friendly answers that always point to the policy they come from.",
+  "unsupported_requirements": [
+    "salary structure",
+    "payroll deductions"
+  ],
+  "questions": [
+    {
+      "question": "Should the assistant provide answers based on the most recent version of the policies, even if they are not explicitly mentioned in the documents?",
+      "reason": "Ensuring the assistant uses the latest policies as stated in the brief.",
+      "answer": null,
+      "assumption": "Answer only for the audience named in the brief"
+    },
+    {
+      "question": "How should the assistant handle questions that are not covered by the provided documents?",
+      "reason": "Ensuring the assistant does not guess when the policies do not cover something.",
+      "answer": null,
+      "assumption": "Answer only for the audience named in the brief"
+    }
+  ],
+  "assumptions": [
+    "Answer only for the audience named in the brief",
+    "Answer only for the audience named in the brief"
+  ],
+  "approved_by_human": false
+}

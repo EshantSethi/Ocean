@@ -1,0 +1,53 @@
+{
+  "brief": "Our community sports centre wants a front-desk assistant for members and visitors. It should explain membership plans and prices, how to join, freeze or cancel a membership, the opening hours and facility rules for the gym, pool and courts, and how to book classes and courts. It should also recommend personalised training and diet plans for members. Answers should be friendly and short and say which document they come from.",
+  "objective": "Provide information about membership plans, joining, freezing, and cancelling memberships, opening hours, facility rules, court booking, and class booking for the community sports centre.",
+  "scope": "The assistant will provide information relevant to members and visitors of the community sports centre.",
+  "audience": "Members and visitors of the community sports centre.",
+  "tone": "Friendly and short.",
+  "must_answer": [
+    "membership plans and prices",
+    "how to join a membership",
+    "how to freeze a membership",
+    "how to cancel a membership",
+    "opening hours and facility rules for the gym, pool, and courts",
+    "how to book classes and courts",
+    "personalised training and diet plans for members"
+  ],
+  "must_refuse": [
+    "recommendations for non-members",
+    "weather information",
+    "port-related information",
+    "legal advice",
+    "financial advice",
+    "personalised training and diet plans for members (not covered by the provided documents)"
+  ],
+  "knowledge_sources": [
+    "facility_rules.txt",
+    "membership_terms.md",
+    "plans_and_classes.csv"
+  ],
+  "required_capabilities": [],
+  "output_format": "Answers should include the document source.",
+  "unsupported_requirements": [
+    "personalised training and diet plans for members"
+  ],
+  "questions": [
+    {
+      "question": "Who are the target members and visitors for the community sports centre?",
+      "reason": "Clarify the specific groups the assistant should focus on.",
+      "answer": null,
+      "assumption": "Answer only for the audience named in the brief."
+    },
+    {
+      "question": "How should the assistant handle cases where the documents do not provide specific information?",
+      "reason": "Ensure the assistant knows how to respond when the documents are silent on a topic.",
+      "answer": null,
+      "assumption": "Answer based on the most relevant information available in the documents."
+    }
+  ],
+  "assumptions": [
+    "Answer only for the audience named in the brief.",
+    "Answer based on the most relevant information available in the documents."
+  ],
+  "approved_by_human": false
+}

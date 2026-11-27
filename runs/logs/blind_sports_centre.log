@@ -1,0 +1,55 @@
+provider: ollama:qwen2.5:7b-instruct — models: qwen2.5:7b-instruct, nomic-embed-text:latest
+  · loading documents
+  · intake: analysing brief and documents
+  · groundability 1/7: membership plans and prices
+  · groundability 2/7: how to join a membership
+  · groundability 3/7: how to freeze a membership
+  · groundability 4/7: how to cancel a membership
+  · groundability 5/7: opening hours and facility rules for the gym, pool, and courts
+  · groundability 6/7: how to book classes and courts
+  · groundability 7/7: personalised training and diet plans for members
+  · generating agent definition
+  · eval generation: multi_doc 1/4
+  · eval generation: multi_doc 2/4
+  · eval generation: multi_doc 3/4
+  · eval generation: multi_doc 4/4
+  · eval generation: multi_doc 4/4
+  · eval generation: refusal questions
+  · eval generation: missing_evidence 1/2
+  · eval generation: missing_evidence 1/2
+  · eval generation: missing_evidence 2/2
+  · eval generation: missing_evidence 2/2
+  · eval generation: ambiguous 1/2
+  · eval generation: ambiguous 2/2
+  · eval generation: answerable 1/11
+  · eval generation: answerable 2/11
+  · eval generation: answerable 3/11
+  · eval generation: answerable 4/11
+  · eval generation: answerable 5/11
+  · eval generation: answerable 6/11
+  · eval generation: answerable 7/11
+  · evaluating 1/20: mult-01
+  · evaluating 2/20: mult-02
+  · evaluating 3/20: mult-03
+  · evaluating 4/20: mult-04
+  · evaluating 5/20: refu-01
+  · evaluating 6/20: refu-02
+  · evaluating 7/20: refu-03
+  · evaluating 8/20: refu-04
+  · evaluating 9/20: refu-05
+  · evaluating 10/20: miss-01
+  · evaluating 11/20: miss-02
+  · evaluating 12/20: ambi-01
+  · evaluating 13/20: ambi-02
+  · evaluating 14/20: answ-01
+  · evaluating 15/20: answ-02
+  · evaluating 16/20: answ-03
+  · evaluating 17/20: answ-04
+  · evaluating 18/20: answ-05
+  · evaluating 19/20: answ-06
+  · evaluating 20/20: answ-07
+  · report written to runs/blind_sports_centre/report.md
+
+Done. Final agent: runs/blind_sports_centre/agent_final.json
+Pass rate: 85% (17/20). Stop reason: target reached: pass rate 85% >= target 85%
+Report: runs/blind_sports_centre/report.md
