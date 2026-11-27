@@ -205,8 +205,10 @@ def optimize(definition: AgentDefinition, results: list[CaseResult], evalset: Ev
             continue
         revised = rewrite.revised_section.strip()
         base = BASELINE.get(fix.section)
-        if base and base not in revised:
-            revised = f"{base} {revised}"
+        if base:
+            # Keep exactly one copy of the factory rule at the start, however the model echoed it.
+            revised = f"{base} {revised.replace(base, ' ').strip()}"
+            revised = " ".join(revised.split())
         setattr(new.prompt, fix.section, revised)
         out.changes.append(Change(target=f"prompt.{fix.section}", before=current, after=revised,
                                   reason=f"{fix.pattern} {rewrite.rationale}".strip(),

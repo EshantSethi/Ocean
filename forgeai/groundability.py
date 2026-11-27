@@ -76,7 +76,7 @@ def check_topic(topic: str, corpus: Corpus, llm: LLM) -> tuple[TopicFinding, lis
 
     allowed = {h.chunk.chunk_id for h in hits}
     evidence = [e for q in verdict.evidence if (e := verify_quote(q.chunk_id, q.quote, corpus, allowed))]
-    verified = [e for e in evidence if e.verified]
+    verified = list({(e.chunk_id, e.quote.lower()): e for e in evidence if e.verified}.values())
     finding = TopicFinding(topic=topic, status=verdict.status, evidence=verified, note=verdict.note.strip())
     if verdict.status != "unsupported" and not verified:
         finding.status = "unsupported"
