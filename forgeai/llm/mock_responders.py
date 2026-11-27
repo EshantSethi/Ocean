@@ -45,6 +45,8 @@ def _intake_analyze(v: dict) -> dict:
             topics.append(f"{doc['doc_id'].rsplit('.', 1)[0].replace('_', ' ')} records")
     for match in re.finditer(r"\balso ([^.]+)\.", brief):
         topics.append(match.group(1))
+    capabilities = [c.strip() for c in re.split(r"[,.;]", brief)
+                    if re.search(r"\b(check|calculate|look up|estimate|lookup)\b", c, re.I)]
     return {
         "objective": brief.split(".")[0].strip(),
         "scope": "Questions answerable from the supplied documents.",
@@ -52,7 +54,7 @@ def _intake_analyze(v: dict) -> dict:
         "tone": "neutral",
         "must_answer": topics[:12] or [brief[:60]],
         "must_refuse": ["topics unrelated to the documents"],
-        "required_capabilities": [],
+        "required_capabilities": capabilities,
         "output_format": "Short answer with citations.",
         "questions": [{"question": "Who exactly is the audience for this assistant?",
                        "reason": "The brief does not name the audience precisely.",
@@ -189,3 +191,16 @@ def _judge_fact(v: dict) -> dict:
     sentence = _best_sentence(v["fact"], v["answer"])
     ok = overlap_ratio(v["fact"], sentence) >= 0.6
     return {"supported": ok, "answer_quote": sentence if ok else ""}
+
+
+# ----------------------------------------------------------------------------- optimizer
+
+@responder("optimizer_section")
+def _optimizer_section(v: dict) -> dict:
+    addition = {
+        "grounding": "Only state facts that appear in the excerpts; if a detail is missing, say it is not covered.",
+        "refusal": "Before refusing, check every excerpt: refuse only if none of them answers the question.",
+        "citation": "List the chunk id of every excerpt you used in citations.",
+        "format": "Include the exact figures, limits and conditions given in the excerpts.",
+    }.get(v["section"], "Follow the documents closely.")
+    return {"revised_section": f"{v['current']} {addition}", "rationale": "mock: appended a general rule"}

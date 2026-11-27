@@ -265,7 +265,7 @@ class Scorecard(BaseModel):
     n_passed: int
     pass_rate: float
     mean_score: float
-    by_category: dict[str, dict[str, float]]
+    by_category: dict[str, dict[str, int | float]]
     by_metric: dict[str, float]
     failure_counts: dict[str, int] = Field(default_factory=dict)
 

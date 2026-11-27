@@ -36,7 +36,7 @@ def _is_heading(line: str) -> bool:
     return bool(_NUMBERED_HEADING_RE.match(line)) or (line.isupper() and len(line.split()) <= 10)
 
 
-def _paragraphs(doc: Document):
+def paragraphs(doc: Document):
     """Yield (page, section, paragraph) triples."""
     section = None
     for page_no, page in enumerate(doc.text.split("\f"), start=1):
@@ -101,7 +101,7 @@ def _chunk_text(doc: Document, config: ChunkingConfig) -> list[Chunk]:
             )
         current = ""
 
-    for page_no, para_section, para in _paragraphs(doc):
+    for page_no, para_section, para in paragraphs(doc):
         for piece in _split_long(para, config.size):
             # Start a new chunk at section changes so a chunk never mixes two policies.
             if current and (para_section != section or len(current) + len(piece) + 1 > config.size):

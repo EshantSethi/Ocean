@@ -17,6 +17,7 @@ from pydantic import BaseModel, Field
 from . import __version__
 from .config import PROJECT_ROOT
 from .corpus import Corpus
+from .docs.chunking import paragraphs
 from .llm.client import LLM
 from .models import (AgentDefinition, ChunkingConfig, CorpusRef, GroundabilityReport, PromptSections, Provenance,
                      Requirements, RetrievalConfig, ToolSelection)
@@ -65,8 +66,9 @@ def choose_retrieval(corpus: Corpus, embeddings_available: bool) -> tuple[Chunki
     """Heuristic starting parameters from corpus statistics; the optimizer may adjust them later."""
     notes = []
     text_docs = [d for d in corpus.docs if d.kind != "csv"]
-    paragraphs = [p for d in text_docs for p in re.split(r"\n\s*\n", d.text) if p.strip()]
-    avg_para = sum(len(p) for p in paragraphs) / len(paragraphs) if paragraphs else 400
+    # Heading-aware paragraphs, as the chunker sees them (PDF text often has no blank lines).
+    paras = [p for d in text_docs for _, _, p in paragraphs(d)]
+    avg_para = sum(len(p) for p in paras) / len(paras) if paras else 400
     # Keep a typical paragraph plus some context in one chunk, within sensible bounds.
     size = int(min(1200, max(500, avg_para * 2.5)) // 50 * 50)
     chunking = ChunkingConfig(size=size, overlap=min(150, size // 6))
@@ -184,6 +186,6 @@ def generate_agent(req: Requirements, report: GroundabilityReport, corpus: Corpu
         refusal_message=gen.refusal_message.strip() or "I can't answer that from the documents I have access to.",
         known_conflicts=conflicts,
         target_score=llm.settings.target_score,
-        provenance=Provenance(factory_version=__version__, provider=llm.provider.name, model=llm.settings.model),
+        provenance=Provenance(factory_version=__version__, provider=llm.provider.name, model=llm.model_name),
     )
     return definition, notes

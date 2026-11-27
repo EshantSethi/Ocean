@@ -321,7 +321,7 @@ class EvalGenerator:
             self._drop("all", "", f"generation stopped early: {exc}")
         return EvalSet(cases=self.cases, generator_prompts=dict(sorted(
             (k, v) for k, v in self.llm.prompt_hashes.items() if k.startswith(("evalgen", "groundability")))),
-            provider=self.llm.provider.name, model=self.llm.settings.model, dropped=self.dropped)
+            provider=self.llm.provider.name, model=self.llm.model_name, dropped=self.dropped)
 
 
 def generate_evalset(req: Requirements, report: GroundabilityReport, corpus: Corpus, llm: LLM, total: int = 24,

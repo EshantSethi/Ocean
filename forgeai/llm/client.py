@@ -104,6 +104,10 @@ class LLM:
     def is_mock(self) -> bool:
         return self.provider.is_mock
 
+    @property
+    def model_name(self) -> str:
+        return "none (mock)" if self.is_mock else self.settings.model
+
     def label(self, model: str | None = None) -> str:
         return f"{self.provider.name}:{model or self.settings.model}"
 
@@ -158,7 +162,7 @@ class LLM:
         live = [c for c in self.calls if not c.cached]
         return {
             "provider": self.provider.name,
-            "model": self.settings.model,
+            "model": self.model_name,
             "calls": len(self.calls),
             "cached_calls": len(self.calls) - len(live),
             "failed_calls": sum(1 for c in self.calls if not c.ok),

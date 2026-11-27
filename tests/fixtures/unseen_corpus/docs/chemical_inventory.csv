@@ -1,0 +1,13 @@
+chemical,cas_number,hazard_class,quantity,unit,storage_location,lab
+Acetone,67-64-1,flammable,10,L,Flammables cabinet F1,Lab 2.14
+Ethanol,64-17-5,flammable,20,L,Flammables cabinet F1,Lab 2.14
+Diethyl ether,60-29-7,flammable,2.5,L,Flammables cabinet F2,Lab 2.16
+Hydrochloric acid 37%,7647-01-0,corrosive,5,L,Acid cabinet A1,Lab 2.14
+Sulfuric acid 98%,7664-93-9,corrosive,2.5,L,Acid cabinet A1,Lab 2.14
+Sodium hydroxide,1310-73-2,corrosive,3,kg,Base cabinet B1,Lab 2.16
+Potassium permanganate,7722-64-7,oxidiser,0.5,kg,Oxidiser shelf O1,Lab 2.16
+Hydrogen peroxide 30%,7722-84-1,oxidiser,1,L,Oxidiser shelf O1,Lab 2.14
+Dichloromethane,75-09-2,toxic,4,L,Ventilated cabinet V1,Lab 2.16
+Copper(II) sulfate,7758-98-7,harmful,1,kg,General shelf G3,Lab 2.14
+Sodium chloride,7647-14-5,non-hazardous,5,kg,General shelf G1,Lab 2.14
+Silver nitrate,7761-88-8,corrosive,0.1,kg,Locked cabinet L1,Lab 2.16
