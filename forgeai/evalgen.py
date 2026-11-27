@@ -320,7 +320,7 @@ class EvalGenerator:
         # punish correct behaviour.
         if finding.status != "unsupported":
             quotes = "; ".join(e.quote for e in finding.evidence)[:200]
-            self._drop(category, question, f"documents ({finding.status}ly) answer it: {quotes}")
+            self._drop(category, question, f"documents answer it ({finding.status}): {quotes}")
             return False
         return True
 

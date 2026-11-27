@@ -239,7 +239,7 @@ def test_partially_supported_refusal_candidates_are_dropped(settings, hr_setup, 
                              "quote": v["excerpts"][0]["text"].split(".")[0]}]}}
     from forgeai.groundability import SEARCH
     evalset = generate_evalset(req, report, hr_corpus, mock_llm(settings, partial))
-    assert any("partially) answer it" in d["reason"] for d in evalset.dropped)
+    assert any("answer it (partial)" in d["reason"] for d in evalset.dropped)
     # Only questions with no matching passage at all survive as refusal cases.
     for c in evalset.cases:
         if c.category in ("refusal", "missing_evidence"):
@@ -271,7 +271,7 @@ def test_answerability_check_drops_answered_refusal_candidates(settings, hr_setu
     responders = {
         "evalgen_refusal": lambda v: {"questions": [{"question": question, "reason": "x"}]},
         "evalgen_answerability": lambda v: {"answered": False} if v["question"] != question else {
-            "answered": True, "chunk_id": next(e["chunk_id"] for e in v["excerpts"] if "Holi" in e["text"]),
+            "answered": True, "chunk_id": next(e["chunk_id"] for e in v["excerpts"] if "(Wednesday): Holi" in e["text"]),
             "quote": "4 March 2026 (Wednesday): Holi"},
     }
     evalset = generate_evalset(req, report, hr_corpus, mock_llm(settings, responders))
