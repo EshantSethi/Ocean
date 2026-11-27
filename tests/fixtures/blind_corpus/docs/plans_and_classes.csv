@@ -1,0 +1,12 @@
+item,type,price_gbp,billing,includes,notes
+Standard,membership plan,32,monthly,gym and pool,off-peak and peak access
+Off-Peak,membership plan,22,monthly,gym and pool,weekdays 09:00-16:00 and weekends only
+Premium,membership plan,45,monthly,"gym, pool, classes, courts",guest visits included
+Annual Standard,membership plan,330,yearly,gym and pool,equivalent to 27.50 per month
+Junior,membership plan,15,monthly,pool and junior gym sessions,ages 11 to 15
+Day Pass,visitor pass,9,single visit,gym and pool,no booking required
+Yoga,class,6,per session,,Mondays and Thursdays 18:30; free for Premium
+Spin,class,6,per session,,Tuesdays 07:00 and Fridays 18:00; free for Premium
+Aqua Fit,class,5,per session,,Wednesdays 10:00; free for Premium
+Court hire (badminton),court,10,per 45 minutes,,members price; non-members 14
+Court hire (squash),court,11,per 45 minutes,,members price; non-members 15
