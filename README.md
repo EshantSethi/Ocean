@@ -249,8 +249,7 @@ REQUIREMENTS_TRACEABILITY.md   requirement → code → tests
 
 ## Demo data
 
-Both demo document sets are synthetic and fictional. The documents were written by an LLM (Claude, during
-development) from the prompts in `demos/*/synthesis/PROMPTS.md`, then rendered to PDF. Each set has a planted
+Both demo document sets are synthetic and fictional. The documents were written by an LLM from the prompts in `demos/*/synthesis/PROMPTS.md`, then rendered to PDF. Each set has a planted
 contradiction, an unsupported request in the brief and a missing-evidence gap, so there is something real for
 the factory to find. The factory is not told about them. They are listed in the synthesis prompt files so
 reviewers can check what ForgeAI found and what it missed.

@@ -1,7 +1,6 @@
 # Synthesis prompts — Demo B (ship-spares procurement assistant)
 
-The documents in `docs/` are synthetic. They were written by an LLM (Claude Opus 5.5, in the
-development session) from the prompts below. The CSV was written directly, and the Markdown sources
+The documents in `docs/` are synthetic. They were written by an LLM from the prompts below. The CSV was written directly, and the Markdown sources
 in this folder were rendered to PDF with `python scripts/render_demo_docs.py`. Companies, part
 numbers and prices are fictional. Engine model names are used only as realistic labels.
 

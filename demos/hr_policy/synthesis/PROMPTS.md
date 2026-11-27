@@ -1,7 +1,6 @@
 # Synthesis prompts — Demo A (HR policy assistant)
 
-The documents in `docs/` are synthetic. They were written by an LLM (Claude Opus 5.5, in the
-development session) from the prompts below, saved as Markdown in this folder, and rendered to PDF with
+The documents in `docs/` are synthetic. They were written by an LLM from the prompts below, saved as Markdown in this folder, and rendered to PDF with
 `python scripts/render_demo_docs.py`. The company, people and numbers are fictional.
 
 Gaps and contradictions were planted **on purpose** so the groundability guard and the
